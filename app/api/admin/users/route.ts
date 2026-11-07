@@ -87,6 +87,16 @@ export async function GET() {
   }
 }
 
+function isValidPassword(p: string): boolean {
+  return (
+    p.length >= 8 &&
+    /[A-Z]/.test(p) &&
+    /[a-z]/.test(p) &&
+    /[0-9]/.test(p) &&
+    /[@$!%*?&]/.test(p)
+  );
+}
+
 // ─── POST /api/admin/users — buat user baru ─────────────────────────────────
 export async function POST(request: NextRequest) {
   try {
@@ -107,8 +117,15 @@ export async function POST(request: NextRequest) {
     if (username.length < 3 || username.length > 30) {
       return NextResponse.json({ success: false, message: "Username harus 3–30 karakter." }, { status: 400 });
     }
-    if (password.length < 8) {
-      return NextResponse.json({ success: false, message: "Kata sandi minimal 8 karakter." }, { status: 400 });
+    if (!isValidPassword(password)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Kata sandi harus minimal 8 karakter dan mengandung huruf besar (A-Z), huruf kecil (a-z), angka (0-9), serta simbol (@$!%*?&).",
+        },
+        { status: 400 }
+      );
     }
 
     // Username tidak boleh dipakai (filter dilakukan di kode, bukan API param)
@@ -177,8 +194,15 @@ export async function PUT(request: NextRequest) {
     if (username && (username.length < 3 || username.length > 30)) {
       return NextResponse.json({ success: false, message: "Username harus 3–30 karakter." }, { status: 400 });
     }
-    if (password && password.length < 8) {
-      return NextResponse.json({ success: false, message: "Kata sandi minimal 8 karakter." }, { status: 400 });
+    if (password && !isValidPassword(password)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Kata sandi harus minimal 8 karakter dan mengandung huruf besar (A-Z), huruf kecil (a-z), angka (0-9), serta simbol (@$!%*?&).",
+        },
+        { status: 400 }
+      );
     }
 
     if (username) {

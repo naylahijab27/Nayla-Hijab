@@ -3,23 +3,10 @@ import { isUserAdmin } from "@/lib/admin";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import Link from "next/link";
-import {
-  BarChart3,
-  PlusCircle,
-  LayoutGrid,
-  ShieldAlert,
-  ArrowLeft,
-  Sparkles,
-  Star,
-  ShieldCheck,
-} from "lucide-react";
-import { LogoutButton } from "@/components/logout-button";
+import { ShieldAlert, ArrowLeft } from "lucide-react";
 import AdminAuthGuard from "@/components/AdminAuthGuard";
-import AdminNotificationBell from "@/components/AdminNotificationBell";
 import { getAdminProfile } from "@/lib/adminServer";
-
-
-import AdminNav from "@/components/AdminNav";
+import AdminSidebar from "@/components/AdminSidebar";
 
 export default async function AdminLayout({
   children,
@@ -89,49 +76,12 @@ export default async function AdminLayout({
       {/* Client-side fallback auth guard */}
       <AdminAuthGuard />
 
-      {/* Admin bar — fixed (navbar utama disembunyikan di /admin) */}
-      <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/80 bg-white/95 backdrop-blur-xl shadow-cartoon-sm pt-[env(safe-area-inset-top,0px)]">
-        {/* Delicate warm rose accent line */}
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-
-        <div className="container max-w-7xl px-3 sm:px-6 py-2.5 space-y-2.5">
-          <div className="flex items-center justify-between gap-3 min-w-0">
-            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-              <span className="hidden sm:flex shrink-0 items-center gap-1.5 text-xs font-black uppercase tracking-wider bg-secondary text-foreground px-3 py-1 rounded-full border border-border shadow-cartoon-sm">
-                <Sparkles className="h-3.5 w-3.5 text-primary" /> Panel Admin
-              </span>
-              <Link
-                href="/admin/settings"
-                className="flex items-center gap-2 min-w-0 rounded-full pr-2 hover:bg-secondary/60 transition-colors"
-                title="Pengaturan profil admin"
-              >
-                <div className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full bg-primary/10 flex items-center justify-center border-2 border-primary/30 shadow-cartoon-sm">
-                  <span className="text-xs sm:text-sm font-black text-primary leading-none">
-                    {(adminDisplayName || adminEmail || "A").charAt(0).toUpperCase()}
-                  </span>
-                </div>
-                <div className="min-w-0 leading-tight">
-                  <p className="text-xs sm:text-sm font-black text-foreground truncate max-w-[120px] sm:max-w-[200px]">
-                    {adminDisplayName}
-                  </p>
-                  <p className="text-[10px] sm:text-xs font-semibold text-muted-foreground truncate max-w-[120px] sm:max-w-[220px]">
-                    {adminEmail}
-                  </p>
-                </div>
-              </Link>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-              <AdminNotificationBell />
-              <LogoutButton />
-            </div>
-          </div>
-
-          <AdminNav />
-        </div>
-      </header>
-
-      <div className="pb-16 pt-[6.75rem] sm:pt-[8.5rem] px-3 sm:px-0">{children}</div>
+      <AdminSidebar
+        adminDisplayName={adminDisplayName}
+        adminEmail={adminEmail}
+      >
+        {children}
+      </AdminSidebar>
     </div>
   );
 }

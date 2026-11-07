@@ -11,7 +11,9 @@ import {
   X,
   KeyRound,
   AlertTriangle,
+  Check,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface AdminUserRow {
   id: string;
@@ -59,6 +61,23 @@ export default function AdminUserManager() {
   const [editEmail, setEditEmail] = useState("");
   const [editPassword, setEditPassword] = useState("");
 
+  const hasEditMinLength = editPassword.length >= 8;
+  const hasEditUppercase = /[A-Z]/.test(editPassword);
+  const hasEditLowercase = /[a-z]/.test(editPassword);
+  const hasEditNumber = /[0-9]/.test(editPassword);
+  const hasEditSymbol = /[@$!%*?&]/.test(editPassword);
+  const isEditPasswordValid =
+    editPassword.length === 0 ||
+    (hasEditMinLength && hasEditUppercase && hasEditLowercase && hasEditNumber && hasEditSymbol);
+
+  const hasNewMinLength = newPassword.length >= 8;
+  const hasNewUppercase = /[A-Z]/.test(newPassword);
+  const hasNewLowercase = /[a-z]/.test(newPassword);
+  const hasNewNumber = /[0-9]/.test(newPassword);
+  const hasNewSymbol = /[@$!%*?&]/.test(newPassword);
+  const isNewPasswordValid =
+    hasNewMinLength && hasNewUppercase && hasNewLowercase && hasNewNumber && hasNewSymbol;
+
   const load = useCallback(async () => {
     setIsLoading(true);
     try {
@@ -101,6 +120,10 @@ export default function AdminUserManager() {
   // ── CREATE ────────────────────────────────────────────────────────────────
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isNewPasswordValid) {
+      flash("Kata sandi harus minimal 8 karakter, mengandung huruf besar (A-Z), huruf kecil (a-z), angka (0-9), dan simbol (@$!%*?&).", true);
+      return;
+    }
     setIsSaving(true);
     try {
       const res = await fetch("/api/admin/users", {
@@ -135,6 +158,10 @@ export default function AdminUserManager() {
   const handleUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editing) return;
+    if (editPassword && !isEditPasswordValid) {
+      flash("Kata sandi baru harus minimal 8 karakter, mengandung huruf besar (A-Z), huruf kecil (a-z), angka (0-9), dan simbol (@$!%*?&).", true);
+      return;
+    }
     setIsSaving(true);
     try {
       const payload: Record<string, string> = { id: editing.id };
@@ -229,10 +256,27 @@ export default function AdminUserManager() {
               value={newUsername} onChange={(e) => setNewUsername(e.target.value)} />
             <input className={inputCls} type="email" placeholder="email@gmail.com" required
               value={newEmail} onChange={(e) => setNewEmail(e.target.value)} />
-            <input className={inputCls} type="text" placeholder="Kata sandi (min. 8 karakter)" required minLength={8}
+            <input className={inputCls} type="text" placeholder="Kata sandi" required minLength={8}
               value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
           </div>
-          <button type="submit" disabled={isSaving}
+          {newPassword.length > 0 && (
+            <div className="rounded-2xl border border-border bg-white/80 p-3 text-xs space-y-1.5 shadow-cartoon-sm max-w-md">
+              <span className="font-bold text-foreground/70 block mb-1">Kriteria Kata Sandi:</span>
+              {[
+                [hasNewMinLength, "Minimal 8 karakter"],
+                [hasNewUppercase, "Huruf besar (A-Z)"],
+                [hasNewLowercase, "Huruf kecil (a-z)"],
+                [hasNewNumber, "Angka (0-9)"],
+                [hasNewSymbol, "Simbol (@$!%*?&)"],
+              ].map(([ok, label], i) => (
+                <div key={i} className={cn("flex items-center gap-1.5 font-bold text-[11px]", ok ? "text-emerald-600" : "text-foreground/50")}>
+                  {ok ? <Check className="h-3.5 w-3.5 stroke-[3] text-emerald-600" /> : <X className="h-3.5 w-3.5 text-foreground/40" />}
+                  <span>{label as string}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          <button type="submit" disabled={isSaving || (newPassword.length > 0 && !isNewPasswordValid)}
             className="cartoon-btn inline-flex items-center gap-1.5 bg-primary px-4 py-2 text-xs font-black text-white disabled:opacity-60">
             {isSaving && <Loader2 className="h-3.5 w-3.5 animate-spin" />} Simpan User
           </button>
@@ -322,6 +366,34 @@ export default function AdminUserManager() {
                 <input className={inputCls} type="text" minLength={8} placeholder="Minimal 8 karakter"
                   value={editPassword} onChange={(e) => setEditPassword(e.target.value)} />
               </div>
+
+              {editPassword.length > 0 && (
+                <div className="rounded-2xl border border-border bg-slate-50/80 p-3 text-xs space-y-1.5 shadow-cartoon-sm">
+                  <span className="font-bold text-foreground/70 block mb-1">Kriteria Kata Sandi:</span>
+                  {[
+                    [hasEditMinLength, "Minimal 8 karakter"],
+                    [hasEditUppercase, "Huruf besar (A-Z)"],
+                    [hasEditLowercase, "Huruf kecil (a-z)"],
+                    [hasEditNumber, "Angka (0-9)"],
+                    [hasEditSymbol, "Simbol (@$!%*?&)"],
+                  ].map(([ok, label], i) => (
+                    <div
+                      key={i}
+                      className={cn(
+                        "flex items-center gap-1.5 font-bold text-[11px]",
+                        ok ? "text-emerald-600" : "text-foreground/50"
+                      )}
+                    >
+                      {ok ? (
+                        <Check className="h-3.5 w-3.5 stroke-[3] text-emerald-600" />
+                      ) : (
+                        <X className="h-3.5 w-3.5 text-foreground/40" />
+                      )}
+                      <span>{label as string}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="flex gap-2">
@@ -329,7 +401,7 @@ export default function AdminUserManager() {
                 className="flex-1 rounded-full border border-border bg-white px-3 py-2 text-[11px] font-black text-foreground shadow-cartoon-sm active:scale-95">
                 Batal
               </button>
-              <button type="submit" disabled={isSaving}
+              <button type="submit" disabled={isSaving || (editPassword.length > 0 && !isEditPasswordValid)}
                 className="flex-1 rounded-full bg-primary px-3 py-2 text-[11px] font-black text-white shadow-cartoon-sm transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60">
                 {isSaving ? <Loader2 className="mx-auto h-3.5 w-3.5 animate-spin" /> : "Simpan Perubahan"}
               </button>

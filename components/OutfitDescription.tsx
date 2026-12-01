@@ -26,14 +26,14 @@ export default function OutfitDescription({ description }: OutfitDescriptionProp
           </div>
           <div>
             <h3 className="text-xs sm:text-sm font-black text-foreground uppercase tracking-wider font-nunito">
-              Deskripsi &amp; Detail Outfit
+              Deskripsi &amp; Detail Produk
             </h3>
             <p className="text-[11px] font-bold text-foreground/50">
               {isLong
                 ? isOpen
                   ? "Klik untuk memperkecil tampilan deskripsi"
                   : "Klik tombol untuk membaca deskripsi lengkap"
-                : "Informasi detail kurasi gaya pakaian ini"}
+                : "Informasi detail koleksi hijab ini"}
             </p>
           </div>
         </div>

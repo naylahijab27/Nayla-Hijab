@@ -53,7 +53,7 @@ export default function HotspotEditor({
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       {/* Interactive Canvas */}
       <div className="space-y-2">
-        <label className="text-sm font-medium">Klik pada gambar untuk pasang pin hotspot:</label>
+        <label className="text-sm font-medium">Klik pada gambar untuk menandai produk:</label>
         <div
           ref={imageRef}
           onClick={handleImageClick}
@@ -173,12 +173,23 @@ export default function HotspotEditor({
                     />
                   </div>
                   <div>
-                    <label className="text-muted-foreground">Affiliate URL</label>
+                    <div className="flex items-center justify-between">
+                      <label className="text-muted-foreground">Sisa Stok</label>
+                      {item.affiliate_url && /^\d+$/.test(item.affiliate_url) ? (
+                        <span className={`text-[10px] font-bold ${parseInt(item.affiliate_url, 10) <= 1 ? "text-red-500" : "text-emerald-600"}`}>
+                          {parseInt(item.affiliate_url, 10) <= 1 ? "Habis" : `${item.affiliate_url} pcs`}
+                        </span>
+                      ) : null}
+                    </div>
                     <input
-                      type="url"
-                      value={item.affiliate_url}
-                      onChange={(e) => updateItem(idx, "affiliate_url", e.target.value)}
-                      placeholder="https://shope.ee/..."
+                      type="number"
+                      min="0"
+                      value={item.affiliate_url || ""}
+                      onChange={(e) => {
+                        const val = e.target.value.replace(/[^\d]/g, "");
+                        updateItem(idx, "affiliate_url", val);
+                      }}
+                      placeholder="mis. 10 (stok <= 1 = habis)"
                       className="mt-1 w-full rounded border border-border bg-background px-2 py-1 text-xs"
                     />
                   </div>

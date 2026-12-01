@@ -269,24 +269,23 @@ export default function BlogEditor({ initialPost }: Props) {
     }
     setSaving(true);
     try {
-      const supabase = createClient();
       const payload = {
         ...form,
         status,
         published_at: status === "published" ? new Date().toISOString() : null,
       };
 
-      let error;
-      if (form.id) {
-        ({ error } = await supabase
-          .from("blog_posts")
-          .update(payload)
-          .eq("id", form.id));
-      } else {
-        ({ error } = await supabase.from("blog_posts").insert(payload));
+      const res = await fetch("/api/admin/blog", {
+        method: form.id ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const resJson = await res.json();
+      if (!res.ok || !resJson.success) {
+        throw new Error(resJson.message || "Gagal menyimpan artikel.");
       }
 
-      if (error) throw error;
       showToast(
         "success",
         status === "published" ? "Artikel berhasil dipublikasikan!" : "Draf tersimpan!"
@@ -871,7 +870,7 @@ export default function BlogEditor({ initialPost }: Props) {
                     onInput={handleEditorInput}
                     onKeyUp={updateActiveFormats}
                     onMouseUp={updateActiveFormats}
-                    data-placeholder="Mulai menulis artikel OOTD di sini... Format teks layaknya di Microsoft Word!"
+                    data-placeholder="Mulai menulis artikel hijab di sini... Format teks layaknya di Microsoft Word!"
                     className="min-h-[480px] bg-white border border-border/70 rounded-2xl p-6 sm:p-10 shadow-sm outline-none text-foreground text-sm sm:text-base leading-relaxed max-w-4xl mx-auto focus:shadow-md transition-shadow
                       [&:empty]:before:content-[attr(data-placeholder)] [&:empty]:before:text-muted-foreground/40 [&:empty]:before:pointer-events-none
                       [&_h1]:text-2xl sm:[&_h1]:text-3xl [&_h1]:font-black [&_h1]:font-nunito [&_h1]:mt-6 [&_h1]:mb-3 [&_h1]:text-foreground
@@ -1035,7 +1034,7 @@ export default function BlogEditor({ initialPost }: Props) {
                     handleAddTag();
                   }
                 }}
-                placeholder="fashion, ootd..."
+                placeholder="hijab, pashmina, perawatan..."
                 className="flex-1 text-xs bg-secondary/50 border border-border rounded-xl px-3 py-2 outline-none focus:border-primary text-foreground placeholder:text-muted-foreground/50"
               />
               <button

@@ -17,11 +17,21 @@ export default function AdminBlogActions({ postId, postSlug }: Props) {
 
   const handleDelete = async () => {
     setDeleting(true);
-    const supabase = createClient();
-    await supabase.from("blog_posts").delete().eq("id", postId);
-    router.refresh();
-    setDeleting(false);
-    setShowConfirm(false);
+    try {
+      const res = await fetch("/api/admin/blog", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: postId }),
+      });
+      if (res.ok) {
+        router.refresh();
+      }
+    } catch {
+      // ignore
+    } finally {
+      setDeleting(false);
+      setShowConfirm(false);
+    }
   };
 
   if (showConfirm) {

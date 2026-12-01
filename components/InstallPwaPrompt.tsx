@@ -114,20 +114,18 @@ export default function InstallPwaPrompt() {
 
         <div className="flex items-start gap-3.5 pr-6">
           {/* Ikon Aplikasi */}
-          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-black/5 shadow-md">
-            <Image
+          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-black/10 bg-black shadow-md p-0.5">
+            <img
               src="/logo-icon.png"
-              alt="My Curated OOTD"
-              fill
-              className="object-cover"
-              sizes="48px"
+              alt="Nayla Hijab"
+              className="h-full w-full object-contain"
             />
           </div>
 
           {/* Teks Judul dan Deskripsi */}
           <div className="space-y-1">
             <h4 className="text-sm sm:text-base font-black leading-snug text-foreground">
-              Pasang My Curated OOTD di HP Anda seperti aplikasi biasa?
+              Pasang Nayla Hijab di HP Anda seperti aplikasi biasa?
             </h4>
             <p className="text-xs font-semibold text-foreground/60 leading-relaxed">
               Buka lebih cepat dari layar utama, tanpa repot buka browser.

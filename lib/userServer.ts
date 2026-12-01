@@ -6,6 +6,9 @@ export type UserProfile = {
   username: string;
   email: string;
   avatar_url: string;
+  full_name: string;
+  phone: string;
+  address: string;
 };
 
 const DEFAULT_USER_PROFILE: UserProfile = {
@@ -13,6 +16,9 @@ const DEFAULT_USER_PROFILE: UserProfile = {
   username: "Pengguna",
   email: "",
   avatar_url: "",
+  full_name: "",
+  phone: "",
+  address: "",
 };
 
 /**
@@ -54,19 +60,25 @@ export async function getUserProfile(): Promise<UserProfile | null> {
   let avatarUrl: string = authUser.user_metadata?.avatar_url || "";
 
   // Ambil dari tabel profiles menggunakan service client (bypass RLS)
-  // — sama persis dengan cara admin mengambil dari admin_settings
   const db = getServiceClient();
+  let fullName = "";
+  let phone = "";
+  let address = "";
+
   if (db) {
     try {
       const { data: profileRow } = await db
         .from("profiles")
-        .select("username, avatar_url")
+        .select("username, avatar_url, full_name, phone, address")
         .eq("id", userId)
         .maybeSingle();
 
       if (profileRow) {
         if (profileRow.avatar_url) avatarUrl = profileRow.avatar_url;
         if (profileRow.username) username = profileRow.username;
+        if (profileRow.full_name) fullName = profileRow.full_name;
+        if (profileRow.phone) phone = profileRow.phone;
+        if (profileRow.address) address = profileRow.address;
       }
     } catch {
       // Fallback ke user_metadata jika query gagal
@@ -78,5 +90,8 @@ export async function getUserProfile(): Promise<UserProfile | null> {
     username,
     email,
     avatar_url: avatarUrl,
+    full_name: fullName,
+    phone,
+    address,
   };
 }

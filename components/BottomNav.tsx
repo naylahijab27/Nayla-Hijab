@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   Home,
-  Bot,
+  MapPin,
   ShoppingBag,
   Heart,
   User,
@@ -83,7 +83,7 @@ export default function BottomNav({ initialIsLoggedIn }: BottomNavProps) {
   }
 
   const isHomeActive = pathname === "/";
-  const isAIActive = pathname?.startsWith("/creator");
+  const isLacakActive = pathname === "/lacak";
   const isKeranjangActive = pathname === "/cart";
   const isFavoritActive = pathname === "/wishlist";
   const isAkunActive = pathname === "/protected" || pathname === "/auth/login";
@@ -100,11 +100,11 @@ export default function BottomNav({ initialIsLoggedIn }: BottomNavProps) {
       requiresAuth: false,
     },
     {
-      id: "tanya-ai",
-      label: "Tanya AI",
-      href: "/creator",
-      icon: Bot,
-      isActive: isAIActive,
+      id: "lacak",
+      label: "Lacak",
+      href: "/lacak",
+      icon: MapPin,
+      isActive: isLacakActive,
       requiresAuth: true,
     },
     {

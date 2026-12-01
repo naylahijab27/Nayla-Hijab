@@ -1,51 +1,33 @@
 import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { createClient } from "@/lib/supabase/server";
-import { isUserAdmin } from "@/lib/admin";
-import { DEFAULT_CATEGORIES } from "@/lib/categories";
-
-// ─── helper: cek apakah request datang dari admin ────────────────────────────
-async function checkAdmin() {
-  const cookieStore = await cookies();
-  const hasAdminCookie =
-    cookieStore.get("admin_session")?.value === "adminootd_authenticated";
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getClaims();
-  return { isAdmin: hasAdminCookie || isUserAdmin(data?.claims), supabase };
-}
+import { getAdminContext, getServiceClient } from "@/lib/adminServer";
 
 // ─── GET /api/categories ─────────────────────────────────────────────────────
 export async function GET() {
   try {
-    const supabase = await createClient();
-    const { data, error } = await supabase
+    const db = getServiceClient();
+    if (!db) {
+      return NextResponse.json({ success: true, categories: [] });
+    }
+
+    const { data, error } = await db
       .from("categories")
       .select("*")
       .order("created_at", { ascending: true });
 
-    if (error || !data || data.length === 0) {
-      // Supabase kosong atau belum dikonfigurasi — kembalikan default bawaan
-      return NextResponse.json({ success: true, categories: DEFAULT_CATEGORIES });
+    if (error) {
+      return NextResponse.json({ success: true, categories: [] });
     }
 
-    // Jika di database sudah ada kategori kustom, pastikan kategori dasar tetap ada
-    const combined = [...data];
-    for (const def of DEFAULT_CATEGORIES) {
-      if (!combined.some((c) => c.slug === def.slug)) {
-        combined.push(def);
-      }
-    }
-
-    return NextResponse.json({ success: true, categories: combined });
+    return NextResponse.json({ success: true, categories: data ?? [] });
   } catch {
-    return NextResponse.json({ success: true, categories: DEFAULT_CATEGORIES });
+    return NextResponse.json({ success: true, categories: [] });
   }
 }
 
 // ─── POST /api/categories ────────────────────────────────────────────────────
 export async function POST(req: NextRequest) {
   try {
-    const { isAdmin, supabase } = await checkAdmin();
+    const { isAdmin } = await getAdminContext();
 
     if (!isAdmin) {
       return NextResponse.json(
@@ -54,6 +36,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const db = getServiceClient();
     const body = await req.json();
     const { name, description } = body;
 
@@ -71,19 +54,18 @@ export async function POST(req: NextRequest) {
       .replace(/[\s_-]+/g, "-")
       .replace(/^-+|-+$/g, "");
 
-    const { data, error } = await supabase
-      .from("categories")
-      .insert({
-        name: name.trim(),
-        slug: slug || `category-${Date.now()}`,
-        description: description?.trim() || "",
-      })
-      .select()
-      .single();
+    if (db) {
+      const { data, error } = await db
+        .from("categories")
+        .insert({
+          name: name.trim(),
+          slug: slug || `category-${Date.now()}`,
+          description: description?.trim() || "",
+        })
+        .select()
+        .single();
 
-    if (error) {
-      // Jika Supabase belum dikonfigurasi, buat objek lokal saja
-      if (error.message?.includes("not configured") || error.code === "PGRST116") {
+      if (error) {
         return NextResponse.json({
           success: true,
           category: {
@@ -96,10 +78,21 @@ export async function POST(req: NextRequest) {
           local: true,
         });
       }
-      throw error;
+
+      return NextResponse.json({ success: true, category: data });
     }
 
-    return NextResponse.json({ success: true, category: data });
+    return NextResponse.json({
+      success: true,
+      category: {
+        id: `cat-${Date.now()}`,
+        name: name.trim(),
+        slug,
+        description: description?.trim() || "",
+        created_at: new Date().toISOString(),
+      },
+      local: true,
+    });
   } catch (err: any) {
     return NextResponse.json(
       { success: false, message: err?.message || "Server error" },
@@ -111,12 +104,21 @@ export async function POST(req: NextRequest) {
 // ─── DELETE /api/categories ──────────────────────────────────────────────────
 export async function DELETE(req: NextRequest) {
   try {
-    const { isAdmin, supabase } = await checkAdmin();
+    const { isAdmin } = await getAdminContext();
 
     if (!isAdmin) {
       return NextResponse.json(
         { success: false, message: "Akses ditolak." },
         { status: 403 }
+      );
+    }
+
+    const db = getServiceClient();
+
+    if (!db) {
+      return NextResponse.json(
+        { success: false, message: "Koneksi database tidak tersedia." },
+        { status: 503 }
       );
     }
 
@@ -137,13 +139,31 @@ export async function DELETE(req: NextRequest) {
       );
     }
 
-    let query = supabase.from("categories").delete();
+    let deleteError: any = null;
+
     if (id) {
-      const { error } = await query.eq("id", id);
-      if (error) throw error;
+      const { error } = await db.from("categories").delete().eq("id", id);
+      deleteError = error;
     } else {
-      const { error } = await query.eq("slug", slug);
-      if (error) throw error;
+      const { error } = await db.from("categories").delete().eq("slug", slug);
+      deleteError = error;
+    }
+
+    if (deleteError) {
+      // Kode 42501 = permission denied — migration grant belum dijalankan
+      const isPermission =
+        deleteError.code === "42501" ||
+        deleteError.message?.includes("permission denied");
+
+      return NextResponse.json(
+        {
+          success: false,
+          message: isPermission
+            ? "Izin hapus kategori belum dikonfigurasi. Jalankan migration fix_all_permissions.sql di Supabase Dashboard."
+            : deleteError.message || "Gagal menghapus kategori.",
+        },
+        { status: isPermission ? 403 : 500 }
+      );
     }
 
     return NextResponse.json({ success: true });

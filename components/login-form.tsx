@@ -22,41 +22,26 @@ function sanitizeNext(next?: string): string {
 }
 
 async function resolveEmailFromIdentifier(
-  supabase: ReturnType<typeof createClient>,
+  _supabase: ReturnType<typeof createClient>,
   identifier: string
 ): Promise<string> {
-  let emailToUse = identifier.trim();
+  const cleanIdentifier = identifier.trim();
+  if (cleanIdentifier.includes("@")) return cleanIdentifier.toLowerCase();
 
-  if (!emailToUse.includes("@")) {
-    const cleanId = emailToUse.trim();
-    const underscoreVersion = cleanId.replace(/\s+/g, "_");
-    const spaceVersion = cleanId.replace(/_+/g, " ");
+  try {
+    const res = await fetch("/api/auth/resolve-username", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: cleanIdentifier }),
+    });
+    const json = await res.json();
+    if (json?.email) return json.email;
+  } catch {}
 
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("email")
-      .or(`username.ilike.${cleanId},username.ilike.${underscoreVersion},username.ilike.${spaceVersion}`)
-      .maybeSingle();
-
-    if (profile?.email) {
-      emailToUse = profile.email;
-    } else {
-      const { data: singleProfile } = await supabase
-        .from("profiles")
-        .select("email")
-        .ilike("username", cleanId)
-        .maybeSingle();
-
-      if (singleProfile?.email) {
-        emailToUse = singleProfile.email;
-      } else {
-        emailToUse = `${cleanId.toLowerCase()}@user.curatedootd.com`;
-      }
-    }
-  }
-
-  return emailToUse;
+  return cleanIdentifier;
 }
+
+const MAX_LOGIN_ATTEMPTS = 3;
 
 export function LoginForm({
   className,
@@ -113,7 +98,7 @@ export function LoginForm({
       if (storedLock && storedLock > now) {
         setLockUntil(storedLock);
         setRemainingSeconds(Math.ceil((storedLock - now) / 1000));
-        setFailedAttempts(storedAttempts || 5);
+        setFailedAttempts(storedAttempts || MAX_LOGIN_ATTEMPTS);
       } else if (storedLock && storedLock <= now) {
         localStorage.removeItem("ootd_login_lock_until");
         localStorage.removeItem("ootd_login_failed_attempts");
@@ -161,7 +146,7 @@ export function LoginForm({
       const m = Math.floor(s / 60);
       const remSec = s % 60;
       const formatted = m > 0 ? `${m} menit ${remSec} detik` : `${remSec} detik`;
-      setError(`Terlalu banyak percobaan gagal (5 kali). Harap tunggu ${formatted} sebelum mencoba lagi.`);
+      setError(`Terlalu banyak percobaan gagal (${MAX_LOGIN_ATTEMPTS} kali). Harap tunggu ${formatted} sebelum mencoba lagi.`);
       return;
     }
 
@@ -201,44 +186,37 @@ export function LoginForm({
     try {
       const trimmedIdentifier = identifier.trim().toLowerCase();
 
-      // ── Admin ─────────────────────────────────────────────
-      if (
-        (trimmedIdentifier === "adminootd" || trimmedIdentifier === "adminootd@gmail.com") &&
-        password === "admin1027"
-      ) {
-        // Reset hitungan gagal jika login berhasil
-        try {
-          localStorage.removeItem("ootd_login_failed_attempts");
-          localStorage.removeItem("ootd_login_lock_until");
-        } catch {}
+      // ── Coba Login Admin via /api/admin-auth Terlebih Dahulu ───
+      try {
+        const resAdmin = await fetch("/api/admin-auth", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "login", username: trimmedIdentifier, password }),
+        });
 
-        try {
-          const { error: supaErr } = await supabase.auth.signInWithPassword({
-            email: "adminootd@gmail.com",
-            password: "admin1027",
-          });
-          if (!supaErr) {
-            router.push(redirectTo.startsWith("/admin") ? redirectTo : "/admin");
-            router.refresh();
-            return;
-          }
-        } catch { /* lanjut ke fallback */ }
+        if (resAdmin.ok) {
+          try {
+            localStorage.removeItem("ootd_login_failed_attempts");
+            localStorage.removeItem("ootd_login_lock_until");
+          } catch {}
 
-        try {
-          const res = await fetch("/api/admin-auth", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "login", username: trimmedIdentifier, password }),
-          });
-          if (res.ok) {
-            window.location.href = redirectTo.startsWith("/admin") ? redirectTo : "/admin";
-            return;
-          }
-        } catch { /* lanjut ke fallback */ }
+          // Coba sync session supabase jika akun admin terdaftar di Supabase Auth
+          try {
+            const adminData = await resAdmin.json();
+            if (adminData?.user?.email) {
+              await supabase.auth.signInWithPassword({
+                email: adminData.user.email,
+                password,
+              });
+            }
+          } catch {}
 
-        sessionStorage.setItem("admin_fallback_auth", "adminootd_authenticated");
-        window.location.href = redirectTo.startsWith("/admin") ? redirectTo : "/admin";
-        return;
+          sessionStorage.setItem("admin_fallback_auth", "adminootd_authenticated");
+          window.location.href = redirectTo.startsWith("/admin") ? redirectTo : "/admin";
+          return;
+        }
+      } catch {
+        // Lanjut ke pemeriksaan Supabase jika fetch gagal
       }
 
       // ── User biasa ────────────────────────────────────────
@@ -273,7 +251,7 @@ export function LoginForm({
         localStorage.setItem("ootd_login_failed_attempts", newAttempts.toString());
       } catch {}
 
-      if (newAttempts >= 5) {
+      if (newAttempts >= MAX_LOGIN_ATTEMPTS) {
         const lockoutDurationMs = 2 * 60 * 1000; // 2 menit
         const lockTime = Date.now() + lockoutDurationMs;
         setLockUntil(lockTime);
@@ -281,14 +259,14 @@ export function LoginForm({
         try {
           localStorage.setItem("ootd_login_lock_until", lockTime.toString());
         } catch {}
-        setError("Anda telah 5 kali salah memasukkan username/email atau kata sandi. Silakan tunggu 2 menit sebelum mencoba lagi.");
+        setError(`Anda telah ${MAX_LOGIN_ATTEMPTS} kali salah memasukkan username/email atau kata sandi. Silakan tunggu 2 menit sebelum mencoba lagi.`);
       } else {
-        const sisaPercobaan = 5 - newAttempts;
+        const sisaPercobaan = MAX_LOGIN_ATTEMPTS - newAttempts;
         const msg = err instanceof Error ? err.message : "Terjadi kesalahan saat masuk";
         const baseMsg = msg.includes("Invalid login credentials")
           ? "Email/Username atau kata sandi tidak cocok."
           : msg;
-        setError(`${baseMsg} (Percobaan ${newAttempts}/5. Tersisa ${sisaPercobaan} kali lagi)`);
+        setError(`${baseMsg} (Percobaan ${newAttempts}/${MAX_LOGIN_ATTEMPTS}. Tersisa ${sisaPercobaan} kali lagi)`);
       }
     } finally {
       setIsLoading(false);

@@ -4,12 +4,15 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
-import { Camera, Eye, EyeOff, Check, X, ShieldCheck, User, Trash2, AlertTriangle } from "lucide-react";
+import { Eye, EyeOff, Check, X, ShieldCheck, User, AlertTriangle, CheckCircle2, XCircle, MapPin, Phone } from "lucide-react";
 
 interface ProfileEditorProps {
   initialUsername: string;
   initialEmail: string;
   initialAvatarUrl?: string;
+  initialFullName?: string;
+  initialPhone?: string;
+  initialAddress?: string;
   isAdmin?: boolean;
 }
 
@@ -17,18 +20,23 @@ export default function ProfileEditor({
   initialUsername,
   initialEmail,
   initialAvatarUrl = "",
+  initialFullName = "",
+  initialPhone = "",
+  initialAddress = "",
   isAdmin = false,
 }: ProfileEditorProps) {
-  const [avatarUrl, setAvatarUrl] = useState(initialAvatarUrl);      // untuk preview
-  const [uploadedAvatarUrl, setUploadedAvatarUrl] = useState(initialAvatarUrl); // URL final (bukan base64)
-  const [isUploading, setIsUploading] = useState(false);
+  const uploadedAvatarUrl = initialAvatarUrl;
   const [displayName, setDisplayName] = useState(initialUsername);
   const [email, setEmail] = useState(initialEmail);
+  const [fullName, setFullName] = useState(initialFullName);
+  const [phone, setPhone] = useState(initialPhone);
+  const [address, setAddress] = useState(initialAddress);
   const [newPassword, setNewPassword] = useState("");
   const [repeatPassword, setRepeatPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showRepeatPassword, setShowRepeatPassword] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [modalPopup, setModalPopup] = useState<{ type: "success" | "error"; title: string; message: string } | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [deletePassword, setDeletePassword] = useState("");
   const [showDeletePassword, setShowDeletePassword] = useState(false);
@@ -45,65 +53,30 @@ export default function ProfileEditor({
     newPassword.length === 0 ||
     (hasMinLength && hasUppercase && hasLowercase && hasNumber && hasSymbol);
 
-  const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (file.size > 2 * 1024 * 1024) {
-      setMessage({ type: "error", text: "Ukuran foto maksimal 2MB. Silakan kompres gambar terlebih dahulu." });
-      e.target.value = "";
-      return;
-    }
-
-    // Preview lokal instan (base64 hanya untuk tampilan)
-    const reader = new FileReader();
-    reader.onloadend = () => setAvatarUrl(reader.result as string);
-    reader.readAsDataURL(file);
-
-    // Upload ke server dan simpan URL final
-    setIsUploading(true);
-    try {
-      const formData = new FormData();
-      formData.append("file", file);
-      const res = await fetch("/api/upload-avatar", { method: "POST", body: formData });
-      const contentType = res.headers.get("content-type") || "";
-      if (!contentType.includes("application/json")) {
-        setMessage({ type: "error", text: "Gagal mengunggah foto. Coba lagi." });
-        setAvatarUrl(uploadedAvatarUrl); // rollback preview
-        return;
-      }
-      const json = await res.json();
-      if (json.success && json.url) {
-        setAvatarUrl(json.url);           // update preview ke URL asli
-        setUploadedAvatarUrl(json.url);   // simpan URL final
-      } else {
-        setMessage({ type: "error", text: json.error || "Gagal mengunggah foto." });
-        setAvatarUrl(uploadedAvatarUrl); // rollback preview
-      }
-    } catch {
-      setMessage({ type: "error", text: "Gagal mengunggah foto. Periksa koneksi internet." });
-      setAvatarUrl(uploadedAvatarUrl); // rollback preview
-    } finally {
-      setIsUploading(false);
-    }
-  };
-
-  const handleRemoveAvatar = () => {
-    setAvatarUrl("");
-    setUploadedAvatarUrl("");
-  };
-
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setMessage(null);
 
     if (newPassword && !isPasswordValid) {
-      setMessage({ type: "error", text: "Kata sandi baru belum memenuhi kriteria keamanan." });
+      const errText = "Kata sandi baru belum memenuhi kriteria keamanan.";
+      setMessage({ type: "error", text: errText });
+      setModalPopup({
+        type: "error",
+        title: "Pembaruan Gagal",
+        message: errText,
+      });
       setIsLoading(false);
       return;
     }
     if (newPassword && newPassword !== repeatPassword) {
-      setMessage({ type: "error", text: "Konfirmasi kata sandi baru tidak cocok." });
+      const errText = "Konfirmasi kata sandi baru tidak cocok.";
+      setMessage({ type: "error", text: errText });
+      setModalPopup({
+        type: "error",
+        title: "Pembaruan Gagal",
+        message: errText,
+      });
       setIsLoading(false);
       return;
     }
@@ -128,7 +101,27 @@ export default function ProfileEditor({
           throw new Error(`Server error (${res.status}). Coba muat ulang halaman.`);
         }
         const data = await res.json();
-        if (!res.ok) throw new Error(data.message || "Gagal memperbarui profil admin");
+        if (!res.ok || !data.success) throw new Error(data.message || "Gagal memperbarui profil admin");
+
+        if (data.reauthenticate) {
+          const supabase = createClient();
+          await supabase.auth.signOut();
+          sessionStorage.removeItem("admin_fallback_auth");
+
+          const successText = data.message || "Kredensial admin berhasil diperbarui. Silakan login kembali.";
+          setMessage({ type: "success", text: successText });
+          setModalPopup({
+            type: "success",
+            title: "Kredensial Diperbarui",
+            message: successText,
+          });
+          setNewPassword("");
+          setRepeatPassword("");
+          setTimeout(() => {
+            window.location.href = "/auth/login?next=/admin/settings&credentials=updated";
+          }, 2000);
+          return;
+        }
       } else {
         const supabase = createClient();
         const updateData: {
@@ -152,6 +145,9 @@ export default function ProfileEditor({
           body: JSON.stringify({
             avatar_url: uploadedAvatarUrl,
             username: displayName,
+            full_name: fullName,
+            phone: phone,
+            address: address,
           }),
         });
         const syncData = await syncRes.json();
@@ -160,9 +156,12 @@ export default function ProfileEditor({
         }
 
         if (emailChanged && email.trim()) {
-          setMessage({
+          const succText = `Profil berhasil diperbarui! Email konfirmasi telah dikirim ke ${email.trim()}. Cek inbox Anda untuk mengaktifkan email baru.`;
+          setMessage({ type: "success", text: succText });
+          setModalPopup({
             type: "success",
-            text: `Profil berhasil diperbarui! Email konfirmasi telah dikirim ke ${email.trim()}. Cek inbox Anda untuk mengaktifkan email baru.`,
+            title: "Berhasil Diperbarui!",
+            message: succText,
           });
           setNewPassword("");
           setRepeatPassword("");
@@ -172,14 +171,28 @@ export default function ProfileEditor({
         }
       }
 
-      setMessage({ type: "success", text: "Profil berhasil diperbarui!" });
+      const successText = isAdmin
+        ? "Profil dan kredensial admin berhasil diperbarui!"
+        : "Profil berhasil diperbarui!";
+      setMessage({ type: "success", text: successText });
+      setModalPopup({
+        type: "success",
+        title: "Berhasil Diperbarui!",
+        message: successText,
+      });
       setNewPassword("");
       setRepeatPassword("");
-      setTimeout(() => window.location.reload(), 800);
+      setTimeout(() => window.location.reload(), 1500);
     } catch (err: unknown) {
+      const errText = err instanceof Error ? err.message : "Terjadi kesalahan saat menyimpan perubahan";
       setMessage({
         type: "error",
-        text: err instanceof Error ? err.message : "Terjadi kesalahan saat menyimpan perubahan",
+        text: errText,
+      });
+      setModalPopup({
+        type: "error",
+        title: "Gagal Menyimpan",
+        message: errText,
       });
     } finally {
       setIsLoading(false);
@@ -290,6 +303,69 @@ export default function ProfileEditor({
             />
           </div>
         </div>
+
+        {/* ── Informasi Pengiriman (hanya user biasa) ── */}
+        {!isAdmin && (
+          <div className="border-t border-border pt-5 space-y-4">
+            <div>
+              <h3 className="font-black font-nunito text-base text-foreground flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-primary" />
+                Informasi Pengiriman
+              </h3>
+              <p className="text-xs font-bold text-foreground/60 mt-0.5">
+                Kurir menggunakan data ini untuk mengantar pesanan ke rumahmu.
+              </p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <label htmlFor="full-name" className="text-xs font-black text-foreground">
+                  Nama Lengkap
+                </label>
+                <div className="relative">
+                  <User className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-foreground/30 pointer-events-none" />
+                  <input
+                    id="full-name"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    placeholder="Nama lengkap penerima"
+                    className="w-full rounded-xl border border-border bg-primary/5 pl-9 pr-3.5 py-2.5 text-xs sm:text-sm font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                  />
+                </div>
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="phone-number" className="text-xs font-black text-foreground">
+                  Nomor WhatsApp
+                </label>
+                <div className="relative">
+                  <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-foreground/30 pointer-events-none" />
+                  <input
+                    id="phone-number"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="mis. 08123456789"
+                    className="w-full rounded-xl border border-border bg-primary/5 pl-9 pr-3.5 py-2.5 text-xs sm:text-sm font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor="delivery-address" className="text-xs font-black text-foreground">
+                Alamat Pengiriman Lengkap
+              </label>
+              <textarea
+                id="delivery-address"
+                rows={3}
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota, kode pos…"
+                className="w-full rounded-xl border border-border bg-primary/5 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+              />
+            </div>
+          </div>
+        )}
 
         {/* ── Ganti Password ── */}
         <div className="border-t border-border pt-5 space-y-4">
@@ -431,6 +507,54 @@ export default function ProfileEditor({
               {isDeleting ? "Memproses..." : "Hapus Akun Saya"}
             </button>
           </form>
+        </div>
+      )}
+
+      {/* ── Modal Pop-up Berhasil / Gagal ── */}
+      {modalPopup && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-in fade-in duration-200">
+          <div
+            className="w-full max-w-sm rounded-[2rem] border-2 border-border bg-white p-6 shadow-cartoon-lg text-center space-y-4 animate-in zoom-in-95 duration-200"
+            role="dialog"
+            aria-modal="true"
+          >
+            <div
+              className={cn(
+                "mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-border shadow-cartoon-sm",
+                modalPopup.type === "success"
+                  ? "bg-secondary text-primary"
+                  : "bg-destructive/10 text-destructive"
+              )}
+            >
+              {modalPopup.type === "success" ? (
+                <CheckCircle2 className="h-9 w-9 text-emerald-600" />
+              ) : (
+                <XCircle className="h-9 w-9 text-destructive" />
+              )}
+            </div>
+
+            <div className="space-y-1.5">
+              <h3 className="text-xl font-black font-nunito tracking-tight text-foreground">
+                {modalPopup.title}
+              </h3>
+              <p className="text-xs sm:text-sm font-bold text-foreground/75 leading-relaxed">
+                {modalPopup.message}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setModalPopup(null)}
+              className={cn(
+                "cartoon-btn w-full py-2.5 text-xs sm:text-sm font-black",
+                modalPopup.type === "success"
+                  ? "bg-primary text-white hover:bg-primary/90"
+                  : "bg-white text-foreground border border-border hover:bg-muted"
+              )}
+            >
+              Mengerti
+            </button>
+          </div>
         </div>
       )}
     </div>

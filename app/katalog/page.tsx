@@ -8,8 +8,8 @@ import { cookies } from "next/headers";
 import { isUserAdmin } from "@/lib/admin";
 
 export const metadata = {
-  title: "Katalog Outfit Lengkap - My Curated OOTD",
-  description: "Jelajahi seluruh katalog dan koleksi pakaian, padu padan OOTD, dan rekomendasi fashion terbaik.",
+  title: "Katalog Hijab & Busana Muslimah - Nayla Hijab",
+  description: "Jelajahi seluruh katalog dan koleksi hijab, pashmina, busana muslimah, dan aksesoris terbaik dari Nayla Hijab.",
 };
 
 export default async function KatalogPage() {
@@ -49,10 +49,10 @@ export default async function KatalogPage() {
             </div>
             <div>
               <h1 className="text-2xl sm:text-3xl font-black font-nunito tracking-tight text-foreground">
-                Katalog Outfit
+                Katalog Hijab
               </h1>
               <p className="text-xs sm:text-sm text-foreground/70">
-                Temukan seluruh inspirasi gaya, paduan fashion harian, dan rekomendasi kurasi kami.
+                Temukan koleksi hijab, pashmina, busana muslimah, dan aksesoris pilihan kami.
               </p>
             </div>
           </div>
@@ -60,12 +60,12 @@ export default async function KatalogPage() {
 
         <div className="flex items-center gap-2">
           <span className="text-xs font-black px-3.5 py-1.5 rounded-full bg-secondary border border-border text-foreground">
-            Total {displayOutfits.length} Outfit
+            Total {displayOutfits.length} Produk
           </span>
         </div>
       </div>
 
-      {/* Outfit Explorer with Filter & Search */}
+      {/* Katalog Hijab dengan Filter & Pencarian */}
       <HomeClient outfits={displayOutfits} isLoggedIn={isLoggedIn} />
     </main>
   );

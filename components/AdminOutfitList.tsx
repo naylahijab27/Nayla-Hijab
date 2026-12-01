@@ -22,14 +22,18 @@ export default function AdminOutfitList({ initialOutfits }: { initialOutfits: Ou
     setDeletingId(id);
     setErrorMsg(null);
     try {
-      const supabase = createClient();
-      // Delete child items first (FK constraint)
-      await supabase.from("outfit_items").delete().eq("outfit_id", id);
-      const { error } = await supabase.from("outfits").delete().eq("id", id);
-      if (error) throw error;
+      const res = await fetch("/api/admin/outfits", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id }),
+      });
+      const resJson = await res.json();
+      if (!res.ok || !resJson.success) {
+        throw new Error(resJson.message || "Gagal menghapus produk hijab.");
+      }
       setOutfits((prev) => prev.filter((o) => o.id !== id));
     } catch (err: any) {
-      setErrorMsg(err.message || "Gagal menghapus outfit.");
+      setErrorMsg(err.message || "Gagal menghapus produk hijab.");
     } finally {
       setDeletingId(null);
       setConfirmId(null);
@@ -39,12 +43,12 @@ export default function AdminOutfitList({ initialOutfits }: { initialOutfits: Ou
   if (outfits.length === 0) {
     return (
       <div className="cartoon-card bg-white/60 backdrop-blur-xl p-12 text-center">
-        <p className="text-sm font-bold text-foreground/70">Belum ada outfit yang diunggah.</p>
+        <p className="text-sm font-bold text-foreground/70">Belum ada produk hijab yang diunggah.</p>
         <Link
           href="/admin/outfit/new"
           className="cartoon-btn mt-4 inline-block bg-primary px-5 py-2 text-xs font-black text-white"
         >
-          Unggah outfit pertama Anda
+          Unggah produk hijab pertama Anda
         </Link>
       </div>
     );
@@ -71,7 +75,7 @@ export default function AdminOutfitList({ initialOutfits }: { initialOutfits: Ou
                   <AlertTriangle className="h-6 w-6 text-foreground" />
                 </div>
                 <div>
-                  <p className="text-sm font-black text-foreground">Hapus outfit ini?</p>
+                  <p className="text-sm font-black text-foreground">Hapus produk hijab ini?</p>
                   <p className="mt-1 text-xs font-bold text-foreground/70">
                     Semua hotspot produk juga akan ikut terhapus.
                   </p>

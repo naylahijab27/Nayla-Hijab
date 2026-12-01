@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import nodemailer from "nodemailer";
+import { generateNaylaEmailHtml, NAYLA_LOGO_PATH } from "@/lib/emailTemplate";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -91,26 +92,29 @@ export async function POST(req: NextRequest) {
           },
         });
 
+        const htmlContent = generateNaylaEmailHtml({
+          title: "Verifikasi Pendaftaran Akun",
+          subtitle: "Koleksi Hijab Cantik • Tampil Anggun",
+          recipientGreeting: `Halo ${displayName || username || "Pelanggan"},`,
+          messageContent:
+            "Terima kasih telah mendaftar di Nayla Hijab. Masukkan kode verifikasi (OTP) berikut untuk menyelesaikan pembuatan akun Anda:",
+          otpCode: otp,
+          footerNote:
+            "Kode ini hanya berlaku selama 10 menit. Jangan bagikan kode ini kepada siapa pun.",
+        });
+
         await transporter.sendMail({
-          from: `"MY CURATED OOTD" <${gmailUser}>`,
+          from: `"Nayla Hijab" <${gmailUser}>`,
           to: cleanEmail,
-          subject: `${otp} adalah Kode Verifikasi Curated OOTD Anda`,
-          html: `
-            <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 500px; margin: 0 auto; padding: 24px; border: 1px solid #fed7e2; border-radius: 16px; background-color: #fff;">
-              <div style="text-align: center; margin-bottom: 20px;">
-                <h1 style="color: #ff2b85; margin: 0; font-size: 24px; font-weight: 900;">MY CURATED OOTD</h1>
-                <p style="color: #718096; font-size: 13px; margin-top: 4px;">Pusat Inspirasi Fashion & Koleksi Gaya</p>
-              </div>
-              <p style="color: #2d3748; font-size: 14px; font-weight: 600;">Halo <strong>${displayName || username}</strong>,</p>
-              <p style="color: #4a5568; font-size: 13px; line-height: 1.6;">Terima kasih telah mendaftar di Curated OOTD. Gunakan kode verifikasi (OTP) berikut untuk menyelesaikan pembuatan akun Anda:</p>
-              <div style="text-align: center; margin: 28px 0;">
-                <span style="display: inline-block; font-size: 32px; font-weight: 900; letter-spacing: 6px; color: #ff2b85; background: #fff1f5; border: 2px dashed #ff2b85; padding: 12px 28px; border-radius: 12px;">
-                  ${otp}
-                </span>
-              </div>
-              <p style="color: #a0aec0; font-size: 11px; text-align: center; margin-top: 24px;">Kode ini hanya berlaku selama 10 menit. Jangan bagikan kode ini kepada siapa pun.</p>
-            </div>
-          `,
+          subject: `${otp} adalah Kode Verifikasi Nayla Hijab Anda`,
+          html: htmlContent,
+          attachments: [
+            {
+              filename: "logo-icon.png",
+              path: NAYLA_LOGO_PATH,
+              cid: "naylalogo",
+            },
+          ],
         });
 
         return NextResponse.json({

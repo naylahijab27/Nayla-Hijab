@@ -39,6 +39,9 @@ export default async function ProtectedPage() {
         initialUsername={profile.username}
         initialEmail={profile.email}
         initialAvatarUrl={profile.avatar_url}
+        initialFullName={profile.full_name}
+        initialPhone={profile.phone}
+        initialAddress={profile.address}
         isAdmin={false}
       />
     </div>

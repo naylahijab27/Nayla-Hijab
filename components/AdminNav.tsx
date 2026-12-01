@@ -20,7 +20,7 @@ export default function AdminNav() {
   const navItems = [
     {
       href: "/admin",
-      label: "Kelola Outfit",
+      label: "Kelola Produk",
       icon: LayoutGrid,
       exact: true,
     },
@@ -90,7 +90,7 @@ export default function AdminNav() {
           className="cartoon-btn shimmer inline-flex shrink-0 items-center gap-1.5 px-3.5 py-1.5 text-xs font-black bg-primary text-white whitespace-nowrap shadow-cartoon-sm hover:scale-105 active:scale-95 transition-all rounded-full"
         >
           <PlusCircle className="h-3.5 w-3.5" />
-          <span>Tambah Gaya</span>
+          <span>Tambah Produk</span>
         </Link>
       </div>
     </nav>

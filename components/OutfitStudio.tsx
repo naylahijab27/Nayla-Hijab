@@ -187,7 +187,7 @@ export default function OutfitStudio() {
   const handleCreateCustomItem = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newItemName.trim() || !newItemImageUrl.trim()) {
-      alert("Nama pakaian dan URL foto wajib diisi!");
+      alert("Nama produk dan URL foto wajib diisi!");
       return;
     }
 
@@ -215,19 +215,19 @@ export default function OutfitStudio() {
 
   const handleSaveOutfit = () => {
     if (selectedItems.length === 0) {
-      alert("Pilih minimal 1 item untuk membuat outfit!");
+      alert("Pilih minimal 1 produk untuk membuat koleksi hijab!");
       return;
     }
 
     saveUserCreatedOutfit({
-      title: title || "Kreasi OOTD Saya",
-      description: description || "Kombinasi warna dan pakaian hasil padu padan personal.",
+      title: title || "Kreasi Gaya Hijab Saya",
+      description: description || "Kombinasi warna hijab dan busana muslimah hasil padu padan personal.",
       skinToneRecommendation: skinToneTarget,
       category: selectedCategory,
-      tags: [selectedCategory, skinToneTarget, "Custom Styling"],
+      tags: [selectedCategory, skinToneTarget, "Padu Padan Hijab"],
       items: selectedItems,
       canvasBgColor: canvasBg,
-      authorName: "Kreator OOTD",
+      authorName: "Kreator Gaya Hijab",
       customColors: customColors,
     });
 
@@ -243,13 +243,13 @@ export default function OutfitStudio() {
           <div className="space-y-2.5 max-w-2xl">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3.5 py-1 text-xs font-black text-foreground shadow-cartoon-sm">
               <Palette className="h-3.5 w-3.5 text-primary" />
-              Studio Padu Padan &amp; Kustomisasi Warna Busana
+              Studio Padu Padan Hijab &amp; Kustomisasi Warna
             </div>
             <h1 className="text-2xl sm:text-3xl font-black font-nunito tracking-tight text-foreground">
-              Studio Desain &amp; Kustomisasi Outfit
+              Studio Desain &amp; Kustomisasi Gaya Hijab
             </h1>
             <p className="text-xs sm:text-sm font-semibold text-foreground/75 leading-relaxed">
-              Atur dan kombinasikan atasan, bawahan, serta aksesoris secara langsung. Anda dapat mengubah warna masing-masing pakaian sesuai selera, mengganti koleksi busana, dan langsung membeli produk aslinya!
+              Atur dan kombinasikan hijab, atasan, bawahan, serta aksesoris secara langsung. Anda dapat mengubah warna setiap produk sesuai selera, menyusun koleksi busana muslimah, dan langsung membeli produk pilihannya.
             </p>
           </div>
 
@@ -300,7 +300,7 @@ export default function OutfitStudio() {
             <div className="flex items-center justify-between border-b border-border pb-3">
               <span className="text-xs font-black uppercase tracking-wider text-foreground flex items-center gap-1.5 font-nunito">
                 <ShoppingBag className="h-4 w-4 text-primary" />
-                Rincian Belanja Outfit ({selectedItems.length} Item Terpilih)
+                Rincian Belanja Produk ({selectedItems.length} Item Terpilih)
               </span>
               <span className="text-sm font-black text-foreground font-mono">
                 Total: Rp {totalOutfitPrice.toLocaleString("id-ID")}
@@ -341,7 +341,7 @@ export default function OutfitStudio() {
 
               {selectedItems.length === 0 && (
                 <p className="py-4 text-center text-xs font-bold text-foreground/50">
-                  Belum ada pakaian yang dipilih di kanvas.
+                  Belum ada produk yang dipilih di kanvas.
                 </p>
               )}
             </div>
@@ -356,10 +356,10 @@ export default function OutfitStudio() {
               <div>
                 <h3 className="font-black text-base text-foreground font-nunito flex items-center gap-2">
                   <Palette className="h-4 w-4 text-primary" />
-                  Kustomisasi Warna Busana
+                  Kustomisasi Warna Produk
                 </h3>
                 <p className="text-xs font-semibold text-foreground/70 mt-0.5">
-                  Ubah warna atasan, bawahan, dan aksesoris Anda secara mandiri
+                  Ubah warna hijab, atasan, bawahan, dan aksesoris Anda secara mandiri
                 </p>
               </div>
             </div>
@@ -455,26 +455,26 @@ export default function OutfitStudio() {
             <div className="space-y-3 pt-2">
               <div>
                 <label className="block text-xs font-black text-foreground mb-1 font-nunito">
-                  Nama Gaya / Judul OOTD
+                  Nama Koleksi / Judul Gaya Hijab
                 </label>
                 <input
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="misal: Kasual Harian Nuansa Bumi"
+                  placeholder="misal: Hijab Harian Nuansa Bumi"
                   className="w-full rounded-xl border border-border bg-white px-3 py-2 text-xs font-bold text-foreground shadow-cartoon-sm focus:outline-none focus:bg-primary/10"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-black text-foreground mb-1 font-nunito">
-                  Deskripsi Gaya &amp; Nuansa
+                  Deskripsi Koleksi &amp; Nuansa
                 </label>
                 <textarea
                   rows={2}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Ceritakan paduan warna dan vibe outfit ini..."
+                  placeholder="Ceritakan paduan warna hijab dan nuansa koleksi ini..."
                   className="w-full rounded-xl border border-border bg-white px-3 py-2 text-xs font-bold text-foreground shadow-cartoon-sm focus:outline-none focus:bg-primary/10 resize-none"
                 />
               </div>
@@ -482,7 +482,7 @@ export default function OutfitStudio() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-black text-foreground mb-1 font-nunito">
-                    Kategori Gaya
+                    Kategori Produk
                   </label>
                   <select
                     value={selectedCategory}
@@ -520,10 +520,10 @@ export default function OutfitStudio() {
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div>
                 <h3 className="font-black text-base text-foreground font-nunito">
-                  Koleksi Lemari Pakaian
+                  Koleksi Produk Pilihan
                 </h3>
                 <p className="text-xs font-semibold text-foreground/70 mt-0.5">
-                  Klik pakaian untuk menempatkannya pada kanvas
+                  Klik produk untuk menempatkannya pada kanvas
                 </p>
               </div>
 
@@ -531,7 +531,7 @@ export default function OutfitStudio() {
                 onClick={() => setShowAddCustomItem(!showAddCustomItem)}
                 className="inline-flex items-center gap-1 rounded-full border border-border bg-secondary px-3 py-1.5 text-xs font-black text-foreground shadow-cartoon-sm hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all"
               >
-                <Plus className="h-3.5 w-3.5" /> Tambah Baju
+                <Plus className="h-3.5 w-3.5" /> Tambah Produk
               </button>
             </div>
 
@@ -542,14 +542,14 @@ export default function OutfitStudio() {
                 className="space-y-3 rounded-2xl border border-border bg-primary/5 p-4 text-xs shadow-cartoon-sm"
               >
                 <h4 className="font-black text-foreground font-nunito text-sm">
-                  Tambah Pakaian Custom Sendiri
+                  Tambah Produk Custom Sendiri
                 </h4>
 
                 <div className="grid grid-cols-2 gap-2">
                   <input
                     type="text"
                     required
-                    placeholder="Nama Baju (mis: Kaos Boxy Hitam)"
+                    placeholder="Nama Produk (mis: Hijab Pashmina Maroon)"
                     value={newItemName}
                     onChange={(e) => setNewItemName(e.target.value)}
                     className="w-full rounded-xl border border-border bg-white px-2.5 py-1.5 text-xs font-bold"
@@ -570,7 +570,7 @@ export default function OutfitStudio() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <input
                     type="text"
-                    placeholder="Brand (mis: Zara / Uniqlo)"
+                    placeholder="Brand (mis: Nayla Hijab / Brand Anda)"
                     value={newItemBrand}
                     onChange={(e) => setNewItemBrand(e.target.value)}
                     className="w-full rounded-xl border border-border bg-white px-2.5 py-1.5 text-xs font-bold"
@@ -596,7 +596,7 @@ export default function OutfitStudio() {
                 <input
                   type="url"
                   required
-                  placeholder="URL Foto Pakaian (https://images.unsplash...)"
+                  placeholder="URL Foto Produk (https://images.unsplash...)"
                   value={newItemImageUrl}
                   onChange={(e) => setNewItemImageUrl(e.target.value)}
                   className="w-full rounded-xl border border-border bg-white px-2.5 py-1.5 text-xs font-bold"
@@ -622,7 +622,7 @@ export default function OutfitStudio() {
                     type="submit"
                     className="px-4 py-1.5 text-xs font-black rounded-full border border-border bg-primary text-white shadow-cartoon-sm"
                   >
-                    Simpan ke Lemari
+                    Simpan ke Koleksi
                   </button>
                 </div>
               </form>
@@ -715,7 +715,7 @@ export default function OutfitStudio() {
               Galeri Desain Karya Anda ({myCreations.length})
             </h2>
             <p className="text-xs sm:text-sm font-semibold text-foreground/70">
-              Koleksi outfit hasil padu padan dan kustomisasi warna busana Anda
+              Koleksi hijab dan busana muslimah hasil padu padan serta kustomisasi warna Anda
             </p>
           </div>
 
@@ -798,7 +798,7 @@ export default function OutfitStudio() {
 
                     <div className="pt-2 border-t border-border flex items-center justify-between text-xs font-black">
                       <span className="text-foreground/60">
-                        {creation.items.length} item pakaian
+                        {creation.items.length} item produk
                       </span>
                       <span className="text-foreground font-mono">
                         Rp {totalPrice.toLocaleString("id-ID")}

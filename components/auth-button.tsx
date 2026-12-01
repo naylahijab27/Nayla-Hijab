@@ -3,9 +3,8 @@ import { Button } from "./ui/button";
 import { createClient } from "@/lib/supabase/server";
 import { LogoutButton } from "./logout-button";
 import { cookies } from "next/headers";
-import { ShieldCheck } from "lucide-react";
-import { createClient as createServiceClient } from "@supabase/supabase-js";
 import { getUserProfile } from "@/lib/userServer";
+import { getAdminProfile } from "@/lib/adminServer";
 
 export async function AuthButton() {
   const cookieStore = await cookies();
@@ -16,41 +15,21 @@ export async function AuthButton() {
   const user = data?.claims;
 
   // ── Profil Admin ─────────────────────────────────────────────────────────
-  let adminAvatar = "";
-  let adminUsername = "adminootd";
+  let adminUsername = "Admin";
 
   if (hasAdminCookie) {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const key =
-      process.env.SUPABASE_SERVICE_ROLE_KEY ||
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-
-    if (url && key) {
+    try {
+      const profile = await getAdminProfile();
+      adminUsername = profile.username;
+    } catch (err) {
+      console.error("AuthButton: Gagal mengambil profil admin dari DB", err);
       try {
-        const db = createServiceClient(url, key);
-        const { data: adminData } = await db
-          .from("admin_settings")
-          .select("avatar_url, username")
-          .eq("id", 1)
-          .single();
-        if (adminData) {
-          adminAvatar = adminData.avatar_url || "";
-          adminUsername = adminData.username || "adminootd";
+        const cached = JSON.parse(cookieStore.get("admin_profile")?.value || "{}");
+        if (typeof cached.username === "string" && cached.username) {
+          adminUsername = cached.username;
         }
-      } catch (err) {
-        console.error("AuthButton: Gagal mengambil profil admin dari DB", err);
-      }
-    }
-
-    // Fallback ke cookie jika DB gagal
-    if (!adminAvatar) {
-      const adminProf = cookieStore.get("admin_profile")?.value;
-      if (adminProf) {
-        try {
-          const prof = JSON.parse(adminProf);
-          adminAvatar = prof.avatar_url || "";
-          if (prof.username) adminUsername = prof.username;
-        } catch {}
+      } catch {
+        // Cookie cache is optional.
       }
     }
   }
@@ -80,7 +59,7 @@ export async function AuthButton() {
     const profile = await getUserProfile();
     const displayName =
       profile?.username ||
-      (user as any)?.email?.split("@")[0] ||
+      user?.email?.split("@")[0] ||
       "Pengguna";
 
     const initial = displayName.charAt(0).toUpperCase();

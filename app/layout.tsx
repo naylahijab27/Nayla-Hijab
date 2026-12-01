@@ -17,18 +17,18 @@ export const viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "My Curated OOTD - Temukan Inspirasi Outfit & Belanja Produk",
-  description: "Kurasi koleksi outfit harian dengan hotspot interaktif untuk belanja produk fashion",
+  title: "Nayla Hijab - Toko Online Hijab & Busana Muslimah Pilihan",
+  description: "Koleksi hijab cantik, pashmina, segi empat, dan busana muslimah elegan dengan kualitas terbaik di Nayla Hijab",
   manifest: "/manifest.json",
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
-      { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
-      { url: "/logo-icon.png", type: "image/png", sizes: "192x192" },
+      { url: "/favicon.ico?v=3", sizes: "any" },
+      { url: "/favicon-32x32.png?v=3", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-16x16.png?v=3", type: "image/png", sizes: "16x16" },
+      { url: "/logo-icon.png?v=3", type: "image/png", sizes: "192x192" },
     ],
     apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      { url: "/apple-touch-icon.png?v=3", sizes: "180x180", type: "image/png" },
     ],
   },
   verification: {
@@ -53,6 +53,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 import InstallPwaPrompt from "@/components/InstallPwaPrompt";
+import NotificationPromptModal from "@/components/NotificationPromptModal";
 import SplashScreen from "@/components/SplashScreen";
 import WishlistToast from "@/components/WishlistToast";
 import CartToast from "@/components/CartToast";
@@ -88,6 +89,7 @@ export default async function RootLayout({
         </LayoutWrapper>
         <BottomNav initialIsLoggedIn={isLoggedIn} />
         <InstallPwaPrompt />
+        <NotificationPromptModal />
         <WishlistToast />
         <CartToast />
       </body>

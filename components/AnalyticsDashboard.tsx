@@ -151,7 +151,7 @@ export default function AnalyticsDashboard({
       setIsExporting(true);
 
       const workbook = new ExcelJS.Workbook();
-      workbook.creator = "My Curated OOTD";
+      workbook.creator = "Nayla Hijab";
       workbook.created = new Date();
 
       // Theme Colors (ARGB format for ExcelJS)
@@ -220,7 +220,7 @@ export default function AnalyticsDashboard({
       });
       applyTitleBanner(
         wsSummary,
-        "LAPORAN ANALITIK & PERFORMA - MY CURATED OOTD",
+        "LAPORAN ANALITIK & PERFORMA - NAYLA HIJAB",
         `Diekspor pada: ${now.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} pukul ${now.toLocaleTimeString("id-ID")}`
       );
 
@@ -238,7 +238,7 @@ export default function AnalyticsDashboard({
         [2, "Klik Hari Ini", todayClicks, "Klik", `Periode: ${todayLabel}`],
         [3, "Klik Bulan Ini", monthClicks, "Klik", `Periode: ${monthLabel}`],
         [4, "Estimasi Pendapatan Afiliasi", `Rp ${estimatedRevenue.toLocaleString("id-ID")}`, "IDR", "Asumsi estimasi konversi 2% × Rp 150.000"],
-        [5, "Total Koleksi Outfit Aktif", totalOutfits, "Outfit", "Jumlah item busana aktif di katalog"],
+        [5, "Total Koleksi Hijab Aktif", totalOutfits, "Produk", "Jumlah koleksi hijab aktif di katalog"]
       ];
 
       summaryMetrics.forEach((item, idx) => {
@@ -260,18 +260,18 @@ export default function AnalyticsDashboard({
         });
       });
 
-      // Section 2: Top 3 Outfits
+      // Section 2: Top 3 Koleksi Hijab
       wsSummary.addRow([]);
-      const s2Row = wsSummary.addRow(["2. TOP 3 OUTFIT DENGAN TRAFIK TERTINGGI"]);
+      const s2Row = wsSummary.addRow(["2. TOP 3 KOLEKSI HIJAB DENGAN TRAFIK TERTINGGI"]);
       s2Row.getCell(1).font = { name: "Segoe UI", size: 11, bold: true, color: { argb: "FF2D1A25" } };
       s2Row.height = 24;
 
-      const hRow2 = wsSummary.addRow(["Peringkat", "Nama / Judul Outfit", "Total Klik", "Status"]);
+      const hRow2 = wsSummary.addRow(["Peringkat", "Nama / Judul Koleksi Hijab", "Total Klik", "Status"]);
       styleHeaderRow(hRow2);
 
       const topOutfitsSlice = topOutfits.slice(0, 3);
       if (topOutfitsSlice.length === 0) {
-        const r = wsSummary.addRow(["-", "Belum ada klik outfit tercatat", 0, "Menunggu Pengunjung"]);
+        const r = wsSummary.addRow(["-", "Belum ada klik koleksi hijab tercatat", 0, "Menunggu Pengunjung"]);
         r.eachCell((c) => { c.border = thinBorder; c.font = { name: "Segoe UI", size: 10 }; });
       } else {
         topOutfitsSlice.forEach((o, idx) => {
@@ -291,7 +291,7 @@ export default function AnalyticsDashboard({
 
       // Section 3: Top 3 Products
       wsSummary.addRow([]);
-      const s3Row = wsSummary.addRow(["3. TOP 3 PRODUK SHOP THE LOOK TERPOPULER"]);
+      const s3Row = wsSummary.addRow(["3. TOP 3 PRODUK HIJAB TERPOPULER"]);
       s3Row.getCell(1).font = { name: "Segoe UI", size: 11, bold: true, color: { argb: "FF2D1A25" } };
       s3Row.height = 24;
 
@@ -365,17 +365,17 @@ export default function AnalyticsDashboard({
       ];
 
       // ==========================================
-      // SHEET 3: SEMUA OUTFIT TERPOPULER
+      // SHEET 3: SEMUA KOLEKSI HIJAB TERPOPULER
       // ==========================================
-      const wsOutfit = workbook.addWorksheet("Outfit Terpopuler", { views: [{ showGridLines: true }] });
-      applyTitleBanner(wsOutfit, "PERINGKAT OUTFIT TERPOPULER", "Koleksi busana dengan interaksi tertinggi");
+      const wsOutfit = workbook.addWorksheet("Koleksi Hijab Terpopuler", { views: [{ showGridLines: true }] });
+      applyTitleBanner(wsOutfit, "PERINGKAT KOLEKSI HIJAB TERPOPULER", "Koleksi hijab dengan interaksi tertinggi");
 
       wsOutfit.addRow([]);
-      const hOutfit = wsOutfit.addRow(["Peringkat", "ID Outfit", "Nama / Judul Outfit", "Jumlah Klik", "Kontribusi (%)"]);
+      const hOutfit = wsOutfit.addRow(["Peringkat", "ID Koleksi", "Nama / Judul Koleksi Hijab", "Jumlah Klik", "Kontribusi (%)"]);
       styleHeaderRow(hOutfit);
 
       if (topOutfits.length === 0) {
-        const r = wsOutfit.addRow(["-", "-", "Belum ada klik outfit", 0, "0%"]);
+        const r = wsOutfit.addRow(["-", "-", "Belum ada klik koleksi hijab", 0, "0%"]);
         r.eachCell((c) => { c.border = thinBorder; c.font = { name: "Segoe UI", size: 10 }; });
       } else {
         topOutfits.forEach((o, idx) => {
@@ -407,7 +407,7 @@ export default function AnalyticsDashboard({
       // SHEET 4: SEMUA PRODUK TERPOPULER
       // ==========================================
       const wsItem = workbook.addWorksheet("Produk Terpopuler", { views: [{ showGridLines: true }] });
-      applyTitleBanner(wsItem, "PERINGKAT PRODUK FASHION TERPOPULER", "Item spesifik yang paling diminati pengunjung");
+      applyTitleBanner(wsItem, "PERINGKAT PRODUK HIJAB TERPOPULER", "Item spesifik yang paling diminati pengunjung");
 
       wsItem.addRow([]);
       const hItem = wsItem.addRow(["Peringkat", "ID Produk", "Nama Produk", "Brand", "Jumlah Klik", "Kontribusi (%)"]);
@@ -450,7 +450,7 @@ export default function AnalyticsDashboard({
       applyTitleBanner(wsLogs, "LOG AUDIT RIWAYAT KLIK DETAIL", `Total Rekaman: ${clicks.length} Klik`);
 
       wsLogs.addRow([]);
-      const hLogs = wsLogs.addRow(["No", "ID Event Klik", "Nama Outfit", "Nama Produk & Brand", "URL Tujuan", "Waktu Klik (WIB)"]);
+      const hLogs = wsLogs.addRow(["No", "ID Event Klik", "Nama Koleksi Hijab", "Nama Produk & Brand", "URL Tujuan", "Waktu Klik (WIB)"]);
       styleHeaderRow(hLogs);
 
       const outfitLookup = new Map(outfitsList.map((o) => [o.id, o.title]));
@@ -503,7 +503,7 @@ export default function AnalyticsDashboard({
       const anchor = document.createElement("a");
       anchor.href = url;
       const dateStr = now.toISOString().split("T")[0];
-      anchor.download = `Laporan-Analitik-CuratedOOTD-${dateStr}.xlsx`;
+      anchor.download = `Laporan-Analitik-NaylaHijab-${dateStr}.xlsx`;
       document.body.appendChild(anchor);
       anchor.click();
       window.URL.revokeObjectURL(url);
@@ -609,16 +609,16 @@ export default function AnalyticsDashboard({
 
       {/* Tables */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {/* Top Outfits */}
+        {/* Koleksi Hijab Terpopuler */}
         <div className="cartoon-card bg-white/60 backdrop-blur-xl p-6 space-y-4">
           <div className="flex items-center gap-2 border-b border-border pb-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-border bg-secondary">
               <Shirt className="h-4 w-4 text-foreground" />
             </div>
-            <h2 className="font-black font-nunito text-base text-foreground">Outfit Terpopuler</h2>
+            <h2 className="font-black font-nunito text-base text-foreground">Koleksi Hijab Terpopuler</h2>
           </div>
           {topOutfits.length === 0 ? (
-            <p className="py-8 text-center text-xs font-bold text-foreground/60">Belum ada data klik outfit.</p>
+            <p className="py-8 text-center text-xs font-bold text-foreground/60">Belum ada data klik koleksi hijab.</p>
           ) : (
             <div className="space-y-2.5">
               {topOutfits.map((o, i) => (
@@ -669,7 +669,7 @@ export default function AnalyticsDashboard({
         </div>
       </div>
 
-      {/* Outfits summary */}
+      {/* Ringkasan koleksi hijab */}
       <div className="cartoon-card bg-white/60 backdrop-blur-xl p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -677,8 +677,8 @@ export default function AnalyticsDashboard({
               <Shirt className="h-5 w-5 text-foreground" />
             </div>
             <div>
-              <span className="font-black font-nunito text-base text-foreground block">Total Outfit Aktif</span>
-              <span className="text-xs font-bold text-foreground/70">Outfit yang siap dikurasi dan dilihat pengunjung</span>
+              <span className="font-black font-nunito text-base text-foreground block">Total Koleksi Hijab Aktif</span>
+              <span className="text-xs font-bold text-foreground/70">Koleksi hijab yang siap dilihat pengunjung</span>
             </div>
           </div>
           <div className="flex items-center gap-4">
@@ -687,7 +687,7 @@ export default function AnalyticsDashboard({
               href="/admin/outfit/new"
               className="cartoon-btn inline-flex items-center gap-1.5 bg-primary px-5 py-2 text-xs font-black text-white"
             >
-              + Tambah Outfit
+              + Tambah Produk
             </Link>
           </div>
         </div>

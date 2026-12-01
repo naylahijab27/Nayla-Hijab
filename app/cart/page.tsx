@@ -7,10 +7,10 @@ import {
   Trash2,
   Plus,
   Minus,
-  ExternalLink,
   ArrowLeft,
-  Sparkles,
-  CheckCircle,
+  MessageCircle,
+  Printer,
+  FileText,
 } from "lucide-react";
 import {
   getCart,
@@ -21,11 +21,74 @@ import {
   CART_UPDATED_EVENT,
 } from "@/lib/cart";
 import { notifyCartToast } from "@/components/CartToast";
-import { getMarketplaceInfo } from "@/components/ShopTheLook";
+import ReceiptModal, { ReceiptItem } from "@/components/ReceiptModal";
+import { useShippingFee } from "@/lib/shipping";
+import AddressInput from "@/components/AddressInput";
+import { UserAddress, formatAddressForWA } from "@/lib/userAddress";
+
+const WA_NUMBER = "6282321863369";
+
+function buildWaLink(item: CartItem, addr?: UserAddress | null): string {
+  const addrBlock = addr ? `\n\n📍 *Alamat Pengiriman:*\n${formatAddressForWA(addr)}` : "";
+  const text = encodeURIComponent(
+    `Halo Nayla Hijab! Saya ingin memesan produk berikut:\n\n` +
+    `Produk: ${item.name}` +
+    (item.brand ? `\nBrand: ${item.brand}` : "") +
+    (item.price ? `\nHarga: Rp ${item.price.toLocaleString("id-ID")}` : "") +
+    (item.quantity > 1 ? `\nJumlah: ${item.quantity}` : "") +
+    addrBlock +
+    `\n\nMohon dikonfirmasi ketersediaan dan segera diproses. Terima kasih 😊`
+  );
+  return `https://wa.me/${WA_NUMBER}?text=${text}`;
+}
+
+function buildWaLinkAll(items: CartItem[], addr?: UserAddress | null): string {
+  const list = items
+    .map(
+      (it) =>
+        `- ${it.name}` +
+        (it.brand ? ` (${it.brand})` : "") +
+        (it.price ? ` Rp ${it.price.toLocaleString("id-ID")}` : "") +
+        (it.quantity > 1 ? ` x${it.quantity}` : "")
+    )
+    .join("\n");
+  const addrBlock = addr ? `\n\n📍 *Alamat Pengiriman:*\n${formatAddressForWA(addr)}` : "";
+  const text = encodeURIComponent(
+    `Halo Nayla Hijab! Saya ingin memesan produk berikut:\n\n${list}` +
+    addrBlock +
+    `\n\nMohon informasi ketersediaan dan segera diproses. Terima kasih 😊`
+  );
+  return `https://wa.me/${WA_NUMBER}?text=${text}`;
+}
 
 export default function CartPage() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [mounted, setMounted] = useState(false);
+  const [isReceiptOpen, setIsReceiptOpen] = useState(false);
+  const [selectedReceiptItems, setSelectedReceiptItems] = useState<ReceiptItem[]>([]);
+  const [userAddress, setUserAddress] = useState<UserAddress | null>(null);
+  const { shippingFee } = useShippingFee();
+
+  // ── Trigger notifikasi admin saat user memesan ─────────
+  const triggerAdminOrderNotif = useCallback(async (items: CartItem[], total: number) => {
+    try {
+      const itemNames = items.map((it) => it.name).slice(0, 2).join(", ");
+      const totalStr = `Rp ${(total + shippingFee).toLocaleString("id-ID")}`;
+      await fetch("/api/admin/notify-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: itemNames + (items.length > 2 ? ` +${items.length - 2} lagi` : ""),
+          total: totalStr,
+          // Kirim alamat lengkap agar tersimpan di panel kurir admin
+          address: userAddress
+            ? `${userAddress.name}${userAddress.phone ? ` (${userAddress.phone})` : ""} — ${userAddress.address}`
+            : undefined,
+          buyerName: userAddress?.name,
+        }),
+      });
+    } catch {}
+  }, [shippingFee, userAddress]);
 
   const load = useCallback(() => {
     setCartItems(getCart());
@@ -83,7 +146,7 @@ export default function CartPage() {
             </h1>
             <p className="text-xs font-bold text-foreground/70">
               {mounted
-                ? `${totalCount} produk tersimpan untuk dibeli`
+                ? `${totalCount} produk siap dipesan via WhatsApp`
                 : "Memuat keranjang..."}
             </p>
           </div>
@@ -110,7 +173,7 @@ export default function CartPage() {
               Keranjang Belanja Masih Kosong
             </h3>
             <p className="text-xs font-semibold text-foreground/70 max-w-md mx-auto">
-              Temukan produk outfit favorit Anda pada katalog dan tambahkan ke keranjang untuk memudahkan checkout toko.
+              Temukan hijab favorit Anda pada katalog dan tambahkan ke keranjang untuk memesan via WhatsApp.
             </p>
           </div>
           <div>
@@ -118,7 +181,7 @@ export default function CartPage() {
               href="/"
               className="cartoon-btn inline-block bg-primary text-white px-6 py-2.5 text-xs sm:text-sm font-black rounded-full shadow-cartoon-sm hover:scale-105 transition-all"
             >
-              Jelajahi Inspirasi OOTD Sekarang &rarr;
+              Jelajahi Koleksi Hijab Sekarang &rarr;
             </Link>
           </div>
         </div>
@@ -127,7 +190,6 @@ export default function CartPage() {
           {/* List of items */}
           <div className="lg:col-span-2 space-y-3">
             {cartItems.map((item) => {
-              const market = getMarketplaceInfo(item.affiliate_url);
               const subtotal = (item.price || 0) * (item.quantity || 1);
 
               return (
@@ -154,10 +216,8 @@ export default function CartPage() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span
-                          className={`inline-block px-2 py-0.5 rounded-md text-[10px] font-black border uppercase tracking-wider mb-1 ${market.badgeColor}`}
-                        >
-                          {market.name}
+                        <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-black border uppercase tracking-wider mb-1 bg-[#25D366]/10 text-[#1a9949] border-[#25D366]/30">
+                          WhatsApp
                         </span>
                         <h4 className="text-xs sm:text-sm font-bold text-foreground line-clamp-1">
                           {item.name}
@@ -183,7 +243,7 @@ export default function CartPage() {
                         <span className="text-xs sm:text-sm font-black text-primary">
                           {item.price
                             ? `Rp ${subtotal.toLocaleString("id-ID")}`
-                            : "Harga di Toko"}
+                            : "Harga sesuai toko"}
                         </span>
                         {item.price && item.quantity > 1 && (
                           <span className="text-[10px] text-foreground/50 ml-1.5 block sm:inline">
@@ -214,15 +274,28 @@ export default function CartPage() {
                           </button>
                         </div>
 
-                        {/* Open Product Link */}
+                        {/* Tombol Cetak Struk per Item */}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedReceiptItems([item]);
+                            setIsReceiptOpen(true);
+                          }}
+                          className="p-1.5 text-xs font-bold text-gray-700 hover:text-primary rounded-full border border-border bg-white hover:bg-gray-50 flex items-center shadow-xs transition-all"
+                          title="Cetak Struk Produk Ini"
+                        >
+                          <Printer className="h-3 w-3" />
+                        </button>
+
+                        {/* WhatsApp Order Button */}
                         <a
-                          href={item.affiliate_url}
+                          href={buildWaLink(item, userAddress)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-2.5 py-1 text-xs font-bold bg-primary text-white rounded-full hover:opacity-90 flex items-center gap-1 shadow-sm transition-all"
+                          className="px-2.5 py-1 text-xs font-bold bg-[#25D366] text-white rounded-full hover:bg-[#1db954] flex items-center gap-1 shadow-sm transition-all"
                         >
-                          <span>Beli</span>
-                          <ExternalLink className="h-3 w-3" />
+                          <MessageCircle className="h-3 w-3" />
+                          <span>Pesan</span>
                         </a>
                       </div>
                     </div>
@@ -235,8 +308,11 @@ export default function CartPage() {
           {/* Checkout / Summary Box */}
           <div className="lg:col-span-1 rounded-2xl border border-border bg-white/95 backdrop-blur-md p-5 shadow-cartoon space-y-4 sticky top-24">
             <h3 className="text-base font-black font-nunito text-foreground border-b border-border/60 pb-2">
-              Ringkasan Belanja
+              Ringkasan Pesanan
             </h3>
+
+            {/* Input Alamat Pengiriman */}
+            <AddressInput onChange={setUserAddress} />
 
             <div className="space-y-2 text-xs">
               <div className="flex justify-between text-foreground/70">
@@ -244,63 +320,99 @@ export default function CartPage() {
                 <span className="font-bold text-foreground">{totalCount} item</span>
               </div>
               <div className="flex justify-between text-foreground/70">
-                <span>Estimasi Total</span>
+                <span>Subtotal Produk</span>
                 <span className="font-bold text-foreground">
                   {totalPrice > 0
                     ? `Rp ${totalPrice.toLocaleString("id-ID")}`
                     : "-"}
                 </span>
               </div>
+              <div className="flex justify-between text-foreground/70">
+                <span>Ongkir Kurir</span>
+                <span className="font-bold text-foreground">
+                  Rp {shippingFee.toLocaleString("id-ID")}
+                </span>
+              </div>
             </div>
 
             <div className="border-t border-dashed border-border pt-3">
               <div className="flex justify-between items-baseline mb-3">
-                <span className="text-sm font-black text-foreground">Total</span>
+                <span className="text-sm font-black text-foreground">Total Pembayaran</span>
                 <span className="text-lg font-black text-primary">
                   {totalPrice > 0
-                    ? `Rp ${totalPrice.toLocaleString("id-ID")}`
+                    ? `Rp ${(totalPrice + shippingFee).toLocaleString("id-ID")}`
                     : "Sesuai Toko"}
                 </span>
               </div>
 
-              <div className="space-y-2">
-                <p className="text-[11px] text-foreground/60 leading-tight">
-                  * Pembelian dilakukan langsung di e-commerce / marketplace resmi terkait.
-                </p>
+              <div className="space-y-3">
+                {/* Catatan Wajib Cetak & Kirim Struk */}
+                <div className="p-3 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-900 text-[11px] leading-relaxed">
+                  <span className="font-bold block text-amber-950 mb-0.5">
+                    📌 Catatan Pemesanan:
+                  </span>
+                  Sebelum checkout, silakan klik <strong>Cetak / Unduh Struk</strong>. Saat struk diunduh, akan muncul notifikasi bahwa pesanan Anda telah tercatat, dan Anda <strong>wajib mengirimkan foto struk tersebut ke WhatsApp admin</strong> agar pesanan segera diproses.
+                </div>
 
                 {cartItems.length > 0 && (
-                  <div className="space-y-1.5 pt-2">
-                    <p className="text-[11px] font-bold text-foreground">
-                      Kunjungi Produk:
-                    </p>
-                    <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1">
-                      {cartItems.map((item) => {
-                        const m = getMarketplaceInfo(item.affiliate_url);
-                        return (
-                          <a
-                            key={item.id}
-                            href={item.affiliate_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-between p-2 rounded-xl border border-border/80 hover:border-primary bg-secondary/50 hover:bg-primary/5 text-xs font-bold text-foreground transition-all group"
-                          >
-                            <span className="truncate max-w-[150px]">
-                              {item.name}
-                            </span>
-                            <span className="text-[10px] text-primary flex items-center gap-1 shrink-0">
-                              Buka {m.name} &rarr;
-                            </span>
-                          </a>
-                        );
-                      })}
-                    </div>
+                  <div className="space-y-2">
+                    {/* Tombol Unduh Struk Semua */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedReceiptItems(cartItems);
+                        setIsReceiptOpen(true);
+                      }}
+                      className="w-full flex items-center justify-center gap-2 border-2 border-primary/30 hover:border-primary bg-primary/5 hover:bg-primary/10 text-primary px-4 py-2.5 text-xs font-black rounded-2xl shadow-cartoon-sm transition-all active:scale-95"
+                    >
+                      <FileText className="h-4 w-4" />
+                      Unduh Gambar Struk Pesanan
+                    </button>
+
+                    <a
+                      href={buildWaLinkAll(cartItems, userAddress)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => triggerAdminOrderNotif(cartItems, totalPrice)}
+                      className="w-full cartoon-btn flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1db954] text-white px-4 py-3 text-sm font-black rounded-2xl shadow-cartoon-sm hover:scale-105 transition-all"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      Pesan Semua via WhatsApp
+                    </a>
                   </div>
                 )}
+
+                <div className="max-h-40 overflow-y-auto space-y-1.5 pr-1">
+                  {cartItems.map((item) => (
+                    <a
+                      key={item.id}
+                      href={buildWaLink(item, userAddress)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between p-2 rounded-xl border border-border/80 hover:border-[#25D366] bg-secondary/50 hover:bg-[#25D366]/5 text-xs font-bold text-foreground transition-all group"
+                    >
+                      <span className="truncate max-w-[150px]">
+                        {item.name}
+                      </span>
+                      <span className="text-[10px] text-[#1a9949] flex items-center gap-1 shrink-0">
+                        <MessageCircle className="h-3 w-3" /> Pesan →
+                      </span>
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </div>
       )}
+
+      {/* Modal Cetak Struk */}
+      <ReceiptModal
+        isOpen={isReceiptOpen}
+        onClose={() => setIsReceiptOpen(false)}
+        items={selectedReceiptItems}
+        waNumber={WA_NUMBER}
+      />
     </main>
   );
 }

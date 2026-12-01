@@ -25,10 +25,10 @@ export default async function AdminCategoriesPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-border gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-black font-nunito tracking-tighter text-foreground">
-            Kategori Outfit
+            Kategori Produk Hijab
           </h1>
           <p className="text-xs sm:text-sm font-bold text-foreground/70 mt-1">
-            Konfigurasi taksonomi dan kurasi gaya busana untuk katalog OOTD.
+            Konfigurasi taksonomi dan klasifikasi produk untuk katalog hijab.
           </p>
         </div>
         <Link

@@ -38,10 +38,10 @@ export default function SplashScreen() {
     sessionStorage.setItem("splash_shown", "1");
     setVisible(true);
 
-    // Animasi fade out setelah 2.2 detik
-    const fadeTimer = setTimeout(() => setFadeOut(true), 2200);
-    // Hapus dari DOM setelah 2.8 detik
-    const removeTimer = setTimeout(() => setVisible(false), 2800);
+    // Animasi fade out dan durasi splash total 4 detik
+    const fadeTimer = setTimeout(() => setFadeOut(true), 3400);
+    // Hapus dari DOM setelah 4 detik (4000ms)
+    const removeTimer = setTimeout(() => setVisible(false), 4000);
 
     return () => {
       observer.disconnect();
@@ -83,10 +83,10 @@ export default function SplashScreen() {
       >
         {/* Logo Card yang Bersih & Elegan */}
         <div className="relative">
-          <div className="relative flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-3xl border border-white/80 bg-white/90 p-5 shadow-xl shadow-pink-500/10 backdrop-blur-xl">
+          <div className="relative flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-3xl border border-white/80 bg-black p-3 shadow-xl shadow-pink-500/10 backdrop-blur-xl overflow-hidden">
             <img
               src="/icon-512-transparent.png"
-              alt="My Curated OOTD Logo"
+              alt="Nayla Hijab Logo"
               className="w-full h-full object-contain select-none transition-transform duration-500"
             />
           </div>
@@ -95,15 +95,14 @@ export default function SplashScreen() {
         {/* Brand Text & Slogan */}
         <div className="flex flex-col items-center text-center space-y-1.5 pt-1">
           <h1 className="text-2xl sm:text-3xl font-black font-nunito tracking-tight text-foreground leading-none">
-            My{" "}
+            Nayla{" "}
             <span className="text-primary">
-              Curated
-            </span>{" "}
-            OOTD
+              Hijab
+            </span>
           </h1>
 
           <p className="text-xs sm:text-sm font-semibold text-muted-foreground tracking-wide">
-            Pakaian Pilihan • Gaya Lebih Baik Setiap Hari
+            Koleksi Hijab Eksklusif • Elegan & Nyaman Setiap Hari
           </p>
         </div>
 
@@ -112,7 +111,7 @@ export default function SplashScreen() {
           <div
             className="h-full rounded-full bg-primary"
             style={{
-              animation: "splashLoadProgress 1.9s cubic-bezier(0.65, 0, 0.35, 1) forwards",
+              animation: "splashLoadProgress 3.2s cubic-bezier(0.65, 0, 0.35, 1) forwards",
             }}
           />
         </div>
@@ -120,9 +119,9 @@ export default function SplashScreen() {
 
       {/* Clean Footer Branding */}
       <div className="absolute bottom-7 flex items-center gap-2 text-center text-[10px] font-bold text-foreground/40 tracking-widest uppercase">
-        <span>Outfit of the Day</span>
+        <span>Nayla Hijab</span>
         <span className="text-primary">•</span>
-        <span>Curated for You</span>
+        <span>Exclusive Muslimah Wear</span>
       </div>
 
       <style>{`

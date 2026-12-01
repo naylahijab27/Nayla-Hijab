@@ -39,13 +39,13 @@ export default async function AdminDashboardPage() {
           <div className="space-y-2.5 max-w-2xl">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3.5 py-1 text-xs font-black text-foreground shadow-cartoon-sm">
               <Sparkles className="h-3.5 w-3.5 text-primary" />
-              Pusat Kontrol Kurasi & Afiliasi
+              Pusat Kontrol Produk & Afiliasi
             </div>
             <h1 className="text-2xl sm:text-4xl font-black font-nunito tracking-tighter text-foreground">
               Dasbor Administrator
             </h1>
             <p className="text-xs sm:text-sm font-bold text-foreground/75 leading-relaxed">
-              Pantau performa koleksi inspirasi OOTD, kelola hotspot interaktif produk, dan monitor konversi tautan afiliasi belanja.
+              Pantau performa koleksi hijab, kelola hotspot interaktif produk, dan monitor konversi tautan afiliasi belanja.
             </p>
           </div>
 
@@ -81,7 +81,7 @@ export default async function AdminDashboardPage() {
               className="cartoon-btn inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 text-xs font-black"
             >
               <PlusCircle className="h-4 w-4" />
-              Tambah Gaya Baru
+              Tambah Produk Baru
             </Link>
           </div>
         </div>
@@ -100,14 +100,14 @@ export default async function AdminDashboardPage() {
           <div className="flex items-center gap-2">
             <ListChecks className="h-5 w-5 text-primary" />
             <h2 className="text-lg font-black font-nunito tracking-tighter text-foreground">
-              Manajemen Outfit & Hotspot Koleksi
+              Manajemen Produk Hijab & Hotspot
             </h2>
             <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-black text-primary">
               {totalOutfits} item
             </span>
           </div>
           <p className="text-xs text-muted-foreground">
-            Gunakan tombol edit pada kartu untuk mengatur titik hotspot atau menghapus outfit.
+            Gunakan tombol edit pada kartu untuk mengatur titik hotspot atau menghapus produk hijab.
           </p>
         </div>
 

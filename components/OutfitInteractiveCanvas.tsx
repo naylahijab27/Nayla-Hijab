@@ -50,7 +50,7 @@ export default function OutfitInteractiveCanvas({
         </div>
         <div className="flex items-center gap-1.5 text-[11px] font-black text-foreground bg-white px-3 py-1 rounded-full border border-border shadow-cartoon-sm">
           <Palette className="h-3.5 w-3.5 text-primary" />
-          Warna &amp; Pakaian Kustom
+          Warna &amp; Produk Kustom
         </div>
       </div>
 
@@ -467,7 +467,7 @@ export default function OutfitInteractiveCanvas({
           {/* Quick Palet Warna Preview Box */}
           <div className="rounded-2xl bg-white border border-border p-3 shadow-cartoon-sm space-y-2">
             <span className="text-[10px] font-black uppercase tracking-wider text-foreground block font-nunito">
-              Kombinasi Warna Busana
+              Kombinasi Warna Hijab &amp; Busana
             </span>
             <div className="flex items-center gap-2">
               <div className="flex -space-x-1.5">
@@ -504,13 +504,13 @@ export default function OutfitInteractiveCanvas({
       <div className="mt-6 pt-3 border-t border-border flex flex-wrap items-center justify-between text-xs font-bold text-foreground/80">
         <div className="flex items-center gap-2">
           <span className="text-[11px] font-black text-foreground">
-            Curated OOTD Studio
+            Nayla Hijab Studio
           </span>
           <span className="text-foreground/40">•</span>
-          <span className="text-[11px]">Bebas atur dan kombinasikan warna sesuai selera</span>
+          <span className="text-[11px]">Bebas atur dan kombinasikan warna hijab sesuai selera</span>
         </div>
         <div className="text-[11px] font-black text-foreground font-mono">
-          🎨 Klik ikon warna pada setiap pakaian untuk menyesuaikan nuansa
+          🎨 Klik ikon warna pada setiap produk untuk menyesuaikan nuansa
         </div>
       </div>
     </div>

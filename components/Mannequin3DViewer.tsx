@@ -677,7 +677,7 @@ export default function Mannequin3DViewer({
 
         {/* Live Outfit Indicator on Mannequin */}
         <div className="flex items-center gap-2 pt-1 border-t border-white/10 text-[11px] overflow-x-auto scrollbar-none">
-          <span className="text-white/60 shrink-0">Baju Dipakai:</span>
+          <span className="text-white/60 shrink-0">Produk Dipakai:</span>
           {activeTop && (
             <span className="rounded bg-white/15 px-2 py-0.5 font-medium shrink-0 flex items-center gap-1">
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: topColor }} />

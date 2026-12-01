@@ -55,7 +55,7 @@ export default function EditOutfitForm({ outfit, outfitItems }: EditOutfitFormPr
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title || !imageUrl) {
-      setMessage({ text: "Judul dan Foto Outfit wajib diisi!", type: "error" });
+      setMessage({ text: "Judul dan foto produk wajib diisi!", type: "error" });
       return;
     }
 
@@ -63,53 +63,31 @@ export default function EditOutfitForm({ outfit, outfitItems }: EditOutfitFormPr
     setMessage(null);
 
     try {
-      const supabase = createClient();
       const tagList = tags
         .split(",")
         .map((t) => t.trim())
         .filter(Boolean);
 
-      // Update outfit
-      const { error: outfitError } = await supabase
-        .from("outfits")
-        .update({ title, description, image_url: imageUrl, tags: tagList })
-        .eq("id", outfit.id);
+      // Gunakan API Admin PUT agar aman melewati RLS
+      const res = await fetch("/api/admin/outfits", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: outfit.id,
+          title,
+          description,
+          image_url: imageUrl,
+          tags: tagList,
+          items,
+        }),
+      });
 
-      if (outfitError) throw outfitError;
-
-      // Replace all outfit_items: delete then re-insert
-      await supabase.from("outfit_items").delete().eq("outfit_id", outfit.id);
-
-      if (items.length > 0) {
-        const itemsToInsert = items.map((it) => ({
-          outfit_id: outfit.id,
-          name: it.name,
-          brand: it.brand || null,
-          price: (() => {
-            if (it.price === undefined || it.price === null) return null;
-            if (typeof it.price === "number") return isNaN(it.price) ? null : Math.round(it.price);
-            const digits = String(it.price).replace(/[^\d]/g, "");
-            return digits ? parseInt(digits, 10) : null;
-          })(),
-          affiliate_url: it.affiliate_url,
-          x:
-            it.x !== undefined && it.x !== null && !isNaN(Number(it.x))
-              ? Math.round(Number(it.x))
-              : null,
-          y:
-            it.y !== undefined && it.y !== null && !isNaN(Number(it.y))
-              ? Math.round(Number(it.y))
-              : null,
-        }));
-
-        const { error: itemsError } = await supabase
-          .from("outfit_items")
-          .insert(itemsToInsert);
-
-        if (itemsError) throw itemsError;
+      const resJson = await res.json();
+      if (!res.ok || !resJson.success) {
+        throw new Error(resJson.message || "Gagal memperbarui produk hijab.");
       }
 
-      setMessage({ text: "Outfit berhasil diperbarui!", type: "success" });
+      setMessage({ text: "Produk hijab berhasil diperbarui!", type: "success" });
       setTimeout(() => router.push("/admin"), 1200);
     } catch (err: any) {
       console.error(err);
@@ -122,10 +100,15 @@ export default function EditOutfitForm({ outfit, outfitItems }: EditOutfitFormPr
   const handleDelete = async () => {
     setDeleting(true);
     try {
-      const supabase = createClient();
-      await supabase.from("outfit_items").delete().eq("outfit_id", outfit.id);
-      const { error } = await supabase.from("outfits").delete().eq("id", outfit.id);
-      if (error) throw error;
+      const res = await fetch("/api/admin/outfits", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: outfit.id }),
+      });
+      const resJson = await res.json();
+      if (!res.ok || !resJson.success) {
+        throw new Error(resJson.message || "Gagal menghapus produk hijab.");
+      }
       router.push("/admin");
     } catch (err: any) {
       setMessage({ text: `Gagal menghapus: ${err.message}`, type: "error" });
@@ -146,7 +129,7 @@ export default function EditOutfitForm({ outfit, outfitItems }: EditOutfitFormPr
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <Sparkles className="h-6 w-6 text-primary" />
-          <h1 className="text-2xl font-bold tracking-tight">Ubah Outfit</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Ubah Produk Hijab</h1>
         </div>
 
         {/* Delete button */}
@@ -157,7 +140,7 @@ export default function EditOutfitForm({ outfit, outfitItems }: EditOutfitFormPr
             className="inline-flex items-center gap-2 rounded-lg border border-red-200 px-4 py-2 text-sm font-medium text-red-500 transition-colors hover:bg-red-50 dark:border-red-900/50 dark:hover:bg-red-950/30"
           >
             <Trash2 className="h-4 w-4" />
-            Hapus Outfit
+            Hapus Produk
           </button>
         ) : (
           <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2 dark:border-red-900/50 dark:bg-red-950/30">
@@ -194,16 +177,16 @@ export default function EditOutfitForm({ outfit, outfitItems }: EditOutfitFormPr
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="rounded-xl border border-border p-6 bg-card space-y-4">
-          <h2 className="font-semibold text-lg">Informasi Outfit</h2>
+          <h2 className="font-semibold text-lg">Informasi Produk</h2>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Judul Outfit</label>
+            <label className="block text-sm font-medium mb-1">Judul Produk</label>
             <input
               type="text"
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="mis. Gaya Kasual Musim Panas Minimalis"
+              placeholder="mis. Hijab Pashmina Premium Warna Dusty Pink"
               className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
@@ -214,7 +197,7 @@ export default function EditOutfitForm({ outfit, outfitItems }: EditOutfitFormPr
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Deskripsi singkat gaya pakaian atau inspirasi..."
+              placeholder="Deskripsi singkat produk hijab, bahan, dan keunggulannya..."
               className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
@@ -224,7 +207,7 @@ export default function EditOutfitForm({ outfit, outfitItems }: EditOutfitFormPr
               <ImageUploader
                 value={imageUrl}
                 onChange={setImageUrl}
-                label="Foto Outfit"
+                label="Foto Produk"
               />
             </div>
             <div>
@@ -242,7 +225,7 @@ export default function EditOutfitForm({ outfit, outfitItems }: EditOutfitFormPr
                 type="text"
                 value={tags}
                 onChange={(e) => setTags(e.target.value)}
-                placeholder="musim panas, kasual, warna bumi"
+                placeholder="pashmina, segi empat, dusty pink"
                 className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
 
@@ -253,11 +236,9 @@ export default function EditOutfitForm({ outfit, outfitItems }: EditOutfitFormPr
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {[
-                    { label: "👨 Pria", tag: "pria" },
-                    { label: "👩 Wanita", tag: "wanita" },
-                    { label: "👦 Anak Pria", tag: "anak pria" },
-                    { label: "👧 Anak Wanita", tag: "anak wanita" },
-                    { label: "👶 Anak-Anak", tag: "anak-anak" },
+                    { label: "👩 Wanita / Dewasa", tag: "wanita" },
+                    { label: "👧 Anak Perempuan", tag: "anak wanita" },
+                    { label: "👶 Semua Anak", tag: "anak-anak" },
                   ].map((g) => {
                     const currentTagsArray = tags
                       .split(",")
@@ -297,7 +278,7 @@ export default function EditOutfitForm({ outfit, outfitItems }: EditOutfitFormPr
               {availableCategories.length > 0 && (
                 <div className="mt-2.5 space-y-1.5">
                   <span className="text-[11px] font-semibold text-muted-foreground">
-                    Pilih Kategori Gaya:
+                    Pilih Kategori Produk:
                   </span>
                   <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pr-1">
                     {availableCategories
@@ -365,7 +346,7 @@ export default function EditOutfitForm({ outfit, outfitItems }: EditOutfitFormPr
 
         {/* Hotspot tagging */}
         <div className="rounded-xl border border-border p-6 bg-card">
-          <h2 className="font-semibold text-lg mb-4">Tag Hotspot Pakaian & Produk Affiliate</h2>
+          <h2 className="font-semibold text-lg mb-4">Tag Hotspot Produk Hijab & Afiliasi</h2>
           <HotspotEditor imageUrl={imageUrl} items={items} onChange={setItems} />
         </div>
 

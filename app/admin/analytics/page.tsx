@@ -32,7 +32,7 @@ export default async function AnalyticsPage() {
     .slice(0, 5)
     .map(([id, count]) => ({
       id,
-      title: (outfits as OutfitRow[] | null)?.find((o) => o.id === id)?.title ?? "Unknown Outfit",
+      title: (outfits as OutfitRow[] | null)?.find((o) => o.id === id)?.title ?? "Koleksi Hijab Tidak Ditemukan",
       count,
     }));
 
@@ -46,7 +46,7 @@ export default async function AnalyticsPage() {
     .slice(0, 5)
     .map(([id, count]) => ({
       id,
-      name: (outfitItems as ItemRow[] | null)?.find((i) => i.id === id)?.name ?? "Unknown Product",
+      name: (outfitItems as ItemRow[] | null)?.find((i) => i.id === id)?.name ?? "Produk Tidak Ditemukan",
       brand: (outfitItems as ItemRow[] | null)?.find((i) => i.id === id)?.brand ?? "",
       count,
     }));

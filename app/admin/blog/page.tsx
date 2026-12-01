@@ -38,7 +38,7 @@ export default async function AdminBlogPage() {
               Artikel Blog
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground">
-              Buat, kelola, dan publikasikan artikel fashion. Import dari Word atau export artikel ke Word.
+              Buat, kelola, dan publikasikan artikel hijab. Import dari Word atau export artikel ke Word.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

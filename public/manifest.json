@@ -1,32 +1,32 @@
 {
-  "name": "My Curated OOTD",
-  "short_name": "MyCuratedOOTD",
-  "description": "Temukan Inspirasi Outfit & Belanja Produk Fashion",
+  "name": "Nayla Hijab",
+  "short_name": "NaylaHijab",
+  "description": "Toko Online Hijab & Busana Muslimah Pilihan",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fff7fa",
-  "theme_color": "#ff4fa8",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "/icon-192.png?v=3",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/icon-512.png?v=3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icon-192-transparent.png",
+      "src": "/icon-192-transparent.png?v=3",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512-transparent.png",
+      "src": "/icon-512-transparent.png?v=3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

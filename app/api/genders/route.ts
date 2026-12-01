@@ -1,24 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { createClient } from "@/lib/supabase/server";
-import { isUserAdmin } from "@/lib/admin";
+import { getAdminContext, getServiceClient } from "@/lib/adminServer";
 import { DEFAULT_GENDERS, GenderCategory } from "@/lib/categories";
-
-// ─── Helper Cek Admin ────────────────────────────────────────────────────────
-async function checkAdmin() {
-  const cookieStore = await cookies();
-  const hasAdminCookie =
-    cookieStore.get("admin_session")?.value === "adminootd_authenticated";
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getClaims();
-  return { isAdmin: hasAdminCookie || isUserAdmin(data?.claims), supabase };
-}
 
 // ─── GET /api/genders ────────────────────────────────────────────────────────
 export async function GET() {
   try {
-    const supabase = await createClient();
-    const { data, error } = await supabase
+    const db = getServiceClient();
+    if (!db) {
+      return NextResponse.json({ success: true, genders: DEFAULT_GENDERS });
+    }
+    const { data, error } = await db
       .from("gender_categories")
       .select("*")
       .order("created_at", { ascending: true });
@@ -27,8 +18,9 @@ export async function GET() {
       return NextResponse.json({ success: true, genders: DEFAULT_GENDERS });
     }
 
-    // Gabungkan dengan default bawaan
-    const combined: GenderCategory[] = [...data];
+    // Gabungkan dengan default bawaan dan filter kategori pria
+    const removedSlugs = new Set(["pria", "anak-pria"]);
+    const combined: GenderCategory[] = data.filter((g: any) => !removedSlugs.has(g.slug?.toLowerCase()));
     for (const def of DEFAULT_GENDERS) {
       if (!combined.some((g) => g.slug === def.slug)) {
         combined.push(def);
@@ -44,7 +36,7 @@ export async function GET() {
 // ─── POST /api/genders ───────────────────────────────────────────────────────
 export async function POST(req: NextRequest) {
   try {
-    const { isAdmin, supabase } = await checkAdmin();
+    const { isAdmin } = await getAdminContext();
 
     if (!isAdmin) {
       return NextResponse.json(
@@ -53,6 +45,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const db = getServiceClient();
     const body = await req.json();
     const { name, description } = body;
 
@@ -70,31 +63,43 @@ export async function POST(req: NextRequest) {
       .replace(/[\s_-]+/g, "-")
       .replace(/^-+|-+$/g, "");
 
-    const { data, error } = await supabase
-      .from("gender_categories")
-      .insert({
-        name: name.trim(),
-        slug: slug || `gender-${Date.now()}`,
-        description: description?.trim() || "",
-      })
-      .select()
-      .single();
-
-    if (error) {
-      // Fallback lokal jika tabel belum dibuat di Supabase
-      return NextResponse.json({
-        success: true,
-        gender: {
-          id: `gen-${Date.now()}`,
+    if (db) {
+      const { data, error } = await db
+        .from("gender_categories")
+        .insert({
           name: name.trim(),
-          slug,
+          slug: slug || `gender-${Date.now()}`,
           description: description?.trim() || "",
-        },
-        local: true,
-      });
+        })
+        .select()
+        .single();
+
+      if (error) {
+        return NextResponse.json({
+          success: true,
+          gender: {
+            id: `gen-${Date.now()}`,
+            name: name.trim(),
+            slug,
+            description: description?.trim() || "",
+          },
+          local: true,
+        });
+      }
+
+      return NextResponse.json({ success: true, gender: data });
     }
 
-    return NextResponse.json({ success: true, gender: data });
+    return NextResponse.json({
+      success: true,
+      gender: {
+        id: `gen-${Date.now()}`,
+        name: name.trim(),
+        slug,
+        description: description?.trim() || "",
+      },
+      local: true,
+    });
   } catch (err: any) {
     return NextResponse.json(
       { success: false, message: err?.message || "Server error" },
@@ -106,7 +111,7 @@ export async function POST(req: NextRequest) {
 // ─── DELETE /api/genders ─────────────────────────────────────────────────────
 export async function DELETE(req: NextRequest) {
   try {
-    const { isAdmin, supabase } = await checkAdmin();
+    const { isAdmin } = await getAdminContext();
 
     if (!isAdmin) {
       return NextResponse.json(
@@ -115,6 +120,7 @@ export async function DELETE(req: NextRequest) {
       );
     }
 
+    const db = getServiceClient();
     const body = await req.json();
     const { id, slug } = body;
 
@@ -125,18 +131,20 @@ export async function DELETE(req: NextRequest) {
       );
     }
 
-    if (slug === "all" || slug === "pria" || slug === "wanita" || slug === "anak-anak") {
+    if (slug === "all" || slug === "wanita" || slug === "anak-anak" || slug === "pria") {
       return NextResponse.json(
         { success: false, message: "Kategori gender utama sistem tidak dapat dihapus." },
         { status: 400 }
       );
     }
 
-    let query = supabase.from("gender_categories").delete();
-    if (id) {
-      await query.eq("id", id);
-    } else {
-      await query.eq("slug", slug);
+    if (db) {
+      let query = db.from("gender_categories").delete();
+      if (id) {
+        await query.eq("id", id);
+      } else {
+        await query.eq("slug", slug);
+      }
     }
 
     return NextResponse.json({ success: true });

@@ -3,32 +3,31 @@ import Link from "next/link";
 import { ShieldCheck, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Kebijakan Privasi – My Curated OOTD",
-  description: "Kebijakan privasi dan perlindungan data pengguna My Curated OOTD.",
+  title: "Kebijakan Privasi – Nayla Hijab",
+  description: "Kebijakan privasi dan perlindungan data pelanggan Nayla Hijab.",
 };
 
 const sections = [
   {
     title: "1. Komitmen Privasi Kami",
-    content: `My Curated OOTD ("kami") sangat menghargai privasi kamu dan berkomitmen penuh untuk melindungi informasi pribadi yang kamu percayakan kepada kami.
+    content: `Nayla Hijab ("kami") sangat menghargai privasi kamu dan berkomitmen penuh untuk melindungi informasi pribadi yang kamu percayakan kepada kami.
 
-Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, menyimpan, serta menjaga informasi kamu saat mengakses atau menggunakan platform My Curated OOTD.`,
+Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, menyimpan, serta menjaga informasi kamu saat mengakses atau berbelanja di platform Nayla Hijab.`,
   },
   {
     title: "2. Informasi yang Kami Kumpulkan",
-    content: `Kami hanya mengumpulkan informasi yang diperlukan untuk memberikan pengalaman kurasi outfit yang optimal:
+    content: `Kami hanya mengumpulkan informasi yang diperlukan untuk memberikan pengalaman berbelanja hijab yang optimal:
 
 • Informasi Akun: Alamat email dan data profil dasar saat kamu mendaftar atau masuk melalui otentikasi Supabase.
-• Aktivitas Pengguna: Outfit favorit (Wishlist), item dalam keranjang belanja, serta preferensi style atau interaksi pencarian.
-• Data Teknis: Alamat IP, jenis peramban (browser), sistem operasi, dan halaman yang dikunjungi untuk analisis performa website.
-• Chatbot & Preferensi AI: Riwayat percakapan dengan fitur Tanya AI untuk memberikan saran outfit yang relevan.`,
+• Aktivitas Pengguna: Hijab favorit (Wishlist), item dalam keranjang belanja, serta preferensi style.
+• Data Teknis: Alamat IP, jenis peramban (browser), sistem operasi, dan halaman yang dikunjungi untuk analisis performa website.`,
   },
   {
     title: "3. Penggunaan Informasi",
     content: `Informasi yang kami kumpulkan digunakan secara bertanggung jawab untuk:
 
 • Mengelola dan memelihara akun pengguna serta fitur personalisasi (Favorit & Keranjang).
-• Menyediakan rekomendasi outfit kurasi yang sesuai dengan gaya dan kebutuhan kamu.
+• Menyediakan rekomendasi warna dan produk hijab yang sesuai dengan kebutuhan kamu.
 • Meningkatkan kualitas, kecepatan, dan kenyamanan antarmuka platform.
 • Mengirimkan informasi penting terkait pembaruan layanan atau keamanan akun jika diperlukan.`,
   },
@@ -43,10 +42,10 @@ Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, meny
 Kamu dapat mengatur preferensi cookie melalui pengaturan browser kamu, namun beberapa fungsi situs mungkin tidak berjalan optimal jika dinonaktifkan.`,
   },
   {
-    title: "5. Tautan Afiliasi & Pihak Ketiga",
-    content: `My Curated OOTD menyajikan tautan ke platform marketplace pihak ketiga (seperti Shopee, Tokopedia, dan lainnya). 
+    title: "5. Tautan Toko & Marketplace Pihak Ketiga",
+    content: `Nayla Hijab menyediakan tautan ke etalase toko kami di marketplace pihak ketiga (seperti Shopee, Tokopedia, TikTok Shop, dan lainnya). 
 
-Ketika kamu mengklik tautan hotspot produk dan dialihkan ke situs pihak ketiga, kebijakan privasi mereka yang akan berlaku. Kami menyarankan kamu untuk membaca kebijakan privasi dari masing-masing marketplace tersebut. Kami tidak bertanggung jawab atas pengumpulan data yang dilakukan oleh situs pihak ketiga.`,
+Ketika kamu mengklik tautan produk dan dialihkan ke situs pihak ketiga, kebijakan privasi mereka yang akan berlaku. Kami menyarankan kamu untuk membaca kebijakan privasi dari masing-masing marketplace tersebut.`,
   },
   {
     title: "6. Keamanan & Penyimpanan Data",
@@ -73,8 +72,8 @@ Pembaruan akan dicantumkan di halaman ini bersama dengan tanggal pembaruan terba
     title: "9. Kontak Kami",
     content: `Jika kamu memiliki pertanyaan, saran, atau permintaan terkait privasi dan perlindungan data kamu, jangan ragu untuk menghubungi kami:
 
-Email: ootdcurated@gmail.com
-WhatsApp: 0895326595608`,
+Email: naylahijab27@gmail.com
+WhatsApp: 082321863369`,
   },
 ];
 
@@ -96,7 +95,7 @@ export default function PrivacyPage() {
             Terakhir diperbarui: {lastUpdated}
           </p>
           <p className="text-base font-semibold text-foreground/60 max-w-xl mx-auto">
-            Pelajari bagaimana My Curated OOTD mengumpulkan, menggunakan, dan melindungi data pribadi kamu.
+            Pelajari bagaimana Nayla Hijab mengumpulkan, menggunakan, dan melindungi data pribadi kamu.
           </p>
         </div>
       </section>
@@ -115,7 +114,7 @@ export default function PrivacyPage() {
 
           <div className="text-center space-y-3 pt-4">
             <p className="text-xs font-semibold text-foreground/50">
-              Kenyamanan dan keamanan privasi kamu adalah prioritas kami di My Curated OOTD.
+              Kenyamanan dan keamanan privasi kamu adalah prioritas kami di Nayla Hijab.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link

@@ -3,33 +3,33 @@ import Link from "next/link";
 import { LifeBuoy, ShoppingBag, Heart, User, Bot, Mail, MessageCircle, ArrowRight, Smartphone, Monitor } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Pusat Bantuan – My Curated OOTD",
-  description: "Panduan lengkap menggunakan My Curated OOTD — dari menelusuri outfit hingga cara belanja di marketplace.",
+  title: "Pusat Bantuan – Nayla Hijab",
+  description: "Panduan lengkap berbelanja hijab di Nayla Hijab — dari memilih koleksi hingga pemesanan produk.",
 };
 
 const guides = [
   {
     icon: Monitor,
-    title: "Menelusuri Koleksi Outfit",
+    title: "Menelusuri Koleksi Hijab",
     color: "bg-blue-50 border-blue-200 text-blue-700",
     iconBg: "bg-blue-500",
     steps: [
-      "Buka halaman utama My Curated OOTD.",
-      "Gulir ke bawah untuk melihat koleksi outfit terbaru.",
-      "Gunakan filter tag untuk menyaring outfit berdasarkan kategori (Pria, Wanita, Kasual, dll).",
-      "Klik kartu outfit untuk melihat detail dan hotspot interaktif produk.",
+      "Buka halaman utama Nayla Hijab.",
+      "Gulir ke bawah untuk melihat katalog hijab dan busana terbaru.",
+      "Gunakan filter kategori (Pashmina, Segi Empat, Bergo/Instan, dll).",
+      "Klik kartu produk untuk melihat detail bahan, warna, dan harga.",
     ],
   },
   {
     icon: ShoppingBag,
-    title: "Cara Belanja Produk",
+    title: "Cara Membeli Produk Hijab",
     color: "bg-emerald-50 border-emerald-200 text-emerald-700",
     iconBg: "bg-emerald-500",
     steps: [
-      "Buka halaman detail outfit yang kamu suka.",
-      "Ketuk titik hotspot (●) pada gambar outfit untuk melihat produk terkait.",
-      "Klik tombol 'Beli di [Marketplace]' untuk diarahkan ke toko.",
-      "Lakukan pembelian langsung di marketplace (Shopee, Tokopedia, dll).",
+      "Pilih koleksi hijab yang ingin kamu beli.",
+      "Ketuk titik hotspot atau tombol beli pada produk.",
+      "Klik tombol 'Beli di [Marketplace]' untuk dialihkan ke toko resmi kami.",
+      "Selesaikan pembayaran di marketplace pilihan kamu.",
     ],
   },
   {
@@ -39,8 +39,8 @@ const guides = [
     iconBg: "bg-primary",
     steps: [
       "Login atau daftar akun terlebih dahulu.",
-      "Dari halaman utama, klik ikon hati di pojok kanan atas kartu outfit.",
-      "Outfit tersimpan di halaman Favorit kamu.",
+      "Dari halaman utama, klik ikon hati di pojok kanan atas kartu produk.",
+      "Koleksi hijab tersimpan di halaman Favorit kamu.",
       "Akses Favorit melalui menu navigasi atau ikon hati di bottom bar (mobile).",
     ],
   },
@@ -51,21 +51,9 @@ const guides = [
     iconBg: "bg-orange-500",
     steps: [
       "Login atau daftar akun terlebih dahulu.",
-      "Klik ikon keranjang belanja di kartu outfit untuk menambahkan ke keranjang.",
+      "Klik ikon keranjang belanja di kartu produk untuk menambahkan ke keranjang.",
       "Buka halaman Keranjang melalui navigasi.",
       "Klik tombol 'Beli' di samping setiap item untuk langsung ke marketplace.",
-    ],
-  },
-  {
-    icon: Bot,
-    title: "Menggunakan Tanya AI",
-    color: "bg-purple-50 border-purple-200 text-purple-700",
-    iconBg: "bg-purple-500",
-    steps: [
-      "Login ke akun kamu terlebih dahulu.",
-      "Klik menu 'Tanya AI' di navigasi atas atau bottom bar (mobile).",
-      "Ketik pertanyaan seputar fashion, gaya, atau rekomendasi outfit.",
-      "AI akan memberikan saran yang dipersonalisasi untuk kamu.",
     ],
   },
   {
@@ -95,7 +83,7 @@ export default function HelpPage() {
             Bagaimana Kami <span className="text-primary">Bisa Membantu?</span>
           </h1>
           <p className="text-base font-semibold text-foreground/60 max-w-xl mx-auto">
-            Panduan lengkap untuk menggunakan semua fitur My Curated OOTD dengan mudah.
+            Panduan lengkap untuk memesan dan berbelanja di Nayla Hijab dengan mudah.
           </p>
         </div>
       </section>
@@ -163,13 +151,13 @@ export default function HelpPage() {
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
-                href="mailto:ootdcurated@gmail.com"
+                href="mailto:naylahijab27@gmail.com"
                 className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-5 py-2.5 text-xs font-black text-foreground hover:border-primary hover:text-primary transition-all shadow-sm"
               >
-                <Mail className="h-4 w-4" /> ootdcurated@gmail.com
+                <Mail className="h-4 w-4" /> naylahijab27@gmail.com
               </a>
               <a
-                href="https://wa.me/62895326595608"
+                href="https://wa.me/6282321863369"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-emerald-500 text-white px-5 py-2.5 text-xs font-black hover:bg-emerald-600 transition-all shadow-sm"

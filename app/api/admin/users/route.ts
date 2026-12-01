@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminContext, getServiceClient } from "@/lib/adminServer";
+import { isUserAdmin } from "@/lib/admin";
 
 /**
  * Kelola User (CRUD akun) — khusus admin.
@@ -8,8 +9,8 @@ import { getAdminContext, getServiceClient } from "@/lib/adminServer";
  * - listUsers() TIDAK mendukung filter email dari API; pencarian selalu
  *   difilter di sisi kode, bukan lewat parameter API.
  * - DELETE hanya menerima SATU id eksplisit. Tidak ada jalur hapus massal.
- * - Akun admin (adminootd@gmail.com) dan akun admin yang sedang login
- *   tidak boleh dihapus.
+ * - Akun admin yang ditentukan lewat metadata/email dan akun yang sedang
+ *   dipakai tidak boleh dihapus.
  */
 
 function adminOnly() {
@@ -25,8 +26,6 @@ function notConfigured() {
     { status: 500 }
   );
 }
-
-const ADMIN_EMAIL = "adminootd@gmail.com";
 
 interface AdminUserRow {
   id: string;
@@ -45,9 +44,11 @@ async function buildUserRows(admin: NonNullable<ReturnType<typeof getServiceClie
 
   const users = list?.users ?? [];
 
-  const { data: profiles } = await admin
+  const { data: profiles, error: profileError } = await admin
     .from("profiles")
     .select("id, username, email");
+  if (profileError) throw new Error(profileError.message);
+
   const profileById = new Map(
     (profiles ?? []).map((p: { id: string; username: string; email: string }) => [p.id, p])
   );
@@ -78,13 +79,17 @@ export async function GET() {
 
     const users = await buildUserRows(db);
     return NextResponse.json({ success: true, users });
-  } catch (err: any) {
-    console.error("GET /api/admin/users error:", err?.message || err);
+  } catch (err: unknown) {
+    console.error("GET /api/admin/users error:", getErrorMessage(err, "Unknown error"));
     return NextResponse.json(
-      { success: false, users: [], message: err?.message || "Gagal memuat daftar user." },
+      { success: false, users: [], message: getErrorMessage(err, "Gagal memuat daftar user.") },
       { status: 500 }
     );
   }
+}
+
+function getErrorMessage(error: unknown, fallback: string): string {
+  return error instanceof Error && error.message ? error.message : fallback;
 }
 
 function isValidPassword(p: string): boolean {
@@ -129,11 +134,14 @@ export async function POST(request: NextRequest) {
     }
 
     // Username tidak boleh dipakai (filter dilakukan di kode, bukan API param)
-    const { data: existingProfile } = await db
+    const { data: existingProfile, error: profileCheckError } = await db
       .from("profiles")
       .select("id")
       .ilike("username", username)
       .maybeSingle();
+    if (profileCheckError) {
+      return NextResponse.json({ success: false, message: "Gagal memeriksa username." }, { status: 500 });
+    }
     if (existingProfile) {
       return NextResponse.json({ success: false, message: `Username "${username}" sudah digunakan.` }, { status: 400 });
     }
@@ -153,17 +161,35 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, message: createError.message }, { status: 400 });
     }
 
-    if (created?.user?.id) {
-      await db
-        .from("profiles")
-        .upsert({ id: created.user.id, username, email }, { onConflict: "id" });
+    const createdUserId = created?.user?.id;
+    if (!createdUserId) {
+      return NextResponse.json({ success: false, message: "Akun dibuat tanpa ID pengguna." }, { status: 500 });
+    }
+
+    const { error: profileError } = await db
+      .from("profiles")
+      .upsert({ id: createdUserId, username, email }, { onConflict: "id" });
+    if (profileError) {
+      console.error("Admin create user profile error:", profileError);
+      const { error: rollbackError } = await db.auth.admin.deleteUser(createdUserId);
+      if (rollbackError) console.error("Admin create user rollback error:", rollbackError);
+
+      return NextResponse.json(
+        {
+          success: false,
+          message: rollbackError
+            ? "Profil gagal disimpan dan akun memerlukan pembersihan administrator."
+            : "Profil gagal disimpan. Pembuatan user dibatalkan.",
+        },
+        { status: 500 },
+      );
     }
 
     return NextResponse.json({ success: true, message: `User "${username}" berhasil dibuat.`, user: created?.user });
-  } catch (err: any) {
-    console.error("POST /api/admin/users error:", err?.message || err);
+  } catch (err: unknown) {
+    console.error("POST /api/admin/users error:", getErrorMessage(err, "Unknown error"));
     return NextResponse.json(
-      { success: false, message: err?.message || "Gagal membuat user." },
+      { success: false, message: getErrorMessage(err, "Gagal membuat user.") },
       { status: 500 }
     );
   }
@@ -206,44 +232,67 @@ export async function PUT(request: NextRequest) {
     }
 
     if (username) {
-      const { data: taken } = await db
+      const { data: taken, error: profileCheckError } = await db
         .from("profiles")
         .select("id")
         .ilike("username", username)
         .neq("id", id)
         .maybeSingle();
+      if (profileCheckError) {
+        return NextResponse.json({ success: false, message: "Gagal memeriksa username." }, { status: 500 });
+      }
       if (taken) {
         return NextResponse.json({ success: false, message: `Username "${username}" sudah digunakan.` }, { status: 400 });
       }
     }
 
-    const updates: Record<string, unknown> = {};
+    const { data: target, error: targetError } = await db.auth.admin.getUserById(id);
+    if (targetError || !target?.user) {
+      return NextResponse.json({ success: false, message: "User tidak ditemukan." }, { status: 404 });
+    }
+
+    const updates: {
+      email?: string;
+      password?: string;
+      user_metadata?: Record<string, unknown>;
+    } = {};
     if (email) updates.email = email;
     if (password) updates.password = password;
     if (username) {
-      updates.user_metadata = { username, display_name: username };
+      updates.user_metadata = {
+        ...(target.user.user_metadata ?? {}),
+        username,
+        display_name: username,
+      };
     }
     if (Object.keys(updates).length === 0) {
       return NextResponse.json({ success: false, message: "Tidak ada perubahan untuk disimpan." }, { status: 400 });
     }
 
-    const { error: updateError } = await db.auth.admin.updateUserById(id, updates as any);
+    const { error: updateError } = await db.auth.admin.updateUserById(id, updates);
     if (updateError) {
       return NextResponse.json({ success: false, message: updateError.message }, { status: 400 });
     }
 
     if (username || email) {
-      await db
+      const { error: profileError } = await db
         .from("profiles")
         .update({ ...(username ? { username } : {}), ...(email ? { email } : {}) })
         .eq("id", id);
+      if (profileError) {
+        console.error("Admin update user profile error:", profileError);
+        return NextResponse.json(
+          { success: false, message: "Akun auth diperbarui, tetapi profil gagal disimpan. Silakan coba lagi." },
+          { status: 500 },
+        );
+      }
     }
 
     return NextResponse.json({ success: true, message: "User berhasil diperbarui." });
-  } catch (err: any) {
-    console.error("PUT /api/admin/users error:", err?.message || err);
+  } catch (err: unknown) {
+    console.error("PUT /api/admin/users error:", getErrorMessage(err, "Unknown error"));
     return NextResponse.json(
-      { success: false, message: err?.message || "Gagal memperbarui user." },
+      { success: false, message: getErrorMessage(err, "Gagal memperbarui user.") },
       { status: 500 }
     );
   }
@@ -274,9 +323,19 @@ export async function DELETE(request: NextRequest) {
     if (target.error || !target.data?.user) {
       return NextResponse.json({ success: false, message: "User tidak ditemukan." }, { status: 404 });
     }
+
+    const { data: adminSettings, error: settingsError } = await db
+      .from("admin_settings")
+      .select("email")
+      .eq("id", 1)
+      .maybeSingle();
+    if (settingsError) throw new Error(settingsError.message);
+
+    const targetEmail = target.data.user.email?.toLowerCase() || "";
     if (
-      target.data.user.email?.toLowerCase() === ADMIN_EMAIL ||
-      (target.data.user.email?.toLowerCase() === label.toLowerCase() && label.includes("@"))
+      isUserAdmin(target.data.user) ||
+      targetEmail === adminSettings?.email?.toLowerCase() ||
+      (targetEmail === label.toLowerCase() && label.includes("@"))
     ) {
       return NextResponse.json({ success: false, message: "Akun admin tidak boleh dihapus dari halaman ini." }, { status: 400 });
     }
@@ -287,13 +346,20 @@ export async function DELETE(request: NextRequest) {
     }
 
     // Bersihkan baris profiles user tersebut (bukan cascade massal).
-    await db.from("profiles").delete().eq("id", id);
+    const { error: profileDeleteError } = await db.from("profiles").delete().eq("id", id);
+    if (profileDeleteError) {
+      console.error("Admin delete user profile error:", profileDeleteError);
+      return NextResponse.json(
+        { success: false, message: "Akun auth dihapus, tetapi baris profil gagal dibersihkan." },
+        { status: 500 },
+      );
+    }
 
     return NextResponse.json({ success: true, message: `User ${target.data.user.email} berhasil dihapus.` });
-  } catch (err: any) {
-    console.error("DELETE /api/admin/users error:", err?.message || err);
+  } catch (err: unknown) {
+    console.error("DELETE /api/admin/users error:", getErrorMessage(err, "Unknown error"));
     return NextResponse.json(
-      { success: false, message: err?.message || "Gagal menghapus user." },
+      { success: false, message: getErrorMessage(err, "Gagal menghapus user.") },
       { status: 500 }
     );
   }

@@ -14,7 +14,7 @@ function adminOnly() {
 
 function notConfigured() {
   return NextResponse.json(
-    { success: false, notifications: [], unreadCount: 0, message: "Supabase belum dikonfigurasi." },
+    { success: false, notifications: [], unreadCount: 0, message: "Supabase service role belum dikonfigurasi." },
     { status: 500 }
   );
 }
@@ -38,17 +38,25 @@ export async function GET() {
       .limit(LIMIT);
 
     if (error) {
-      console.error("Gagal memuat notifikasi admin:", error.message);
+      console.error("Gagal memuat notifikasi admin:", error);
       return NextResponse.json(
         { success: false, notifications: [], unreadCount: 0, message: "Gagal memuat notifikasi." },
         { status: 500 }
       );
     }
 
-    const { count } = await db
+    const { count, error: countError } = await db
       .from("admin_notifications")
       .select("id", { count: "exact", head: true })
       .eq("is_read", false);
+
+    if (countError) {
+      console.error("Gagal memuat jumlah notifikasi admin:", countError);
+      return NextResponse.json(
+        { success: false, notifications: [], unreadCount: 0, message: "Gagal memuat notifikasi." },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json({
       success: true,
@@ -85,7 +93,7 @@ export async function PATCH(request: NextRequest) {
         .eq("is_read", false);
 
       if (error) {
-        console.error("Gagal menandai notifikasi:", error.message);
+        console.error("Gagal menandai notifikasi:", error);
         return NextResponse.json(
           { success: false, message: "Notifikasi gagal diperbarui." },
           { status: 500 }
@@ -115,7 +123,7 @@ export async function PATCH(request: NextRequest) {
       .eq("is_read", false);
 
     if (error) {
-      console.error("Gagal menandai notifikasi:", error.message);
+      console.error("Gagal menandai notifikasi:", error);
       return NextResponse.json(
         { success: false, message: "Notifikasi gagal diperbarui." },
         { status: 500 }
@@ -151,7 +159,7 @@ export async function DELETE(request: NextRequest) {
         .not("id", "is", null);
 
       if (error) {
-        console.error("Gagal menghapus notifikasi:", error.message);
+        console.error("Gagal menghapus notifikasi:", error);
         return NextResponse.json(
           { success: false, message: "Notifikasi gagal dihapus." },
           { status: 500 }
@@ -180,7 +188,7 @@ export async function DELETE(request: NextRequest) {
       .in("id", ids);
 
     if (error) {
-      console.error("Gagal menghapus notifikasi:", error.message);
+      console.error("Gagal menghapus notifikasi:", error);
       return NextResponse.json(
         { success: false, message: "Notifikasi gagal dihapus." },
         { status: 500 }

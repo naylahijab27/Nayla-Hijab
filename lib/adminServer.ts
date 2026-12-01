@@ -26,30 +26,48 @@ export async function getAdminContext(): Promise<AdminContext> {
 
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
-  const claims: any = data?.claims;
+  const claims = data?.claims as
+    | {
+        sub?: string;
+        email?: string;
+        user_metadata?: Record<string, unknown>;
+        app_metadata?: Record<string, unknown>;
+      }
+    | undefined;
 
-  const email = claims?.email || (hasAdminCookie ? "adminootd@gmail.com" : "");
+  let cookieEmail = "";
+  if (hasAdminCookie) {
+    try {
+      const cachedProfile = JSON.parse(cookieStore.get("admin_profile")?.value || "{}");
+      if (typeof cachedProfile.email === "string") cookieEmail = cachedProfile.email;
+    } catch {
+      // Cookie cache is optional; the database remains the source of truth.
+    }
+  }
+
+  const email = claims?.email || cookieEmail;
   const username = claims?.user_metadata?.username || claims?.user_metadata?.name;
 
   return {
     isAdmin: hasAdminCookie || isUserAdmin(claims),
-    userId: (claims?.sub as string) || null,
+    userId: claims?.sub || null,
     label: String(username || email || "admin"),
   };
 }
 
 /**
- * Klien service role untuk operasi admin (melewati RLS).
- * Semua pemanggilnya tetap wajib sudah divalidasi lewat getAdminContext().
+ * Server-only service role client for admin operations (bypasses RLS).
+ * Callers must first validate access with getAdminContext(). A public key is
+ * never a valid fallback for tables reserved for the service role.
  */
 export function getServiceClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!url || !key) return null;
-  return createServiceClient(url, key);
+  return createServiceClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
 }
 
 export type AdminProfile = {
@@ -58,48 +76,29 @@ export type AdminProfile = {
   avatar_url: string;
 };
 
-const DEFAULT_ADMIN_PROFILE: AdminProfile = {
-  username: "adminootd",
-  email: "adminootd@gmail.com",
-  avatar_url: "",
-};
-
-/** Profil panel admin (DB admin_settings, fallback cookie). */
+/** Profil panel admin dari database; tidak pernah memakai kredensial default lama. */
 export async function getAdminProfile(): Promise<AdminProfile> {
   const db = getServiceClient();
-  if (db) {
-    try {
-      const { data } = await db
-        .from("admin_settings")
-        .select("username, email, avatar_url")
-        .eq("id", 1)
-        .single();
-      if (data) {
-        return {
-          username: data.username || DEFAULT_ADMIN_PROFILE.username,
-          email: data.email || DEFAULT_ADMIN_PROFILE.email,
-          avatar_url: data.avatar_url || "",
-        };
-      }
-    } catch {
-      // fallback ke cookie
-    }
+  if (!db) {
+    throw new Error("Supabase admin belum dikonfigurasi.");
   }
 
-  const cookieStore = await cookies();
-  const profileCookie = cookieStore.get("admin_profile")?.value;
-  if (profileCookie) {
-    try {
-      const parsed = JSON.parse(profileCookie) as Partial<AdminProfile>;
-      return {
-        username: parsed.username || DEFAULT_ADMIN_PROFILE.username,
-        email: parsed.email || DEFAULT_ADMIN_PROFILE.email,
-        avatar_url: parsed.avatar_url || "",
-      };
-    } catch {
-      // ignore
-    }
+  const { data, error } = await db
+    .from("admin_settings")
+    .select("username, email, avatar_url")
+    .eq("id", 1)
+    .single();
+
+  if (error) {
+    throw new Error(error.code === "42501" ? "Izin tabel admin_settings belum dikonfigurasi." : error.message);
+  }
+  if (!data) {
+    throw new Error("Data akun admin belum tersedia di database.");
   }
 
-  return { ...DEFAULT_ADMIN_PROFILE };
+  return {
+    username: data.username,
+    email: data.email,
+    avatar_url: data.avatar_url || "",
+  };
 }

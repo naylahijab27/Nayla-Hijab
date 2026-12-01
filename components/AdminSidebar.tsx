@@ -17,6 +17,7 @@ import {
   Menu,
   X,
   ArrowLeft,
+  ShoppingBag,
 } from "lucide-react";
 import AdminNotificationBell from "@/components/AdminNotificationBell";
 import { LogoutButton } from "@/components/logout-button";
@@ -34,6 +35,30 @@ export default function AdminSidebar({
 }: AdminSidebarProps) {
   const pathname = usePathname();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [pendingOrders, setPendingOrders] = useState(0);
+  const [pendingReviews, setPendingReviews] = useState(0);
+
+  // Fetch jumlah pesanan & ulasan pending
+  useEffect(() => {
+    const fetchPending = async () => {
+      try {
+        const res = await fetch("/api/admin/orders?status=pending", { cache: "no-store" });
+        const json = await res.json();
+        if (json.success) setPendingOrders(json.total ?? json.orders?.length ?? 0);
+      } catch {}
+
+      try {
+        const revRes = await fetch("/api/admin/reviews", { cache: "no-store" });
+        const revJson = await revRes.json();
+        if (revJson.success && Array.isArray(revJson.reviews)) {
+          setPendingReviews(revJson.reviews.filter((r: any) => r.status === "pending").length);
+        }
+      } catch {}
+    };
+    fetchPending();
+    const interval = setInterval(fetchPending, 30000); // refresh tiap 30 detik
+    return () => clearInterval(interval);
+  }, []);
 
   // Otomatis tutup drawer di mobile setiap kali halaman berpindah
   useEffect(() => {
@@ -64,9 +89,15 @@ export default function AdminSidebar({
   const navItems = [
     {
       href: "/admin",
-      label: "Kelola Outfit",
+      label: "Kelola Produk",
       icon: LayoutGrid,
       exact: true,
+    },
+    {
+      href: "/admin/orders",
+      label: "Pesanan",
+      icon: ShoppingBag,
+      badge: pendingOrders > 0 ? pendingOrders : undefined,
     },
     {
       href: "/admin/analytics",
@@ -82,6 +113,7 @@ export default function AdminSidebar({
       href: "/admin/reviews",
       label: "Ulasan",
       icon: Star,
+      badge: pendingReviews > 0 ? pendingReviews : undefined,
     },
     {
       href: "/admin/blog",
@@ -133,14 +165,14 @@ export default function AdminSidebar({
         </div>
       </Link>
 
-      {/* Tombol Tambah Gaya */}
+      {/* Tombol Tambah Produk */}
       <Link
         href="/admin/outfit/new"
         onClick={() => setIsMobileOpen(false)}
         className="cartoon-btn shimmer flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-black bg-primary text-white shadow-cartoon-sm hover:scale-[1.02] active:scale-95 transition-all rounded-xl w-full"
       >
         <PlusCircle className="h-3.5 w-3.5 shrink-0" />
-        <span>Tambah Gaya</span>
+        <span>Tambah Produk</span>
       </Link>
 
       {/* Daftar Navigasi Ringkas & Rapat */}
@@ -173,7 +205,14 @@ export default function AdminSidebar({
                 >
                   <Icon className="h-3.5 w-3.5" />
                 </div>
-                <span className="truncate">{item.label}</span>
+                <span className="truncate flex-1">{item.label}</span>
+                {(item as any).badge !== undefined && (
+                  <span className={`inline-flex items-center justify-center min-w-[18px] h-4 px-1 rounded-full text-[9px] font-black ${
+                    isActive ? "bg-white/30 text-white" : "bg-red-500 text-white"
+                  }`}>
+                    {(item as any).badge > 9 ? "9+" : (item as any).badge}
+                  </span>
+                )}
               </Link>
             );
           })}

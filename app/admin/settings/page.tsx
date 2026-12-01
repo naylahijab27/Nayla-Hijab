@@ -1,4 +1,6 @@
 import ProfileEditor from "@/components/ProfileEditor";
+import AdminShippingEditor from "@/components/AdminShippingEditor";
+import AdminNotifyUser from "@/components/AdminNotifyUser";
 import { Settings, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { getAdminProfile } from "@/lib/adminServer";
@@ -36,6 +38,10 @@ export default async function AdminSettingsPage() {
         initialAvatarUrl={profile.avatar_url}
         isAdmin={true}
       />
+
+      <AdminShippingEditor />
+
+      <AdminNotifyUser />
     </main>
   );
 }

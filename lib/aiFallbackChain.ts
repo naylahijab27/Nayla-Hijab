@@ -413,7 +413,7 @@ export async function runAiChain(params: RunChainParams): Promise<ChainSuccess |
         timeoutMs: budget(4500),
         extraHeaders: {
           "HTTP-Referer": "https://curated-ootd.netlify.app",
-          "X-Title": "Curated OOTD Fashion AI",
+          "X-Title": "Nayla Hijab AI",
         },
       });
       if (QUOTA_STATUSES.has(res.status)) {

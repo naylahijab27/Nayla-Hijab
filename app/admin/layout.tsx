@@ -50,8 +50,7 @@ export default async function AdminLayout({
   }
 
   const adminProfile = await getAdminProfile();
-  const adminEmail =
-    user?.email || adminProfile.email || (hasAdminCookie ? "adminootd@gmail.com" : "Admin");
+  const adminEmail = user?.email || adminProfile.email || "Admin";
   const adminDisplayName =
     adminProfile.username ||
     (user as { user_metadata?: { username?: string; name?: string } })?.user_metadata?.username ||

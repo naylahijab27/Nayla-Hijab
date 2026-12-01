@@ -10,7 +10,7 @@ export default function OutfitGrid({ outfits = [], isLoggedIn = false, onSelectT
   if (outfits.length === 0) {
     return (
       <div className="flex min-h-[300px] flex-col items-center justify-center rounded-2xl border border-dashed border-border p-8 text-center bg-white/40 backdrop-blur-sm">
-        <p className="text-muted-foreground font-semibold">Belum ada outfit yang di-curate.</p>
+        <p className="text-muted-foreground font-semibold">Belum ada koleksi hijab yang dipublikasikan.</p>
       </div>
     );
   }

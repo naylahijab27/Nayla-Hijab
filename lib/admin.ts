@@ -1,44 +1,30 @@
-/**
- * Helper untuk validasi hak akses Administrator.
- * Admin dapat ditentukan melalui:
- * 1. Default Master Admin: username "adminootd", email "adminootd@gmail.com"
- * 2. Environment variable ADMIN_EMAILS (dipisahkan koma)
- * 3. Role di user_metadata Supabase: role === 'admin'
- */
+type AdminUser = {
+  email?: string | null;
+  user_metadata?: Record<string, unknown> | null;
+  app_metadata?: Record<string, unknown> | null;
+};
 
-export function isUserAdmin(user: any): boolean {
+/**
+ * Admin access is granted explicitly through ADMIN_EMAILS or an admin role in
+ * Supabase metadata. Changing the panel credentials must not leave a hard-coded
+ * legacy identity with permanent admin access.
+ */
+export function isUserAdmin(user: AdminUser | null | undefined): boolean {
   if (!user) return false;
 
-  const email = (user.email || "").toLowerCase().trim();
-  const username = (user.user_metadata?.username || "").toLowerCase().trim();
+  const email = typeof user.email === "string" ? user.email.toLowerCase().trim() : "";
+  const metadataUsername = user.user_metadata?.username;
+  const username = typeof metadataUsername === "string" ? metadataUsername.toLowerCase().trim() : "";
 
-  // Master Admin bawaan dari permintaan pengguna
-  if (
-    username === "adminootd" ||
-    email === "adminootd@gmail.com" ||
-    username === "admin" ||
-    email.startsWith("admin@")
-  ) {
-    return true;
-  }
-
-  // Cek dari env var ADMIN_EMAILS jika ada
   const envAdmins = (process.env.ADMIN_EMAILS || "")
     .toLowerCase()
     .split(",")
-    .map((s) => s.trim())
+    .map((value) => value.trim())
     .filter(Boolean);
 
-  if (envAdmins.length > 0) {
-    if (envAdmins.includes(email) || (username && envAdmins.includes(username))) {
-      return true;
-    }
-  }
-
-  // Cek metadata role
-  if (user.user_metadata?.role === "admin" || user.app_metadata?.role === "admin") {
+  if (envAdmins.includes(email) || (username && envAdmins.includes(username))) {
     return true;
   }
 
-  return false;
+  return user.user_metadata?.role === "admin" || user.app_metadata?.role === "admin";
 }

@@ -42,7 +42,7 @@ export default function NewOutfitPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title || !imageUrl) {
-      alert("Judul dan Foto Outfit wajib diisi!");
+      alert("Judul dan foto produk wajib diisi!");
       return;
     }
 
@@ -50,57 +50,30 @@ export default function NewOutfitPage() {
     setMessage(null);
 
     try {
-      const supabase = createClient();
       const tagList = tags
         .split(",")
         .map((t) => t.trim())
         .filter(Boolean);
 
-      // Insert outfit
-      const { data: outfitData, error: outfitError } = await supabase
-        .from("outfits")
-        .insert({
+      // Gunakan API Admin agar melewati RLS dengan Service Role
+      const res = await fetch("/api/admin/outfits", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           title,
           description,
           image_url: imageUrl,
           tags: tagList,
-        })
-        .select()
-        .single();
+          items,
+        }),
+      });
 
-      if (outfitError) throw outfitError;
-
-      // Insert outfit items
-      if (items.length > 0 && outfitData) {
-        const itemsToInsert = items.map((it) => ({
-          outfit_id: outfitData.id,
-          name: it.name,
-          brand: it.brand || null,
-          price: (() => {
-            if (it.price === undefined || it.price === null) return null;
-            if (typeof it.price === "number") return isNaN(it.price) ? null : Math.round(it.price);
-            const digits = String(it.price).replace(/[^\d]/g, "");
-            return digits ? parseInt(digits, 10) : null;
-          })(),
-          affiliate_url: it.affiliate_url,
-          x:
-            it.x !== undefined && it.x !== null && !isNaN(Number(it.x))
-              ? Math.round(Number(it.x))
-              : null,
-          y:
-            it.y !== undefined && it.y !== null && !isNaN(Number(it.y))
-              ? Math.round(Number(it.y))
-              : null,
-        }));
-
-        const { error: itemsError } = await supabase
-          .from("outfit_items")
-          .insert(itemsToInsert);
-
-        if (itemsError) throw itemsError;
+      const resJson = await res.json();
+      if (!res.ok || !resJson.success) {
+        throw new Error(resJson.message || "Gagal menyimpan produk hijab.");
       }
 
-      setMessage("Berhasil menyimpan outfit!");
+      setMessage("Berhasil menyimpan produk hijab!");
       setTimeout(() => {
         router.push("/admin");
       }, 1000);
@@ -127,10 +100,10 @@ export default function NewOutfitPage() {
         </div>
         <div>
           <h1 className="text-2xl sm:text-3xl font-black font-nunito tracking-tighter text-foreground">
-            Upload Outfit Baru
+            Unggah Produk Hijab Baru
           </h1>
           <p className="text-xs sm:text-sm font-bold text-foreground/70">
-            Tambahkan inspirasi gaya OOTD lengkap dengan tautan affiliasi produk
+            Tambahkan koleksi hijab lengkap dengan tautan afiliasi produk
           </p>
         </div>
       </div>
@@ -144,17 +117,17 @@ export default function NewOutfitPage() {
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="cartoon-card bg-white/60 backdrop-blur-2xl p-6 sm:p-8 space-y-5 border-white/40">
           <div className="border-b border-border pb-3">
-            <h2 className="font-black font-nunito text-lg tracking-tighter text-foreground">Informasi Outfit</h2>
-            <p className="text-xs font-bold text-foreground/70">Detail deskripsi dan gambar utama kurasi</p>
+            <h2 className="font-black font-nunito text-lg tracking-tighter text-foreground">Informasi Produk</h2>
+            <p className="text-xs font-bold text-foreground/70">Detail deskripsi dan gambar utama produk</p>
           </div>
           <div>
-            <label className="block text-xs font-black text-foreground mb-1.5">Judul Outfit</label>
+            <label className="block text-xs font-black text-foreground mb-1.5">Judul Produk</label>
             <input
               type="text"
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="mis. Gaya Kasual Musim Panas Minimalis"
+              placeholder="mis. Hijab Pashmina Premium Warna Dusty Pink"
               className="w-full rounded-2xl border border-border bg-white/60 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-foreground placeholder:text-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
@@ -165,7 +138,7 @@ export default function NewOutfitPage() {
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Deskripsi singkat gaya pakaian atau inspirasi..."
+              placeholder="Deskripsi singkat produk hijab, bahan, dan keunggulannya..."
               className="w-full rounded-2xl border border-border bg-white/60 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-foreground placeholder:text-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary resize-none"
             />
           </div>
@@ -175,7 +148,7 @@ export default function NewOutfitPage() {
               <ImageUploader
                 value={imageUrl}
                 onChange={setImageUrl}
-                label="Foto Outfit"
+                label="Foto Produk"
               />
             </div>
 
@@ -194,7 +167,7 @@ export default function NewOutfitPage() {
                 type="text"
                 value={tags}
                 onChange={(e) => setTags(e.target.value)}
-                placeholder="musim panas, kasual, warna bumi"
+                placeholder="pashmina, segi empat, dusty pink"
                 className="w-full rounded-2xl border border-border bg-white/60 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-foreground placeholder:text-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary"
               />
               {/* Gender Quick Tags */}
@@ -204,11 +177,9 @@ export default function NewOutfitPage() {
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {[
-                    { label: "👨 Pria", tag: "pria" },
-                    { label: "👩 Wanita", tag: "wanita" },
-                    { label: "👦 Anak Pria", tag: "anak pria" },
-                    { label: "👧 Anak Wanita", tag: "anak wanita" },
-                    { label: "👶 Anak-Anak", tag: "anak-anak" },
+                    { label: "👩 Wanita / Dewasa", tag: "wanita" },
+                    { label: "👧 Anak Perempuan", tag: "anak wanita" },
+                    { label: "👶 Semua Anak", tag: "anak-anak" },
                   ].map((g) => {
                     const currentTagsArray = tags
                       .split(",")
@@ -248,7 +219,7 @@ export default function NewOutfitPage() {
               {availableCategories.length > 0 && (
                 <div className="mt-2.5 space-y-1.5">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-foreground/50">
-                    Pilih Kategori Gaya:
+                    Pilih Kategori Produk:
                   </span>
                   <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pr-1">
                     {availableCategories
@@ -304,8 +275,8 @@ export default function NewOutfitPage() {
         {/* Hotspot tagging */}
         <div className="cartoon-card bg-white/60 backdrop-blur-2xl p-6 sm:p-8 space-y-4 border-white/40">
           <div className="border-b border-border pb-3">
-            <h2 className="font-black font-nunito text-lg tracking-tighter text-foreground">Tag Hotspot Pakaian &amp; Produk Affiliate</h2>
-            <p className="text-xs font-bold text-foreground/70">Klik pada gambar untuk menandai produk pakaian</p>
+            <h2 className="font-black font-nunito text-lg tracking-tighter text-foreground">Tag Hotspot Produk Hijab &amp; Afiliasi</h2>
+            <p className="text-xs font-bold text-foreground/70">Klik pada gambar untuk menandai produk hijab</p>
           </div>
           <HotspotEditor
             imageUrl={imageUrl}
@@ -327,7 +298,7 @@ export default function NewOutfitPage() {
             className="cartoon-btn inline-flex items-center gap-2 bg-primary px-6 py-2.5 text-xs sm:text-sm font-black text-white disabled:opacity-50"
           >
             <Save className="h-4 w-4" />
-            {saving ? "Menyimpan..." : "Simpan Outfit"}
+            {saving ? "Menyimpan..." : "Simpan Produk"}
           </button>
         </div>
       </form>

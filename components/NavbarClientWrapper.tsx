@@ -27,12 +27,12 @@ export default function NavbarClientWrapper({ children }: NavbarClientWrapperPro
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 pt-[env(safe-area-inset-top,0px)] ${
         scrolled
-          ? "bg-white/85 backdrop-blur-xl shadow-cartoon border-b border-border/80 py-0.5"
-          : "bg-white/60 backdrop-blur-lg border-b border-border/50 py-0"
+          ? "bg-black/90 backdrop-blur-xl shadow-2xl border-b border-amber-500/20 py-0.5 text-white"
+          : "bg-white/80 dark:bg-black/80 backdrop-blur-lg border-b border-amber-500/15 py-0"
       }`}
     >
-      {/* Delicate warm rose accent line */}
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+      {/* Luxury gold accent line */}
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/70 to-transparent" />
       {children}
     </header>
   );

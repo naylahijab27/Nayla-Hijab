@@ -13,7 +13,7 @@ interface ImageUploaderProps {
 export default function ImageUploader({
   value,
   onChange,
-  label = "Foto Outfit",
+  label = "Foto Produk",
   className = "",
 }: ImageUploaderProps) {
   const [activeTab, setActiveTab] = useState<"device" | "url">("device");

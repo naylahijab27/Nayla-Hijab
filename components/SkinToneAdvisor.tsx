@@ -213,7 +213,7 @@ export default function SkinToneAdvisor({ onApplyPalette }: SkinToneAdvisorProps
   const aiBadgeLabel = isFromAI
     ? `Analisis ${providerLabel || "Cloud AI"}`
     : source === "local_curator" || source === "fallback"
-      ? "Penasihat Gaya Fashion"
+      ? "Penasihat Produk Hijab"
       : "Preset Warna Kulit";
 
   return (
@@ -258,8 +258,8 @@ export default function SkinToneAdvisor({ onApplyPalette }: SkinToneAdvisorProps
               </div>
               <ul className="list-disc list-inside text-foreground/70 font-medium space-y-1 pl-1 text-[11px]">
                 <li>Gunakan preset panduan warna kulit di bawah (tidak dibatasi kuota).</li>
-                <li>Simpan inspirasi OOTD dari galeri utama ke favorit.</li>
-                <li>Buat padu padan busana di studio Creator OOTD.</li>
+                <li>Simpan koleksi hijab dari katalog utama ke favorit.</li>
+                <li>Jelajahi rekomendasi warna hijab pada halaman ini.</li>
               </ul>
             </div>
 
@@ -278,7 +278,7 @@ export default function SkinToneAdvisor({ onApplyPalette }: SkinToneAdvisorProps
         <div className="space-y-2 max-w-xl">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest bg-accent/10 text-accent px-4 py-1 rounded-full border border-accent/20 shadow-sm">
-              <Sparkles className="h-3.5 w-3.5" /> Penasihat Fashion AI
+              <Sparkles className="h-3.5 w-3.5" /> Penasihat Hijab AI
             </span>
 
             {/* Badge Indikator Sisa Kuota */}
@@ -306,10 +306,10 @@ export default function SkinToneAdvisor({ onApplyPalette }: SkinToneAdvisorProps
           </div>
 
           <h2 className="text-2xl sm:text-4xl font-black font-nunito tracking-tighter text-foreground">
-            {result && source !== "preset" ? "Laporan Gaya AI" : "Panduan Warna Kulit & Gaya"}
+            {result && source !== "preset" ? "Laporan Rekomendasi Hijab" : "Panduan Warna Kulit & Hijab"}
           </h2>
           <p className="text-sm sm:text-base font-bold text-foreground/60 leading-relaxed">
-            Rekomendasi outfit dipersonalisasi oleh AI gratis. Bila kuota Gemini atau Grok
+            Rekomendasi warna dan produk hijab dipersonalisasi oleh AI gratis. Bila kuota Gemini atau Grok
             sedang habis, jawaban otomatis dialihkan ke AI lain (Groq, DeepSeek, Qwen,
             ChatGPT, dst.) — kamu tidak perlu menekan ulang.
           </p>
@@ -514,7 +514,7 @@ export default function SkinToneAdvisor({ onApplyPalette }: SkinToneAdvisorProps
                   onClick={() => onApplyPalette((result.tips?.colorPalette ?? []).map((c) => c.hex))}
                   className="text-[11px] font-black text-primary hover:underline underline-offset-4"
                 >
-                  Terapkan ke Studio &rarr;
+                  Terapkan Palet &rarr;
                 </button>
               )}
             </div>
@@ -532,7 +532,7 @@ export default function SkinToneAdvisor({ onApplyPalette }: SkinToneAdvisorProps
           {/* Advice + Avoid grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="rounded-[2rem] border border-border bg-white/80 p-6 space-y-4 shadow-cartoon-sm">
-              <h4 className="text-xs font-black uppercase tracking-widest text-foreground">Panduan Gaya</h4>
+              <h4 className="text-xs font-black uppercase tracking-widest text-foreground">Panduan Warna &amp; Produk</h4>
               <p className="text-sm font-bold text-foreground/70 leading-relaxed">{result.tips?.advice}</p>
               <div className="pt-2 flex flex-wrap gap-2">
                 {(result.tips?.recommendedStyles ?? []).map((style, i) => (
@@ -563,10 +563,10 @@ export default function SkinToneAdvisor({ onApplyPalette }: SkinToneAdvisorProps
             <div className="space-y-4 pt-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-black uppercase tracking-widest text-foreground">
-                  Pilihan Kurasi AI
+                  Rekomendasi Produk AI
                 </span>
                 <Link href="/creator" className="text-xs text-primary font-black hover:underline underline-offset-4">
-                  Ke Studio &rarr;
+                  Konsultasi AI &rarr;
                 </Link>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -609,9 +609,9 @@ export default function SkinToneAdvisor({ onApplyPalette }: SkinToneAdvisorProps
             <Bot className="h-10 w-10 text-primary animate-pulse" />
           </div>
           <div className="space-y-1">
-            <p className="text-xl font-black text-foreground font-nunito tracking-tight">Stylist AI Anda Siap</p>
+            <p className="text-xl font-black text-foreground font-nunito tracking-tight">Penasihat Hijab AI Siap</p>
             <p className="text-sm font-bold text-foreground/50">
-              Tulis pertanyaan fashion di atas atau pilih warna kulit untuk memulai.
+              Tulis pertanyaan seputar hijab di atas atau pilih warna kulit untuk memulai.
             </p>
           </div>
         </div>

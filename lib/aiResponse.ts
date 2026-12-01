@@ -17,7 +17,7 @@ const HEX_RE = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 
 const DEFAULT_QUICK_PROMPTS = [
   "Warna apa yang cocok untuk acara formal?",
-  "Outfit casual untuk kulit gelap",
+  "Rekomendasi warna hijab untuk kulit gelap",
   "Kulit kuning langsat cocok pakai lipstik warna apa?",
 ];
 
@@ -174,7 +174,7 @@ export function normalizeRecommendation(
       if (!name) return null;
       return {
         name,
-        category: asString(obj.category) || "Atasan",
+        category: asString(obj.category) || "Hijab",
         reason: asString(obj.reason || obj.alasan) || "Cocok dengan palet warna kamu",
       };
     })
@@ -188,7 +188,7 @@ export function normalizeRecommendation(
     summary,
     undertoneAnalysis: undertone,
     tips: {
-      title: asString(tips.title) || "Formula Gaya",
+      title: asString(tips.title) || "Formula Warna Hijab",
       advice: asString(tips.advice) || fallback.tips.advice,
       colorPalette,
       avoidColors: asStringArray(tips.avoidColors || tips.avoid_colors),

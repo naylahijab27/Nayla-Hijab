@@ -3,52 +3,52 @@ import Link from "next/link";
 import { Heart, Sparkles, Users, ShoppingBag, Star, ArrowRight, Shirt, Palette, Code2, BookOpen } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Tentang Kami – My Curated OOTD",
-  description: "Kenali lebih dekat tim di balik My Curated OOTD, platform kurasi outfit harian dengan hotspot interaktif untuk belanja langsung dari marketplace.",
+  title: "Tentang Kami – Nayla Hijab",
+  description: "Kenali lebih dekat Nayla Hijab, brand dan toko online hijab & busana muslimah pilihan berkualitas.",
 };
 
 const values = [
   {
     icon: Heart,
     title: "Penuh Passion",
-    desc: "Kami mencintai dunia fashion dan ingin berbagi inspirasi terbaik setiap harinya kepada semua orang.",
+    desc: "Kami mencintai keanggunan busana muslimah dan berkomitmen menyediakan koleksi hijab terbaik bagi wanita Indonesia.",
   },
   {
     icon: Sparkles,
-    title: "Kurasi Berkualitas",
-    desc: "Setiap outfit dipilih dengan cermat — mempertimbangkan gaya, kenyamanan, dan keterjangkauan harga.",
+    title: "Kualitas Premium",
+    desc: "Setiap helai hijab dipilih dengan material nyaman, adem, mudah dibentuk, dan tahan lama.",
   },
   {
     icon: Users,
-    title: "Komunitas Pertama",
-    desc: "Kami membangun komunitas fashion yang inklusif, di mana semua orang bisa menemukan gaya mereka sendiri.",
+    title: "Komunitas Muslimah",
+    desc: "Kami merangkul setiap muslimah untuk tampil percaya diri, santun, dan menawan dalam keseharian.",
   },
   {
     icon: ShoppingBag,
-    title: "Belanja Mudah",
-    desc: "Dengan hotspot interaktif, kamu bisa langsung belanja produk dari outfit pilihanmu tanpa ribet.",
+    title: "Belanja Praktis",
+    desc: "Nikmati kemudahan berbelanja hijab favoritmu langsung dari toko dan marketplace terpercaya.",
   },
 ];
 
 const team = [
   {
-    name: "Tim Kurasi",
-    role: "Fashion Curator",
-    desc: "Memilih dan menyusun koleksi outfit terbaik setiap hari dari berbagai sumber marketplace terpercaya.",
+    name: "Tim Produk & Desain",
+    role: "Hijab Curator",
+    desc: "Memilih dan mengembangkan koleksi hijab dengan ragam motif, bahan, dan warna tren terkini.",
     icon: Shirt,
     color: "bg-pink-50 border-pink-200 text-pink-600",
   },
   {
     name: "Tim Kreatif",
-    role: "Content & Design",
-    desc: "Memastikan setiap tampilan outfit terlihat indah, informatif, dan menginspirasi para pengguna kami.",
+    role: "Content & Styling",
+    desc: "Menyajikan inspirasi padu padan hijab yang modis, anggun, dan menginspirasi gaya berhijab sehari-hari.",
     icon: Palette,
     color: "bg-purple-50 border-purple-200 text-purple-600",
   },
   {
     name: "Tim Teknologi",
-    role: "Developer",
-    desc: "Membangun pengalaman belanja yang mulus, cepat, dan menyenangkan di platform My Curated OOTD.",
+    role: "E-Commerce Tech",
+    desc: "Membangun pengalaman belanja hijab yang mulus, cepat, dan menyenangkan di platform Nayla Hijab.",
     icon: Code2,
     color: "bg-blue-50 border-blue-200 text-blue-600",
   },
@@ -65,10 +65,10 @@ export default function AboutPage() {
             <Heart className="h-3.5 w-3.5" /> Tentang Kami
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter font-nunito text-foreground">
-            Inspirasi Fashion <span className="text-primary">Setiap Hari</span>
+            Koleksi Hijab & Gaya <span className="text-primary">Muslimah Anggun</span>
           </h1>
           <p className="text-base sm:text-lg font-semibold text-foreground/60 max-w-2xl mx-auto leading-relaxed">
-            My Curated OOTD lahir dari kecintaan kami pada dunia fashion. Kami hadir untuk memudahkan kamu menemukan inspirasi outfit dan berbelanja produk pilihan langsung dari marketplace terpercaya.
+            Nayla Hijab lahir dari kecintaan kami pada keanggunan busana muslimah. Kami hadir untuk menghadirkan koleksi hijab berkualitas, nyaman dikenakan, dan memudahkan kamu berbelanja produk favorit.
           </p>
         </div>
       </section>
@@ -83,7 +83,7 @@ export default function AboutPage() {
               </div>
               <h2 className="text-2xl font-black font-nunito text-foreground tracking-tight">Visi Kami</h2>
               <p className="text-sm font-semibold text-foreground/70 leading-relaxed">
-                Menjadi platform kurasi fashion terdepan di Indonesia yang menghubungkan inspirasi gaya dengan kemudahan berbelanja — membuat setiap orang merasa percaya diri dan stylish setiap hari.
+                Menjadi brand dan toko online hijab terpercaya di Indonesia yang menghadirkan produk berkualitas, anggun, dan terjangkau — membuat setiap muslimah merasa percaya diri setiap hari.
               </p>
             </div>
             <div className="rounded-3xl border border-border bg-gradient-to-br from-purple-50 to-blue-50 p-8 space-y-4">
@@ -92,7 +92,7 @@ export default function AboutPage() {
               </div>
               <h2 className="text-2xl font-black font-nunito text-foreground tracking-tight">Misi Kami</h2>
               <p className="text-sm font-semibold text-foreground/70 leading-relaxed">
-                Menghadirkan koleksi outfit berkualitas yang dikurasi setiap hari, dilengkapi hotspot interaktif agar kamu bisa langsung menemukan dan membeli produk dari marketplace pilihan dengan mudah.
+                Menghadirkan koleksi hijab dan busana muslimah pilihan berbahan premium dan nyaman, dengan pelayanan berbelanja yang mudah, cepat, dan terpercaya.
               </p>
             </div>
           </div>
@@ -135,7 +135,7 @@ export default function AboutPage() {
               Tim <span className="text-primary">Kami</span>
             </h2>
             <p className="text-sm font-semibold text-foreground/60 max-w-xl mx-auto">
-              Orang-orang berdedikasi di balik setiap outfit kurasi yang kamu lihat.
+              Orang-orang berdedikasi di balik setiap koleksi hijab pilihan yang kamu lihat.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -167,10 +167,10 @@ export default function AboutPage() {
                 <BookOpen className="h-3.5 w-3.5" /> Blog & Artikel
               </div>
               <h3 className="text-2xl sm:text-3xl font-black font-nunito text-foreground tracking-tight">
-                Baca Inspirasi & Tips Fashion
+                Baca Inspirasi & Tips Berhijab
               </h3>
               <p className="text-xs sm:text-sm font-semibold text-foreground/70 max-w-lg leading-relaxed">
-                Temukan panduan gaya, tren OOTD terbaru, dan tips padu padan outfit yang ditulis langsung oleh tim kurator kami.
+                Temukan panduan gaya hijab, tren warna terkini, dan tips perawatan hijab langsung dari tim Nayla Hijab.
               </p>
             </div>
             <Link
@@ -187,10 +187,10 @@ export default function AboutPage() {
       <section className="py-16 sm:py-20 px-4 bg-gradient-to-br from-primary/5 to-pink-50">
         <div className="container max-w-3xl mx-auto text-center space-y-6">
           <h2 className="text-3xl sm:text-4xl font-black font-nunito tracking-tight text-foreground">
-            Siap Temukan <span className="text-primary">Outfit Impianmu?</span>
+            Siap Temukan <span className="text-primary">Hijab Impianmu?</span>
           </h2>
           <p className="text-sm font-semibold text-foreground/60">
-            Jelajahi ratusan koleksi outfit kurasi kami dan mulai tampil percaya diri hari ini.
+            Jelajahi ratusan koleksi hijab pilihan kami dan mulai tampil percaya diri hari ini.
           </p>
           <Link
             href="/"

@@ -27,7 +27,7 @@ export const SKIN_TONE_DATA: Record<string, RecommendationResponse> = {
     tips: {
       title: "Formula Warna Terbaik untuk Kulit Cokelat / Sawo Matang",
       advice:
-        "Gunakan aturan kontras kontemporer: padukan warna terang bernuansa hangat (seperti Broken White, Warm Cream) dengan warna kontras dalam (Deep Navy, Forest Green, Terracotta, Rich Chocolate). Jangan gunakan warna abu-abu pucat atau neon pudar tanpa layering.",
+        "Gunakan aturan kontras untuk hijab: padukan warna terang bernuansa hangat (seperti Broken White atau Warm Cream) dengan warna kontras dalam (Deep Navy, Forest Green, Terracotta, Rich Chocolate). Hindari warna abu-abu pucat atau neon pudar yang membuat wajah tampak kusam.",
       colorPalette: [
         { name: "Terracotta Warm", hex: "#C86D51" },
         { name: "Mustard Gold", hex: "#E5A93C" },
@@ -42,15 +42,15 @@ export const SKIN_TONE_DATA: Record<string, RecommendationResponse> = {
         "Kuning neon pucat (membuat wajah tampak kusam)",
         "Magenta pucat dingin / Lilac pudar berlebih",
       ],
-      recommendedStyles: ["Earth Tone Minimalist", "Urban Streetwear Baggy", "Smart Casual Warm Linen", "Vintage Retro 90s"],
+      recommendedStyles: ["Earth Tone Hijab", "Warm Neutral Minimalist", "Rich Color Pashmina", "Vintage Inspired Hijab"],
       examplePieces: [],
     },
     quickPrompts: [
       "Warna apa yang cocok untuk kulit sawo matang?",
-      "Outfit apa yang cocok untuk kulit cokelat?",
-      "Rekomendasi warna baju cowok sawo matang",
+      "Warna hijab yang cocok untuk kulit cokelat?",
+      "Rekomendasi warna kerudung untuk kulit sawo matang",
       "Apakah warna sage green cocok untuk kulit cokelat?",
-      "OOTD streetwear untuk kulit sawo matang",
+      "Palet warna hijab earth tone untuk sawo matang",
     ],
   },
 
@@ -62,9 +62,9 @@ export const SKIN_TONE_DATA: Record<string, RecommendationResponse> = {
     undertoneAnalysis:
       "Memiliki perpaduan pigmen kuning cerah alami. Sangat cocok dengan palet permata (jewel tones) dan warna alam lembut.",
     tips: {
-      title: "Panduan Gaya Kulit Kuning Langsat",
+      title: "Panduan Warna Hijab untuk Kulit Kuning Langsat",
       advice:
-        "Padukan atasan warna cerah hangat seperti Peach, Coral, atau Sky Blue dengan celana berkarakter seperti dark denim atau khaki.",
+        "Padukan hijab warna cerah hangat seperti Peach, Coral, atau Sky Blue dengan busana berwarna netral agar tampilan tetap seimbang dan segar.",
       colorPalette: [
         { name: "Coral Peach", hex: "#F88379" },
         { name: "Emerald Green", hex: "#1B4D3E" },
@@ -73,12 +73,12 @@ export const SKIN_TONE_DATA: Record<string, RecommendationResponse> = {
         { name: "Sky Blue", hex: "#87CEEB" },
       ],
       avoidColors: ["Kuning neon menyilaukan", "Mustard kusam"],
-      recommendedStyles: ["Korean Minimalist", "Smart Casual Blazer", "Casual Weekend Chic"],
+      recommendedStyles: ["Korean Minimalist Hijab", "Soft Pastel Pashmina", "Casual Everyday Hijab"],
       examplePieces: [],
     },
     quickPrompts: [
-      "Warna baju untuk kulit kuning langsat",
-      "Gaya outfit cowok kuning langsat",
+      "Warna hijab untuk kulit kuning langsat",
+      "Rekomendasi kerudung pastel untuk kulit kuning langsat",
       "Apakah warna hitam cocok untuk kulit kuning langsat?",
     ],
   },
@@ -102,12 +102,12 @@ export const SKIN_TONE_DATA: Record<string, RecommendationResponse> = {
         { name: "Emerald Jewel", hex: "#046307" },
       ],
       avoidColors: ["Cokelat kusam yang sama persis dengan warna kulit tanpa pembeda kontras"],
-      recommendedStyles: ["High-Street Fashion", "Old Money Monokrom", "Edgy Modern Streetwear"],
+      recommendedStyles: ["High Contrast Hijab", "Jewel Tone Kerudung", "Monochrome Hijab"],
       examplePieces: [],
     },
     quickPrompts: [
-      "Warna baju untuk kulit hitam / gelap",
-      "OOTD kontras tinggi untuk deep skin",
+      "Warna hijab untuk kulit hitam / gelap",
+      "Rekomendasi kerudung kontras tinggi untuk deep skin",
     ],
   },
 
@@ -117,11 +117,11 @@ export const SKIN_TONE_DATA: Record<string, RecommendationResponse> = {
     summary:
       "Kulit cerah cenderung memiliki undertone sejuk atau netral. Pilihan warna pastel elegan, navy, forest green, dan earthy charcoal akan mencegah tampilan terlihat pucat.",
     undertoneAnalysis:
-      "Perlu warna dengan saturasi medium hingga tinggi agar tidak tampak 'washed out' (pucat). Hindari mengenakan full outfit warna beige nude tanpa layering kontras.",
+      "Perlu warna dengan saturasi medium hingga tinggi agar tidak tampak 'washed out' (pucat). Hindari memakai hijab nude pucat tanpa aksen kontras agar wajah tidak tampak kurang bersinar.",
     tips: {
       title: "Keseimbangan Kontras untuk Kulit Cerah",
       advice:
-        "Gunakan pakaian bernada dalam seperti Navy, Maroon, Bottle Green, atau pastel sejuk seperti Lavender dan Mint.",
+        "Gunakan hijab bernada dalam seperti Navy, Maroon, Bottle Green, atau pastel sejuk seperti Lavender dan Mint.",
       colorPalette: [
         { name: "Deep Navy", hex: "#1A2A44" },
         { name: "Forest Green", hex: "#228B22" },
@@ -130,12 +130,12 @@ export const SKIN_TONE_DATA: Record<string, RecommendationResponse> = {
         { name: "Charcoal Grey", hex: "#36454F" },
       ],
       avoidColors: ["Beige nude pucat tanpa kontras", "Putih pucat total tanpa aksesoris"],
-      recommendedStyles: ["Minimalist Smart Casual", "Preppy Look", "Monochrome Streetwear"],
+      recommendedStyles: ["Minimalist Monochrome Hijab", "Soft Pastel Kerudung", "Elegant Neutral Hijab"],
       examplePieces: [],
     },
     quickPrompts: [
-      "Warna baju untuk kulit putih terang",
-      "Kombinasi warna agar tidak terlihat pucat",
+      "Warna hijab untuk kulit putih terang",
+      "Kombinasi warna kerudung agar wajah tidak terlihat pucat",
     ],
   },
 };
@@ -162,14 +162,14 @@ export function getConsultationResponse(query: string): RecommendationResponse {
 
     return {
       skinToneKey: "custom",
-      skinToneTitle: `Panduan Gaya Proporsi Tubuh (~${weightNum} kg)`,
-      summary: `Untuk postur tubuh sekitar ${weightNum} kg, kunci utamanya adalah memilih siluet pakaian dengan struktur rapi (*clean cut*), potongan regular atau relaxed fit yang tidak terlalu ketat, serta permainan warna monokrom atau kontras vertikal untuk menciptakan siluet tubuh yang proporsional dan percaya diri.`,
-      undertoneAnalysis: `Proporsi tubuh ${weightNum} kg sangat ideal bila didukung ilusi visual garis vertikal (seperti kancing vertikal, celana straight cut, atau jaket/overshirt terbuka) yang memperpanjang postur dan memberi kesan tegap proporsional.`,
+      skinToneTitle: `Panduan Hijab Personal untuk Kebutuhan Anda`,
+      summary: `Kunci tampilan rapi dan nyaman adalah memilih hijab dengan bahan ringan, ukuran yang cukup, serta jatuh kain yang rapi. Gunakan warna monokrom atau kontras yang seimbang agar penampilan terlihat proporsional dan percaya diri.`,
+      undertoneAnalysis: `Hijab dengan lipatan panjang dan bahan yang tidak terlalu berat dapat memberi kesan rapi. Pilih warna yang mendekati warna kulit atau memberikan kontras lembut sesuai preferensi Anda.`,
       tips: {
-        title: `Formula Outfit Ideal untuk Berat ~${weightNum} kg`,
+        title: "Formula Hijab Nyaman dan Rapi",
         advice: isMediumToSolid
-          ? "Gunakan atasan potongan Regular atau Relaxed Fit dengan bahan berbobot sedang (seperti Oxford, Heavy Cotton, atau Linen). Padukan dengan celana Straight-leg atau Tapered Pants berpinggang mid-rise agar siluet kaki tampak jenjang."
-          : "Pilih teknik layering (kaos + overshirt/outer) dan potongan celana straight-leg untuk memberi volume yang seimbang pada postur tubuh.",
+          ? "Pilih pashmina atau segi empat berbahan ringan dengan ukuran cukup untuk dibuat berlipat rapi. Padukan warna hijab netral agar mudah dipadukan dengan busana harian."
+          : "Pilih hijab instan atau kerudung berbahan adem yang mudah diatur, dengan lipatan sederhana agar tetap nyaman dipakai seharian.",
         colorPalette: [
           { name: "Deep Charcoal Black", hex: "#1F2326" },
           { name: "Navy Blue Solid", hex: "#1C2841" },
@@ -179,27 +179,27 @@ export function getConsultationResponse(query: string): RecommendationResponse {
           { name: "Warm Khaki", hex: "#C3B091" },
         ],
         avoidColors: [
-          "Garis horizontal lebar yang membuat tubuh terlihat lebih lebar",
-          "Bahan spandex/stretch yang terlalu menempel ketat di badan",
-          "Warna neon mencolok di area yang ingin disamarkan",
+          "Warna hijab yang kontrasnya terlalu keras bila menginginkan tampilan lembut",
+          "Bahan hijab yang terlalu berat dan panas untuk penggunaan harian",
+          "Lipatan terlalu tebal sehingga membuat hijab terlihat kurang rapi",
         ],
         recommendedStyles: [
-          "Smart Casual dengan Overshirt & Straight Chino",
-          "Clean Minimalist Monokrom",
-          "Urban Casual dengan Relaxed Denim",
-          "Layering Ringan (T-shirt + Kemeja Terbuka)",
+          "Hijab Instan Praktis",
+          "Pashmina Ringan",
+          "Segi Empat Simpel",
+          "Monokrom Neutral",
         ],
         examplePieces: [
-          { name: "Kemeja Overshirt Katun", category: "Atasan", reason: "Memberi garis vertikal tegas dan menyamarkan lekuk torso" },
-          { name: "Straight Fit Chino Pant", category: "Bawahan", reason: "Membuat proporsi kaki tampak seimbang dan jenjang" },
-          { name: "Clean Minimalist Sneakers", category: "Alas Kaki", reason: "Menyempurnakan postur dengan gaya bersih elegan" },
+          { name: "Hijab Pashmina Ceruty", category: "Hijab", reason: "Bahan ringan dengan jatuh kain yang rapi" },
+          { name: "Hijab Instan Premium", category: "Hijab", reason: "Praktis diatur untuk aktivitas harian" },
+          { name: "Segi Empat Voal", category: "Hijab", reason: "Fleksibel untuk berbagai gaya dan ukuran" },
         ],
       },
       quickPrompts: [
-        "Outfit kondangan pria sawo matang",
-        "Warna baju yang bikin terlihat langsing",
-        "Kombinasi celana straight cut dan kemeja",
-        "Gaya kasual santai untuk nongkrong",
+        "Warna hijab untuk acara kondangan",
+        "Rekomendasi hijab nyaman untuk harian",
+        "Cara memadukan warna pashmina dan busana",
+        "Pilihan hijab instan untuk aktivitas santai",
       ],
     };
   }
@@ -215,12 +215,12 @@ export function getConsultationResponse(query: string): RecommendationResponse {
   ) {
     return {
       skinToneKey: "custom",
-      skinToneTitle: "Gaya Formal & Semi-Formal Elegan",
-      summary: "Tampilan rapi dan berkelas dicapai melalui perpaduan kemeja berkerah rapi, celana bahan tailored/ankle pant, serta warna-warna bernada dalam yang memberi kesan profesional dan berkarakter kuat.",
+      skinToneTitle: "Panduan Hijab untuk Acara Formal & Semi-Formal",
+      summary: "Tampilan rapi dan elegan untuk acara formal dicapai dengan memadukan hijab berwarna bernada dalam, busana muslimah berpotongan rapi, dan aksesori yang tidak berlebihan.",
       undertoneAnalysis: "Warna-warna permata (Navy, Charcoal, Deep Emerald, Wine Red) berpadu sempurna untuk acara formal karena memancarkan aura wibawa tanpa berlebihan.",
       tips: {
-        title: "Formula Smart Formal & Semi-Formal",
-        advice: "Padukan blazer atau kemeja kancing terstruktur dengan celana bahan slim-straight berpotongan rapi di atas mata kaki. Gunakan sepatu pantofel atau loafers kulit bernuansa netral.",
+        title: "Formula Hijab Formal & Semi-Formal",
+        advice: "Pilih hijab pashmina atau segiempat dengan warna Navy, Maroon, Emerald, atau Wine. Buat lipatan rapi, padukan dengan busana formal, dan gunakan aksesori sederhana untuk kesan elegan.",
         colorPalette: [
           { name: "Midnight Navy", hex: "#1A2536" },
           { name: "Charcoal Slate", hex: "#343A40" },
@@ -228,16 +228,16 @@ export function getConsultationResponse(query: string): RecommendationResponse {
           { name: "Deep Maroon", hex: "#5C1D24" },
           { name: "Caramel Leather", hex: "#8A5A36" },
         ],
-        avoidColors: ["Warna neon menyala", "Bahan denim belel di acara resmi"],
-        recommendedStyles: ["Smart Casual Tailored", "Semi-Formal Suit", "Modern Minimalist Batik"],
+        avoidColors: ["Warna neon menyala", "Warna terang berlebihan tanpa aksen netral"],
+        recommendedStyles: ["Elegant Neutral Hijab", "Jewel Tone Pashmina", "Minimalist Formal Kerudung"],
         examplePieces: [
-          { name: "Blazer Unstructured", category: "Atasan", reason: "Elegan namun tetap nyaman dipakai berjam-jam" },
-          { name: "Trousers Ankle Cut", category: "Bawahan", reason: "Siluet modern yang tidak menumpuk di sepatu" },
+          { name: "Pashmina Premium Navy", category: "Hijab", reason: "Warna elegan dan mudah dipadukan untuk acara formal" },
+          { name: "Segi Empat Maroon", category: "Hijab", reason: "Memberi aksen warna berkelas tanpa berlebihan" },
         ],
       },
       quickPrompts: [
-        "Warna baju kondangan untuk kulit sawo matang",
-        "Sepatu yang cocok untuk kemeja formal",
+        "Warna hijab kondangan untuk kulit sawo matang",
+        "Pilihan kerudung elegan untuk acara formal",
       ],
     };
   }
@@ -283,7 +283,7 @@ export function getConsultationResponse(query: string): RecommendationResponse {
   // 4. Default: Rekomendasi pintar umum berbasis pertanyaan user
   return {
     ...SKIN_TONE_DATA.cokelat,
-    skinToneTitle: `Rekomendasi Gaya: "${query.trim().slice(0, 45)}"`,
-    summary: `Berdasarkan pertanyaan Anda tentang "${query.trim()}", formula terbaik adalah mengombinasikan warna earth tone hangat yang kontras seimbang dengan siluet potongan busana yang proporsional dan nyaman dipakai sehari-hari.`,
+    skinToneTitle: `Rekomendasi Hijab: "${query.trim().slice(0, 45)}"`,
+    summary: `Berdasarkan pertanyaan Anda tentang "${query.trim()}", pilihlah warna hijab yang kontras seimbang dengan warna kulit dan busana. Utamakan bahan nyaman serta model yang mudah dipakai sehari-hari.`
   };
 }

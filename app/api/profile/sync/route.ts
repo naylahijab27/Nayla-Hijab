@@ -36,15 +36,54 @@ export async function POST(req: NextRequest) {
       );
     }
     const body = await req.json();
-    const avatarUrl = typeof body.avatar_url === "string" ? body.avatar_url : undefined;
-    const username = typeof body.username === "string" ? body.username.trim() : undefined;
+    const avatarUrl = typeof body.avatar_url === "string" ? body.avatar_url.trim() : undefined;
+    const username  = typeof body.username  === "string" ? body.username.trim()   : undefined;
+    const fullName  = typeof body.full_name === "string" ? body.full_name.trim().slice(0, 150) : undefined;
+    const phone     = typeof body.phone     === "string" ? body.phone.trim().slice(0, 20)      : undefined;
+    const address   = typeof body.address   === "string" ? body.address.trim().slice(0, 500)   : undefined;
+    const homeLat   = typeof body.home_lat  === "number" && Number.isFinite(body.home_lat) ? body.home_lat : undefined;
+    const homeLng   = typeof body.home_lng  === "number" && Number.isFinite(body.home_lng) ? body.home_lng : undefined;
+
+    // Validasi username: hanya huruf, angka, underscore, 3-30 karakter
+    if (username !== undefined) {
+      if (username.length < 3 || username.length > 30) {
+        return NextResponse.json(
+          { success: false, message: "Username harus 3-30 karakter." },
+          { status: 400 }
+        );
+      }
+      if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+        return NextResponse.json(
+          { success: false, message: "Username hanya boleh berisi huruf, angka, dan underscore." },
+          { status: 400 }
+        );
+      }
+    }
+
+    // Validasi avatarUrl harus URL HTTPS yang valid jika diisi (tidak kosong)
+    if (avatarUrl !== undefined && avatarUrl !== "") {
+      try {
+        const u = new URL(avatarUrl);
+        if (u.protocol !== "https:") throw new Error("non-https");
+        // Blokir path traversal
+        if (avatarUrl.includes("..")) throw new Error("path-traversal");
+      } catch {
+        return NextResponse.json(
+          { success: false, message: "URL avatar tidak valid. Harus berupa URL HTTPS." },
+          { status: 400 }
+        );
+      }
+    }
 
     const profileRow: Record<string, string> = {
       id: user.id,
       email: user.email || "",
     };
-    if (username !== undefined) profileRow.username = username;
+    if (username  !== undefined) profileRow.username   = username;
     if (avatarUrl !== undefined) profileRow.avatar_url = avatarUrl;
+    if (fullName  !== undefined) profileRow.full_name  = fullName;
+    if (phone     !== undefined) profileRow.phone      = phone;
+    if (address   !== undefined) profileRow.address    = address;
 
     const admin = getSupabaseAdmin();
     const { error: profileError } = await admin
@@ -66,6 +105,15 @@ export async function POST(req: NextRequest) {
     }
     if (username !== undefined) {
       metadata.username = username;
+      metadataChanged = true;
+    }
+    if (address !== undefined) {
+      metadata.address = address;
+      metadataChanged = true;
+    }
+    if (homeLat !== undefined && homeLng !== undefined) {
+      metadata.home_lat = homeLat;
+      metadata.home_lng = homeLng;
       metadataChanged = true;
     }
 

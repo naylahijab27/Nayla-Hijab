@@ -5,13 +5,13 @@ import { formatDate, normalizeBlogImageUrl } from "@/lib/blog";
 import { BookOpen, CalendarDays, Tag, ArrowRight, Rss } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Blog & Artikel Fashion | My Curated OOTD",
+  title: "Blog & Artikel Hijab | Nayla Hijab",
   description:
-    "Tips fashion, inspirasi OOTD, panduan gaya berpakaian, dan tren terkini dari tim kurator My Curated OOTD.",
+    "Tips hijab, inspirasi gaya muslimah, panduan memilih bahan jilbab, dan tren terkini dari Nayla Hijab.",
   openGraph: {
-    title: "Blog & Artikel Fashion | My Curated OOTD",
+    title: "Blog & Artikel Hijab | Nayla Hijab",
     description:
-      "Tips fashion, inspirasi OOTD, panduan gaya berpakaian, dan tren terkini dari tim kurator My Curated OOTD.",
+      "Tips hijab, inspirasi gaya muslimah, panduan memilih bahan jilbab, dan tren terkini dari Nayla Hijab.",
     type: "website",
   },
 };
@@ -39,15 +39,15 @@ export default async function BlogPage() {
         <div className="container max-w-6xl px-4 sm:px-6 py-16 sm:py-20 relative">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-black text-primary mb-5">
             <Rss className="h-3.5 w-3.5" />
-            Blog & Artikel Fashion
+            Blog & Artikel Hijab
           </div>
           <h1 className="text-3xl sm:text-5xl font-black font-nunito tracking-tighter text-foreground mb-4 max-w-2xl">
-            Inspirasi & Tips{" "}
-            <span className="text-primary">Fashion</span> Terkini
+            Tips & Inspirasi{" "}
+            <span className="text-primary">Hijab</span> Terkini
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground max-w-xl leading-relaxed">
-            Temukan panduan gaya, tren OOTD musiman, dan tips mix &amp; match outfit
-            pilihan kurator kami.
+            Temukan panduan memilih hijab, tips perawatan kerudung, dan ide mix &amp; match
+            warna hijab pilihan tim Nayla Hijab.
           </p>
         </div>
       </section>
@@ -60,7 +60,7 @@ export default async function BlogPage() {
             </div>
             <p className="text-xl font-black text-foreground">Belum Ada Artikel</p>
             <p className="text-sm text-muted-foreground max-w-sm">
-              Artikel pertama kami sedang disiapkan. Nantikan konten fashion terbaik dari tim kurator kami!
+              Artikel pertama kami sedang disiapkan. Nantikan tips dan panduan hijab terbaik dari tim Nayla Hijab!
             </p>
           </div>
         ) : (

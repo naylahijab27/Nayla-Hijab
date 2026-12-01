@@ -187,6 +187,12 @@ export default function AdminNotificationBell() {
       return;
     }
 
+    // Notifikasi pesanan baru diarahkan ke halaman orders
+    if (notification.type === "new_order" || notification.type === "order_status" || notification.type === "courier_rated") {
+      router.push("/admin/orders");
+      return;
+    }
+
     if (notification.review_id) {
       window.dispatchEvent(
         new CustomEvent(HIGHLIGHT_EVENT, { detail: notification.review_id })
@@ -328,16 +334,20 @@ export default function AdminNotificationBell() {
             )}
           </div>
 
-          <div className="border-t border-border px-3 py-2">
+          <div className="border-t border-border px-3 py-2 space-y-1.5">
             <button
               type="button"
-              onClick={() => {
-                setIsOpen(false);
-                router.push("/admin/reviews");
-              }}
+              onClick={() => { setIsOpen(false); router.push("/admin/orders"); }}
+              className="w-full rounded-full border border-border bg-primary px-3 py-1.5 text-[10px] font-black text-white shadow-cartoon-sm transition-all hover:-translate-y-1 hover:shadow-cartoon active:scale-95"
+            >
+              Buka Manajemen Pesanan
+            </button>
+            <button
+              type="button"
+              onClick={() => { setIsOpen(false); router.push("/admin/reviews"); }}
               className="w-full rounded-full border border-border bg-secondary px-3 py-1.5 text-[10px] font-black text-foreground shadow-cartoon-sm transition-all hover:-translate-y-1 hover:shadow-cartoon active:scale-95"
             >
-              Buka Kelola Testimoni
+              Kelola Testimoni
             </button>
           </div>
         </div>

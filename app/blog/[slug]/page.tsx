@@ -29,11 +29,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .eq("status", "published")
     .maybeSingle();
 
-  if (!data) return { title: "Artikel Tidak Ditemukan | My Curated OOTD" };
+  if (!data) return { title: "Artikel Tidak Ditemukan | Nayla Hijab" };
 
   return {
-    title: `${data.title} | Blog My Curated OOTD`,
-    description: data.excerpt ?? `Baca artikel "${data.title}" di blog My Curated OOTD.`,
+    title: `${data.title} | Blog Nayla Hijab`,
+    description: data.excerpt ?? `Baca artikel "${data.title}" di blog Nayla Hijab.`,
     openGraph: {
       title: data.title,
       description: data.excerpt ?? "",

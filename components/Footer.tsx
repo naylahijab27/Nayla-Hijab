@@ -46,7 +46,7 @@ export default function Footer() {
     dana: {
       name: "DANA",
       number: "089674935980",
-      recipient: "My Curated OOTD Team",
+      recipient: "Nayla Hijab Team",
       deeplink: "https://link.dana.id",
       fallback: "https://dana.id",
       color: "bg-blue-500 hover:bg-blue-600 text-white",
@@ -54,11 +54,11 @@ export default function Footer() {
     gopay: {
       name: "GoPay",
       number: "089674935980",
-      recipient: "My Curated OOTD Team",
+      recipient: "Nayla Hijab Team",
       deeplink: "https://link.gopay.co.id",
       fallback: "https://gopay.co.id",
-      appUrl: "gojek://gopay/transfer",
       color: "bg-emerald-600 hover:bg-emerald-700 text-white",
+      appUrl: "gojek://gopay/transfer",
     },
   };
 
@@ -95,8 +95,8 @@ export default function Footer() {
   const socialLinks = [
     {
       name: "Gmail / Email",
-      href: "mailto:ootdcurated@gmail.com",
-      label: "ootdcurated@gmail.com",
+      href: "mailto:naylahijab27@gmail.com",
+      label: "naylahijab27@gmail.com",
       icon: (
         <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
           <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
@@ -106,8 +106,8 @@ export default function Footer() {
     },
     {
       name: "WhatsApp",
-      href: "https://wa.me/62895326595608?text=Halo%20Curated%20OOTD,%20saya%20tertarik%20dengan%20koleksi%20outfit%20Anda",
-      label: "Chat WhatsApp",
+      href: "https://wa.me/6282321863369?text=Halo%20Nayla%20Hijab,%20saya%20tertarik%20dengan%20koleksi%20hijab%20Anda",
+      label: "082321863369",
       icon: (
         <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.13 7.39C8.94 7.39 8.63 7.46 8.37 7.74C8.11 8.03 7.37 8.72 7.37 10.13C7.37 11.54 8.4 12.9 8.54 13.1C8.68 13.29 10.53 16.15 13.43 17.4C14.12 17.7 14.66 17.88 15.08 18.01C15.78 18.24 16.42 18.21 16.92 18.13C17.48 18.05 18.64 17.43 18.88 16.74C19.12 16.06 19.12 15.47 19.05 15.35C18.98 15.23 18.79 15.16 18.51 15.03C18.23 14.89 16.86 14.21 16.6 14.12C16.35 14.03 16.16 13.98 15.98 14.26C15.79 14.54 15.26 15.16 15.1 15.35C14.94 15.54 14.78 15.56 14.5 15.42C14.22 15.28 13.33 14.99 12.27 14.05C11.45 13.31 10.89 12.41 10.73 12.13C10.57 11.85 10.71 11.7 10.85 11.56C10.98 11.43 11.14 11.22 11.28 11.06C11.42 10.9 11.47 10.78 11.56 10.6C11.65 10.41 11.61 10.25 11.54 10.11C11.47 9.97 10.91 8.6 10.68 8.04C10.45 7.5 10.22 7.58 10.05 7.57C9.9 7.57 9.71 7.57 9.53 7.57C9.34 7.57 9.13 7.39 9.13 7.39Z" />
@@ -117,8 +117,8 @@ export default function Footer() {
     },
     {
       name: "Instagram",
-      href: "https://www.instagram.com/mycuratedootd?xtok=MW9zcWNpbnl3eDIxdQ==",
-      label: "@mycuratedootd",
+      href: "https://www.instagram.com/adhayanireni?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw==",
+      label: "@adhayanireni",
       icon: (
         <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
@@ -128,8 +128,8 @@ export default function Footer() {
     },
     {
       name: "TikTok",
-      href: "https://www.tiktok.com/@curatedootd10",
-      label: "@curatedootd10",
+      href: "https://www.tiktok.com/@nayla_hijab99?is_from_webapp=1&sender_device=pc",
+      label: "@nayla_hijab99",
       icon: (
         <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
@@ -149,25 +149,25 @@ export default function Footer() {
             {/* Logo & Deskripsi + Social Icons */}
             <div className="text-center space-y-4 max-w-xl w-full">
               <Link href="/" className="inline-flex items-center justify-center gap-3 group">
-                <div className="icon-3d h-14 w-14 rounded-2xl border border-border bg-white p-2 shadow-cartoon-sm transition-all duration-300 group-hover:rotate-6 group-hover:scale-110">
+                <div className="icon-3d h-14 w-14 rounded-2xl border border-border bg-black p-1 overflow-hidden shadow-cartoon-sm transition-all duration-300 group-hover:rotate-6 group-hover:scale-110">
                   <img
                     src="/logo-icon.png"
-                    alt="Curated OOTD Logo"
+                    alt="Nayla Hijab Logo"
                     className="h-full w-full object-contain"
                   />
                 </div>
                 <div className="flex flex-col text-left">
                   <div className="text-2xl font-black tracking-tighter font-nunito leading-none text-foreground">
-                    <span>My Curated</span>
-                    <span className="text-primary ml-1">OOTD</span>
+                    <span>Nayla</span>
+                    <span className="text-primary ml-1">Hijab</span>
                   </div>
                   <span className="text-[10px] text-foreground/60 font-black uppercase tracking-widest mt-1">
-                    Pakaian Pilihan • Gaya Lebih Baik
+                    Koleksi Hijab Cantik • Tampil Anggun
                   </span>
                 </div>
               </Link>
               <p className="text-sm font-bold text-foreground/60 leading-relaxed">
-                Inspirasi koleksi outfit kurasi harian dengan hotspot interaktif untuk belanja langsung dari marketplace pilihan.
+                Toko online hijab dan busana muslimah pilihan berkualitas tinggi dengan pilihan model terbaru untuk melengkapi gaya berhijab sehari-hari.
               </p>
               {/* Social Icon Circles */}
               <div className="flex items-center justify-center gap-3 pt-1">
@@ -246,31 +246,19 @@ export default function Footer() {
               <ul className="space-y-2.5 text-xs sm:text-sm font-semibold text-foreground/70">
                 <li>
                   <a
-                    href="mailto:ootdcurated@gmail.com"
+                    href="mailto:naylahijab27@gmail.com"
                     className="inline-flex items-center gap-2 hover:text-primary transition-colors"
                   >
                     <svg className="h-4 w-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <rect width="20" height="16" x="2" y="4" rx="2" />
                       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                     </svg>
-                    <span>ootdcurated@gmail.com</span>
+                    <span>naylahijab27@gmail.com</span>
                   </a>
                 </li>
                 <li>
                   <a
-                    href="mailto:ootdcurated2@gmail.com"
-                    className="inline-flex items-center gap-2 hover:text-primary transition-colors"
-                  >
-                    <svg className="h-4 w-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <rect width="20" height="16" x="2" y="4" rx="2" />
-                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                    </svg>
-                    <span>ootdcurated2@gmail.com</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://wa.me/62895326595608"
+                    href="https://wa.me/6282321863369"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 hover:text-emerald-600 transition-colors"
@@ -278,7 +266,7 @@ export default function Footer() {
                     <svg className="h-4 w-4 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.13 7.39C8.94 7.39 8.63 7.46 8.37 7.74C8.11 8.03 7.37 8.72 7.37 10.13C7.37 11.54 8.4 12.9 8.54 13.1C8.68 13.29 10.53 16.15 13.43 17.4C14.12 17.7 14.66 17.88 15.08 18.01C15.78 18.24 16.42 18.21 16.92 18.13C17.48 18.05 18.64 17.43 18.88 16.74C19.12 16.06 19.12 15.47 19.05 15.35C18.98 15.23 18.79 15.16 18.51 15.03C18.23 14.89 16.86 14.21 16.6 14.12C16.35 14.03 16.16 13.98 15.98 14.26C15.79 14.54 15.26 15.16 15.1 15.35C14.94 15.54 14.78 15.56 14.5 15.42C14.22 15.28 13.33 14.99 12.27 14.05C11.45 13.31 10.89 12.41 10.73 12.13C10.57 11.85 10.71 11.7 10.85 11.56C10.98 11.43 11.14 11.22 11.28 11.06C11.42 10.9 11.47 10.78 11.56 10.6C11.65 10.41 11.61 10.25 11.54 10.11C11.47 9.97 10.91 8.6 10.68 8.04C10.45 7.5 10.22 7.58 10.05 7.57C9.9 7.57 9.71 7.57 9.53 7.57C9.34 7.57 9.13 7.39 9.13 7.39Z" />
                     </svg>
-                    <span>0895326595608</span>
+                    <span>082321863369</span>
                   </a>
                 </li>
               </ul>
@@ -296,7 +284,7 @@ export default function Footer() {
 
           {/* Copyright & Info Pembuat */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 text-xs sm:text-sm font-semibold text-foreground/70 text-center sm:text-left pb-4 sm:pb-0">
-            <p>© <span suppressHydrationWarning>{currentYear || "2026"}</span> My Curated OOTD. All Rights Reserved.</p>
+            <p>© <span suppressHydrationWarning>{currentYear || "2026"}</span> Nayla Hijab. All Rights Reserved.</p>
             <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-foreground/70">
               <Link href="/privacy" className="hover:text-primary transition-colors">
                 Privasi
@@ -330,9 +318,9 @@ export default function Footer() {
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-primary/10 text-primary shadow-cartoon-sm">
                 <Coffee className="h-8 w-8" />
               </div>
-              <h3 className="text-2xl font-black tracking-tighter text-foreground font-nunito">Dukung My Curated OOTD</h3>
+              <h3 className="text-2xl font-black tracking-tighter text-foreground font-nunito">Dukung Nayla Hijab</h3>
               <p className="text-sm font-bold text-foreground/50 text-balance">
-                Dukungan Anda sangat berarti untuk membantu kami terus menyajikan inspirasi fashion outfit terbaik.
+                Dukungan Anda sangat berarti untuk membantu kami terus menyajikan inspirasi hijab terbaik.
               </p>
             </div>
 

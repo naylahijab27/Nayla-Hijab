@@ -3,16 +3,16 @@ import Link from "next/link";
 import { Scale, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Syarat & Ketentuan – My Curated OOTD",
-  description: "Syarat dan ketentuan penggunaan layanan My Curated OOTD.",
+  title: "Syarat & Ketentuan – Nayla Hijab",
+  description: "Syarat dan ketentuan penggunaan layanan dan pembelian di Nayla Hijab.",
 };
 
 const sections = [
   {
     title: "1. Penerimaan Syarat",
-    content: `Dengan mengakses dan menggunakan platform My Curated OOTD ("Platform"), kamu menyetujui untuk terikat dengan syarat dan ketentuan ini. Jika kamu tidak menyetujui, mohon untuk tidak menggunakan layanan kami.
+    content: `Dengan mengakses dan menggunakan platform Nayla Hijab ("Platform"), kamu menyetujui untuk terikat dengan syarat dan ketentuan ini. Jika kamu tidak menyetujui, mohon untuk tidak menggunakan layanan kami.
 
-Platform ini dioperasikan oleh tim My Curated OOTD dan menyediakan layanan kurasi outfit fashion beserta tautan afiliasi ke marketplace pihak ketiga.`,
+Platform ini dioperasikan oleh Nayla Hijab dan menyediakan katalog penjualan produk hijab, busana muslimah, serta tautan ke marketplace resmi kami.`,
   },
   {
     title: "2. Penggunaan Platform",
@@ -26,7 +26,7 @@ Platform ini dioperasikan oleh tim My Curated OOTD dan menyediakan layanan kuras
   },
   {
     title: "3. Akun Pengguna",
-    content: `Untuk mengakses fitur tertentu (Favorit, Keranjang, Tanya AI), kamu perlu membuat akun. Kamu bertanggung jawab untuk:
+    content: `Untuk mengakses fitur tertentu (Favorit, Keranjang), kamu perlu membuat akun. Kamu bertanggung jawab untuk:
 
 • Menjaga kerahasiaan informasi login akun kamu.
 • Semua aktivitas yang dilakukan menggunakan akun kamu.
@@ -35,17 +35,16 @@ Platform ini dioperasikan oleh tim My Curated OOTD dan menyediakan layanan kuras
 Kami berhak menonaktifkan akun yang melanggar syarat ini.`,
   },
   {
-    title: "4. Tautan Afiliasi & Marketplace",
-    content: `My Curated OOTD menyediakan tautan yang mengarahkan ke marketplace pihak ketiga (Shopee, Tokopedia, dll). Perlu dipahami bahwa:
+    title: "4. Pembelian & Marketplace",
+    content: `Nayla Hijab menyediakan kemudahan melihat katalog hijab yang terhubung langsung ke marketplace resmi kami (Shopee, Tokopedia, TikTok Shop, dll):
 
-• Kami bukan penjual produk yang ditampilkan — semua transaksi terjadi di marketplace terkait.
-• Harga, ketersediaan stok, dan kualitas produk sepenuhnya tanggung jawab penjual di marketplace.
-• Kami dapat menerima komisi afiliasi dari pembelian melalui tautan yang kami sediakan.
-• Kami tidak bertanggung jawab atas sengketa pembelian, pengiriman, atau kualitas produk dari marketplace.`,
+• Pembelian dan pembayaran dapat diselesaikan melalui toko resmi kami di marketplace.
+• Ketersediaan stok dan harga promosi selalu kami perbarui secara berkala.
+• Pengiriman dan garansi produk mengikuti ketentuan toko resmi Nayla Hijab di marketplace terkait.`,
   },
   {
     title: "5. Kekayaan Intelektual",
-    content: `Semua konten di Platform — termasuk teks, gambar, logo, desain, dan kode — adalah milik My Curated OOTD atau pemilik hak cipta terkait, dan dilindungi oleh hukum kekayaan intelektual yang berlaku.
+    content: `Semua konten di Platform — termasuk foto produk, gambar, logo Nayla Hijab, desain, dan deskripsi — adalah milik Nayla Hijab atau pemilik hak cipta terkait, dan dilindungi oleh hukum kekayaan intelektual yang berlaku.
 
 Kamu tidak diizinkan untuk menyalin, memodifikasi, mendistribusikan, atau menggunakan konten kami untuk tujuan komersial tanpa izin tertulis dari kami.`,
   },
@@ -70,8 +69,8 @@ Kamu tidak diizinkan untuk menyalin, memodifikasi, mendistribusikan, atau menggu
     title: "9. Hubungi Kami",
     content: `Jika kamu memiliki pertanyaan mengenai Syarat & Ketentuan ini, silakan hubungi kami:
 
-Email: ootdcurated@gmail.com
-WhatsApp: 0895326595608`,
+Email: naylahijab27@gmail.com
+WhatsApp: 082321863369`,
   },
 ];
 
@@ -93,7 +92,7 @@ export default function TermsPage() {
             Terakhir diperbarui: {lastUpdated}
           </p>
           <p className="text-base font-semibold text-foreground/60 max-w-xl mx-auto">
-            Harap baca syarat dan ketentuan ini dengan seksama sebelum menggunakan layanan My Curated OOTD.
+            Harap baca syarat dan ketentuan ini dengan seksama sebelum berbelanja di Nayla Hijab.
           </p>
         </div>
       </section>
@@ -112,7 +111,7 @@ export default function TermsPage() {
 
           <div className="text-center space-y-3 pt-4">
             <p className="text-xs font-semibold text-foreground/50">
-              Dengan menggunakan My Curated OOTD, kamu menyetujui syarat dan ketentuan di atas.
+              Dengan menggunakan Nayla Hijab, kamu menyetujui syarat dan ketentuan di atas.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link

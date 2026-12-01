@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Heart, ShoppingBag, Home, Bot } from "lucide-react";
+import { Heart, ShoppingBag, Home, MapPin } from "lucide-react";
 import { getWishlist, WISHLIST_UPDATED_EVENT } from "@/lib/wishlist";
 import { getCartCount, CART_UPDATED_EVENT } from "@/lib/cart";
 import { createClient } from "@/lib/supabase/client";
@@ -65,12 +65,11 @@ export default function NavbarNavLinks({ isLoggedIn: initialIsLoggedIn }: Navbar
       isActive: pathname === "/",
       requiresAuth: false,
     },
-
     {
-      href: "/creator",
-      label: "Tanya AI",
-      icon: Bot,
-      isActive: pathname?.startsWith("/creator"),
+      href: "/lacak",
+      label: "Lacak Lokasi",
+      icon: MapPin,
+      isActive: pathname === "/lacak",
       requiresAuth: true,
     },
     {

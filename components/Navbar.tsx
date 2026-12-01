@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { isUserAdmin } from "@/lib/admin";
 import NavbarClientWrapper from "./NavbarClientWrapper";
 import NavbarNavLinks from "./NavbarNavLinks";
+import NotificationBell from "./NotificationBell";
 
 export default async function Navbar() {
   const cookieStore = await cookies();
@@ -22,16 +23,16 @@ export default async function Navbar() {
     <NavbarClientWrapper>
       <div className="container flex h-14 sm:h-20 max-w-7xl items-center justify-between gap-2 px-3 sm:px-8 min-w-0 transition-all">
         <Link href="/" className="flex shrink-0 items-center gap-1.5 sm:gap-2.5 group">
-          <div className="icon-3d h-8 w-8 sm:h-12 sm:w-12 shrink-0 rounded-xl sm:rounded-[1.25rem] border border-border bg-white p-1 sm:p-2 shadow-cartoon-sm transition-all duration-300 group-hover:rotate-6 group-hover:scale-110">
-            <img src="/logo-icon.png" alt="My Curated OOTD Logo" className="h-full w-full object-contain" />
+          <div className="h-9 w-9 sm:h-12 sm:w-12 shrink-0 rounded-xl sm:rounded-2xl border border-amber-400/30 bg-black p-0.5 sm:p-1 overflow-hidden shadow-lg shadow-amber-500/10 transition-all duration-300 group-hover:rotate-6 group-hover:scale-105">
+            <img src="/logo-icon.png" alt="Nayla Hijab Logo" className="h-full w-full object-contain" />
           </div>
           <div className="flex flex-col">
             <div className="flex items-center text-[15px] xs:text-base sm:text-2xl font-black tracking-tight sm:tracking-tighter font-nunito leading-none text-foreground whitespace-nowrap">
-              <span>My Curated</span>
-              <span className="text-primary ml-1">OOTD</span>
+              <span>Nayla</span>
+              <span className="text-primary ml-1">Hijab</span>
             </div>
             <span className="text-[9px] sm:text-[10px] tracking-widest text-foreground/60 hidden sm:block font-black uppercase mt-0.5 sm:mt-1">
-              Pakaian Pilihan • Gaya Lebih Baik
+              Koleksi Hijab Cantik • Tampil Anggun
             </span>
           </div>
         </Link>
@@ -49,6 +50,11 @@ export default async function Navbar() {
               <PlusCircle className="h-4 w-4 text-cartoon-purple shrink-0" />
               <span className="hidden sm:inline">Admin</span>
             </Link>
+          )}
+
+          {/* Lonceng Notifikasi */}
+          {isLoggedIn && (
+            <NotificationBell role={isAdmin ? "admin" : "user"} />
           )}
 
           <div className="h-6 w-[1.5px] bg-foreground/10 mx-0.5 hidden sm:block" />

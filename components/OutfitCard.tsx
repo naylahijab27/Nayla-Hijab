@@ -25,6 +25,7 @@ export interface OutfitItem {
   name: string;
   brand?: string;
   price?: number;
+  stock?: number;
   affiliate_url: string;
   x?: number;
   y?: number;
@@ -254,6 +255,22 @@ export default function OutfitCard({ outfit, isLoggedIn: initialIsLoggedIn, onSe
                 {priceDisplay}
               </span>
             )}
+            {(() => {
+              const itemsWithStock = (outfit.items || []).filter((it) => typeof it.stock === "number");
+              if (itemsWithStock.length === 0) return null;
+              const totalStock = itemsWithStock.reduce((sum, it) => sum + (it.stock ?? 0), 0);
+              return (
+                <span
+                  className={`whitespace-nowrap shrink-0 rounded-lg sm:rounded-xl border px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-black uppercase ${
+                    totalStock <= 0
+                      ? "bg-red-50 text-red-600 border-red-200"
+                      : "bg-amber-50 text-amber-700 border-amber-200"
+                  }`}
+                >
+                  {totalStock <= 0 ? "Stok Habis" : `Stok: ${totalStock} pcs`}
+                </span>
+              );
+            })()}
           </div>
           {outfit.description && (
             <p className="line-clamp-1 sm:line-clamp-2 text-[10px] sm:text-xs font-medium text-foreground/60 leading-tight sm:leading-relaxed">

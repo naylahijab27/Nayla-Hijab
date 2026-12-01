@@ -3,8 +3,8 @@ import Link from "next/link";
 import { HelpCircle, ChevronDown, MessageCircle, Mail } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "FAQ – My Curated OOTD",
-  description: "Pertanyaan yang sering ditanyakan seputar My Curated OOTD — cara kerja platform, keranjang, favorit, dan cara berbelanja.",
+  title: "FAQ – Nayla Hijab",
+  description: "Pertanyaan yang sering ditanyakan seputar Nayla Hijab — pemesanan, produk hijab, keranjang belanja, dan pengiriman.",
 };
 
 const faqs = [
@@ -13,16 +13,16 @@ const faqs = [
     color: "text-primary bg-primary/10",
     items: [
       {
-        q: "Apa itu My Curated OOTD?",
-        a: "My Curated OOTD adalah platform inspirasi fashion yang menyajikan koleksi outfit kurasi harian. Setiap outfit dilengkapi hotspot interaktif yang mengarahkan kamu langsung ke produk di marketplace seperti Shopee, Tokopedia, dan lainnya.",
+        q: "Apa itu Nayla Hijab?",
+        a: "Nayla Hijab adalah toko online dan brand hijab yang menghadirkan koleksi kerudung berkualitas tinggi (pashmina, segi empat, instan, dll) dengan desain anggun dan harga terjangkau.",
       },
       {
-        q: "Apakah My Curated OOTD gratis?",
-        a: "Ya, sepenuhnya gratis! Kamu bisa menelusuri semua koleksi outfit, menyimpan favorit, dan menggunakan fitur keranjang tanpa biaya apapun. Pembelian produk dilakukan langsung di marketplace terkait.",
+        q: "Apakah Nayla Hijab gratis?",
+        a: "Ya, sepenuhnya gratis! Kamu bisa menelusuri semua koleksi hijab, menyimpan favorit, dan menggunakan fitur keranjang tanpa biaya apapun. Pembelian produk dilakukan dengan mudah langsung melalui WhatsApp.",
       },
       {
         q: "Apakah saya perlu daftar untuk menggunakan layanan ini?",
-        a: "Kamu bisa menelusuri koleksi outfit tanpa daftar. Namun, untuk menyimpan favorit, menggunakan keranjang belanja, dan mengakses fitur Tanya AI, kamu perlu membuat akun terlebih dahulu.",
+        a: "Kamu bisa menelusuri koleksi hijab tanpa daftar. Namun, untuk menyimpan favorit dan menggunakan keranjang belanja, kamu perlu membuat akun terlebih dahulu.",
       },
     ],
   },
@@ -31,20 +31,20 @@ const faqs = [
     color: "text-emerald-700 bg-emerald-100",
     items: [
       {
-        q: "Bagaimana cara membeli produk dari outfit?",
-        a: "Klik outfit yang kamu suka, lalu ketuk hotspot (titik interaktif) pada gambar. Kamu akan diarahkan ke halaman produk di marketplace terkait (Shopee, Tokopedia, dll) untuk melakukan pembelian langsung di sana.",
+        q: "Bagaimana cara membeli hijab di Nayla Hijab?",
+        a: "Klik produk hijab yang kamu suka, lalu ketuk hotspot atau tombol beli. Kamu bisa memasukkannya ke keranjang belanja atau langsung memesan via WhatsApp resmi Nayla Hijab dengan format pesan otomatis.",
       },
       {
-        q: "Apakah My Curated OOTD menjual produk sendiri?",
-        a: "Tidak. Kami adalah platform kurasi — semua produk dijual oleh toko/seller di marketplace terpercaya. Transaksi sepenuhnya dilakukan di marketplace tersebut, bukan di platform kami.",
+        q: "Apakah produk Nayla Hijab ready stock?",
+        a: "Ya, sebagian besar koleksi hijab kami ready stock dan siap dikirim langsung setelah konfirmasi via WhatsApp.",
       },
       {
-        q: "Apa fungsi Keranjang Belanja di My Curated OOTD?",
-        a: "Keranjang berfungsi sebagai \"daftar simpan sementara\" outfit yang ingin kamu beli. Dari keranjang, kamu bisa langsung klik tombol Beli untuk diarahkan ke marketplace. Harga yang tampil adalah estimasi dari produk dalam outfit tersebut.",
+        q: "Apa fungsi Keranjang Belanja di Nayla Hijab?",
+        a: "Keranjang berfungsi untuk mengumpulkan hijab dan pakaian favorit yang ingin kamu pesan bersamaan via WhatsApp.",
       },
       {
         q: "Mengapa harga di keranjang menampilkan 'Harga di Toko'?",
-        a: "Harga beberapa produk tidak selalu tersedia di sistem kami. Jika tertulis 'Harga di Toko', kunjungi link marketplace untuk melihat harga terkini. Harga bisa berubah sewaktu-waktu sesuai kebijakan toko.",
+        a: "Harga beberapa produk tidak selalu tersedia di sistem kami. Jika tertulis 'Harga sesuai toko', admin WhatsApp kami akan mengonfirmasi harga dan ketersediaan terkini.",
       },
     ],
   },
@@ -53,8 +53,8 @@ const faqs = [
     color: "text-pink-700 bg-pink-100",
     items: [
       {
-        q: "Bagaimana cara menyimpan outfit ke Favorit?",
-        a: "Klik ikon hati di pojok kanan atas kartu outfit. Outfit akan tersimpan di halaman Favorit kamu. Fitur ini membutuhkan akun yang sudah login.",
+        q: "Bagaimana cara menyimpan produk hijab ke Favorit?",
+        a: "Klik ikon hati di pojok kanan atas kartu produk. Produk hijab akan tersimpan di halaman Favorit kamu. Fitur ini membutuhkan akun yang sudah login.",
       },
       {
         q: "Apakah data favorit dan keranjang saya tersimpan permanen?",
@@ -63,20 +63,6 @@ const faqs = [
       {
         q: "Bagaimana cara login/daftar akun?",
         a: "Klik tombol 'Masuk' di navigasi atas atau bawah (mobile). Kamu bisa daftar dan masuk menggunakan email/username.",
-      },
-    ],
-  },
-  {
-    category: "Tanya AI",
-    color: "text-purple-700 bg-purple-100",
-    items: [
-      {
-        q: "Apa itu fitur Tanya AI?",
-        a: "Tanya AI adalah fitur asisten fashion berbasis kecerdasan buatan yang bisa kamu ajak bicara soal gaya, rekomendasi outfit, tips mix & match, dan berbagai pertanyaan seputar fashion.",
-      },
-      {
-        q: "Apakah Tanya AI gratis dan berapa batas bertanya per hari?",
-        a: "Tanya AI dapat digunakan secara gratis oleh pengguna terdaftar dengan batas maksimal 10 kali pertanyaan per hari untuk menjaga kenyamanan dan mencegah spam. Kuota pertanyaan akan otomatis di-reset setiap hari pada pukul 00.00 WIB.",
       },
     ],
   },
@@ -95,7 +81,7 @@ export default function FAQPage() {
             Pertanyaan yang <span className="text-primary">Sering Ditanya</span>
           </h1>
           <p className="text-base font-semibold text-foreground/60 max-w-xl mx-auto">
-            Temukan jawaban atas pertanyaan umum seputar My Curated OOTD di sini.
+            Temukan jawaban atas pertanyaan umum seputar Nayla Hijab di sini.
           </p>
         </div>
       </section>
@@ -138,13 +124,13 @@ export default function FAQPage() {
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
-                href="mailto:ootdcurated@gmail.com"
+                href="mailto:naylahijab27@gmail.com"
                 className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-5 py-2.5 text-xs font-black text-foreground hover:border-primary hover:text-primary transition-all shadow-sm"
               >
                 <Mail className="h-4 w-4" /> Email Kami
               </a>
               <a
-                href="https://wa.me/62895326595608"
+                href="https://wa.me/6282321863369"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-emerald-500 text-white px-5 py-2.5 text-xs font-black hover:bg-emerald-600 transition-all shadow-sm"

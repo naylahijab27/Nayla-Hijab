@@ -13,7 +13,7 @@ export default async function OutfitDetailPage({ params }: OutfitPageProps) {
   const { id } = await params;
   const supabase = await createClient();
 
-  // Fetch outfit data
+  // Fetch data koleksi hijab
   const { data: outfit, error } = await supabase
     .from("outfits")
     .select("*, outfit_items(*)")
@@ -31,9 +31,9 @@ export default async function OutfitDetailPage({ params }: OutfitPageProps) {
           <ArrowLeft className="h-4 w-4" /> Kembali
         </Link>
         <div className="rounded-2xl border-2 border-dashed border-border p-10 text-center bg-white/30 backdrop-blur-md">
-          <h1 className="text-xl font-black font-nunito">Outfit #{id}</h1>
+          <h1 className="text-xl font-black font-nunito">Koleksi Hijab #{id}</h1>
           <p className="mt-2 text-xs font-bold text-foreground/60">
-            Data outfit belum tersedia di database atau sedang disiapkan.
+            Data koleksi hijab belum tersedia di database atau sedang disiapkan.
           </p>
         </div>
       </main>
@@ -46,7 +46,7 @@ export default async function OutfitDetailPage({ params }: OutfitPageProps) {
         href="/"
         className="cartoon-btn inline-flex items-center gap-2 bg-white/60 backdrop-blur-md px-4 py-2 text-xs font-black text-foreground border border-border"
       >
-        <ArrowLeft className="h-4 w-4" /> Kembali ke Galeri
+        <ArrowLeft className="h-4 w-4" /> Kembali ke Katalog
       </Link>
 
       <div className="space-y-4">

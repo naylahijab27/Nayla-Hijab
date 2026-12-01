@@ -14,13 +14,16 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Eye, EyeOff, Check, X, RefreshCw, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, Check, X, RefreshCw, ShieldCheck, MapPin, Phone, User } from "lucide-react";
 
 export function SignUpForm({
   className,
   ...props
 }: React.ComponentPropsWithoutRef<"div">) {
   const [username, setUsername] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [repeatPassword, setRepeatPassword] = useState("");
@@ -122,6 +125,9 @@ export function SignUpForm({
           email: cleanEmail,
           password,
           username: trimmedUsername,
+          full_name: fullName.trim(),
+          phone: phone.trim(),
+          address: address.trim(),
           captchaAnswer: captchaAnswer.trim(),
           captchaToken,
         }),
@@ -178,7 +184,7 @@ export function SignUpForm({
             Daftar Akun Baru
           </CardTitle>
           <CardDescription className="text-xs font-bold text-foreground/70">
-            Bergabunglah bersama komunitas fashion My Curated OOTD
+            Bergabunglah bersama komunitas pelanggan Nayla Hijab
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -197,6 +203,61 @@ export function SignUpForm({
                   onChange={(e) => setUsername(e.target.value)}
                   className="rounded-2xl border border-border bg-white/60 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-foreground shadow-cartoon-sm focus-visible:ring-0 focus:outline-none"
                 />
+              </div>
+
+              {/* Nama Lengkap */}
+              <div className="grid gap-1.5">
+                <Label htmlFor="full_name" className="text-xs font-black text-foreground">
+                  Nama Lengkap <span className="text-foreground/40 font-medium">(opsional)</span>
+                </Label>
+                <div className="relative">
+                  <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-foreground/30 pointer-events-none" />
+                  <Input
+                    id="full_name"
+                    type="text"
+                    placeholder="Nama lengkap sesuai KTP"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    className="rounded-2xl border border-border bg-white/60 pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-bold text-foreground shadow-cartoon-sm focus-visible:ring-0 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Nomor WhatsApp */}
+              <div className="grid gap-1.5">
+                <Label htmlFor="phone" className="text-xs font-black text-foreground">
+                  Nomor WhatsApp <span className="text-foreground/40 font-medium">(opsional)</span>
+                </Label>
+                <div className="relative">
+                  <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-foreground/30 pointer-events-none" />
+                  <Input
+                    id="phone"
+                    type="tel"
+                    placeholder="mis. 08123456789"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className="rounded-2xl border border-border bg-white/60 pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-bold text-foreground shadow-cartoon-sm focus-visible:ring-0 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Alamat Pengiriman */}
+              <div className="grid gap-1.5">
+                <Label htmlFor="address" className="text-xs font-black text-foreground flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-primary" />
+                  Alamat Pengiriman <span className="text-foreground/40 font-medium">(opsional)</span>
+                </Label>
+                <textarea
+                  id="address"
+                  rows={3}
+                  placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota…"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  className="rounded-2xl border border-border bg-white/60 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-foreground shadow-cartoon-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
+                />
+                <p className="text-[10px] text-foreground/40 font-medium -mt-0.5">
+                  Digunakan kurir untuk mengantar pesanan langsung ke rumahmu.
+                </p>
               </div>
 
               <div className="grid gap-1.5">

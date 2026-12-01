@@ -78,13 +78,11 @@ export default function GenderFilter({ activeGender, onSelectGender }: GenderFil
 
   const isKidsActive =
     activeGender === "anak-anak" ||
-    activeGender === "anak-pria" ||
     activeGender === "anak-wanita";
 
   const getKidsLabel = () => {
-    if (activeGender === "anak-pria") return "Anak Pria";
-    if (activeGender === "anak-wanita") return "Anak Wanita";
-    return "Anak-Anak";
+    if (activeGender === "anak-wanita") return "Anak Perempuan";
+    return "Anak Perempuan";
   };
 
   // Portal dropdown — dirender langsung ke document.body untuk menghindari stacking context
@@ -106,9 +104,8 @@ export default function GenderFilter({ activeGender, onSelectGender }: GenderFil
             </div>
 
             {[
-              { slug: "anak-anak", label: "Semua Anak-Anak" },
-              { slug: "anak-pria", label: "Anak Pria (Laki-laki)" },
-              { slug: "anak-wanita", label: "Anak Wanita (Perempuan)" },
+              { slug: "anak-anak", label: "Semua Kerudung Anak" },
+              { slug: "anak-wanita", label: "Anak Perempuan" },
             ].map((item) => (
               <button
                 key={item.slug}

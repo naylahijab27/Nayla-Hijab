@@ -21,17 +21,17 @@ export default function AdminStatsCards({ totalOutfits, totalClicks, clicks }: P
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {/* Total Lookbook */}
+      {/* Total Produk Hijab */}
       <div className="group cartoon-card bg-white/80 backdrop-blur-xl p-5 space-y-2 relative overflow-hidden border-border hover:shadow-cartoon transition-all duration-300">
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-pink-400" />
         <div className="flex items-center justify-between text-foreground/70">
-          <span className="text-xs font-black uppercase tracking-wider text-foreground">Total Outfit</span>
+          <span className="text-xs font-black uppercase tracking-wider text-foreground">Total Produk</span>
           <div className="icon-3d flex h-10 w-10 items-center justify-center rounded-2xl border border-border bg-gradient-to-br from-pink-500 to-primary text-white shadow-cartoon-sm group-hover:scale-110 group-hover:rotate-6 transition-all">
             <ShoppingBag className="h-5 w-5" />
           </div>
         </div>
         <div className="stat-number text-3xl font-black font-nunito tracking-tighter">{totalOutfits}</div>
-        <p className="text-xs font-bold text-foreground/70">Koleksi aktif di feed</p>
+        <p className="text-xs font-bold text-foreground/70">Koleksi hijab aktif di feed</p>
       </div>
 
       {/* Total Klik Afiliasi */}

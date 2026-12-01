@@ -32,7 +32,7 @@ export default function HomeClient({ outfits, isLoggedIn = false }: HomeClientPr
 
   const itemsPerPage = isMobile ? 6 : 5;
 
-  // Scroll langsung ke koleksi outfit (bukan ke studio kreasi atau paling atas)
+  // Scroll langsung ke koleksi hijab (bukan ke studio kreasi atau paling atas)
   const scrollToCollection = () => {
     if (collectionRef.current) {
       // Prioritaskan scrollIntoView dengan block start + offset
@@ -116,7 +116,7 @@ export default function HomeClient({ outfits, isLoggedIn = false }: HomeClientPr
       );
     })();
 
-    // 2. Filter Kategori Gaya
+    // 2. Filter Kategori Produk
     const matchCategory = (() => {
       if (activeCategory === "all") return true;
 
@@ -172,7 +172,7 @@ export default function HomeClient({ outfits, isLoggedIn = false }: HomeClientPr
       return;
     }
 
-    // Cek apakah tag ini cocok dengan salah satu kategori gaya
+    // Cek apakah tag ini cocok dengan salah satu kategori produk
     const matchedCategory = categoriesList.find(
       (c) =>
         c.slug.toLowerCase() === cleanTag ||
@@ -241,12 +241,12 @@ export default function HomeClient({ outfits, isLoggedIn = false }: HomeClientPr
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari gaya, tren, atau outfit..."
+            placeholder="Cari hijab, pashmina, warna, atau produk..."
             className="input-3d w-full min-w-0 rounded-xl sm:rounded-[1.5rem] border border-border bg-white/60 pl-9 sm:pl-14 pr-3 sm:pr-6 py-2.5 sm:py-4 text-xs sm:text-sm font-bold text-foreground placeholder:text-foreground/30 focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-cartoon-sm transition-all backdrop-blur-md"
           />
         </div>
 
-        {/* Kategori Gaya */}
+        {/* Kategori Produk */}
         <CategoryFilter
           activeCategory={activeCategory}
           onSelectCategory={setActiveCategory}
@@ -277,7 +277,7 @@ export default function HomeClient({ outfits, isLoggedIn = false }: HomeClientPr
             )}
           </div>
           <span className="text-[10px] font-black uppercase tracking-widest text-foreground/40 shrink-0">
-            {filteredOutfits.length} Outfit Ditemukan
+            {filteredOutfits.length} Produk Ditemukan
           </span>
         </div>
 
@@ -292,7 +292,7 @@ export default function HomeClient({ outfits, isLoggedIn = false }: HomeClientPr
       {filteredOutfits.length === 0 ? (
         <div className="rounded-2xl sm:rounded-[2.5rem] border-2 border-dashed border-border bg-white/20 p-10 sm:p-20 text-center backdrop-blur-sm">
           <p className="text-foreground/50 text-sm font-bold">
-            Tidak ada outfit untuk kategori &ldquo;{activeCategoryTitle}&rdquo;.
+            Tidak ada produk untuk kategori &ldquo;{activeCategoryTitle}&rdquo;.
           </p>
           <button
             onClick={() => {
@@ -301,7 +301,7 @@ export default function HomeClient({ outfits, isLoggedIn = false }: HomeClientPr
             }}
             className="mt-4 text-xs font-black text-primary uppercase tracking-widest hover:underline underline-offset-4"
           >
-            Lihat Semua Gaya &rarr;
+            Lihat Semua Produk &rarr;
           </button>
         </div>
       ) : (

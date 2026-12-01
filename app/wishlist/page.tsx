@@ -41,7 +41,7 @@ export default function WishlistPage() {
           </h1>
           <p className="text-xs font-bold text-foreground/70">
             {hydrated
-              ? `${outfits.length} outfit tersimpan di perangkat ini`
+              ? `${outfits.length} koleksi hijab tersimpan di perangkat ini`
               : "Memuat favorit..."}
           </p>
         </div>
@@ -54,10 +54,10 @@ export default function WishlistPage() {
           </div>
           <div className="space-y-1">
             <h3 className="text-lg font-black font-nunito text-foreground">
-              Belum Ada Outfit Tersimpan
+              Belum Ada Koleksi Hijab Tersimpan
             </h3>
             <p className="text-xs font-semibold text-foreground/70 max-w-md mx-auto">
-              Simpan outfit yang Anda sukai dengan menekan ikon hati pada galeri untuk dilihat kembali kapan saja.
+              Simpan produk hijab yang Anda sukai dengan menekan ikon hati pada katalog untuk dilihat kembali kapan saja.
             </p>
           </div>
           <div>
@@ -65,7 +65,7 @@ export default function WishlistPage() {
               href="/"
               className="cartoon-btn inline-block bg-primary text-white px-6 py-2.5 text-xs sm:text-sm font-black"
             >
-              Jelajahi Inspirasi OOTD Sekarang &rarr;
+              Jelajahi Koleksi Hijab Sekarang &rarr;
             </Link>
           </div>
         </div>

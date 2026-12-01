@@ -107,7 +107,7 @@ export async function POST(request: NextRequest) {
         .select("username, avatar_url")
         .eq("id", 1)
         .maybeSingle();
-      displayName = settings?.username || "Tim Curated OOTD";
+      displayName = settings?.username || "Tim Nayla Hijab";
       avatarUrl = settings?.avatar_url || "";
     }
 

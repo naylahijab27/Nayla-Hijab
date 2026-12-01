@@ -7,7 +7,7 @@ import { Users, Tag, Plus, Trash2, Sparkles, AlertCircle, Check } from "lucide-r
 export default function CategoryManager() {
   const [activeTab, setActiveTab] = useState<"gender" | "category">("gender");
 
-  // State Kategori Gaya
+  // State Kategori Produk
   const [categories, setCategories] = useState<Category[]>([]);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
@@ -23,17 +23,17 @@ export default function CategoryManager() {
 
   const [message, setMessage] = useState<{ text: string; type: "success" | "error" } | null>(null);
 
-  // Ambil Kategori Gaya dari API
+  // Ambil Kategori Produk dari API
   const fetchCategories = async () => {
     setFetching(true);
     try {
       const res = await fetch("/api/categories");
       const json = await res.json();
       if (json.success && Array.isArray(json.categories)) {
-        // Hanya tampilkan kategori gaya murni
         const genderSlugs = new Set(["pria", "wanita", "anak-anak", "anak-pria", "anak-wanita"]);
         const styleOnly = json.categories.filter((c: Category) => !genderSlugs.has(c.slug.toLowerCase()));
         setCategories(styleOnly);
+        // Sync ke localStorage — timpa cache lama termasuk DEFAULT_CATEGORIES hardcode
         syncCategoriesToLocal(json.categories);
       }
     } catch {
@@ -76,11 +76,11 @@ export default function CategoryManager() {
     };
   }, []);
 
-  // Handler Tambah Kategori Gaya
+  // Handler Tambah Kategori Produk
   const handleCreateCategory = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
-      setMessage({ text: "Nama kategori gaya tidak boleh kosong.", type: "error" });
+      setMessage({ text: "Nama kategori produk tidak boleh kosong.", type: "error" });
       return;
     }
 
@@ -101,7 +101,7 @@ export default function CategoryManager() {
 
       setName("");
       setDescription("");
-      setMessage({ text: `Kategori gaya "${name}" berhasil ditambahkan.`, type: "success" });
+      setMessage({ text: `Kategori produk "${name}" berhasil ditambahkan.`, type: "success" });
       await fetchCategories();
     } catch (err: any) {
       setMessage({
@@ -113,7 +113,7 @@ export default function CategoryManager() {
     }
   };
 
-  // Handler Hapus Kategori Gaya
+  // Handler Hapus Kategori Produk
   const handleDeleteCategory = async (id: string, catName: string) => {
     if (!confirm(`Yakin ingin menghapus kategori "${catName}"?`)) return;
 
@@ -218,7 +218,7 @@ export default function CategoryManager() {
               Pusat Manajemen Taksonomi &amp; Filter
             </p>
             <p className="text-xs sm:text-sm font-bold text-foreground/70 leading-relaxed">
-              Kelola filter gender target (Pria, Wanita, Anak-anak beserta sub-kategori) dan kategori gaya busana yang muncul di beranda pengunjung.
+              Kelola filter gender target (Pria, Wanita, Anak-anak beserta sub-kategori) dan kategori produk hijab yang muncul di beranda pengunjung.
             </p>
           </div>
 
@@ -252,7 +252,7 @@ export default function CategoryManager() {
               }`}
             >
               <Tag className="h-3.5 w-3.5" />
-              Kategori Gaya
+              Kategori Produk
             </button>
           </div>
         </div>
@@ -313,7 +313,7 @@ export default function CategoryManager() {
                   rows={3}
                   value={genderDesc}
                   onChange={(e) => setGenderDesc(e.target.value)}
-                  placeholder="Deskripsi target busana untuk kalangan ini..."
+                  placeholder="Deskripsi target produk untuk kalangan ini..."
                   className="w-full rounded-2xl border border-border bg-primary/5 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-foreground placeholder:text-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
                 />
               </div>
@@ -348,10 +348,11 @@ export default function CategoryManager() {
               </div>
             ) : (
               <div className="space-y-3">
-                {genders.map((gen, index) => {
+                {genders
+                  .filter((gen) => gen.slug !== "pria" && gen.slug !== "anak-pria")
+                  .map((gen, index) => {
                   const isCore =
                     gen.slug === "all" ||
-                    gen.slug === "pria" ||
                     gen.slug === "wanita" ||
                     gen.slug === "anak-anak";
 
@@ -396,18 +397,15 @@ export default function CategoryManager() {
                         )}
                       </div>
 
-                      {/* Info Sub-gender khusus Anak-Anak */}
+                      {/* Info Sub-gender khusus Anak */}
                       {gen.slug === "anak-anak" && (
                         <div className="ml-7 mt-2 p-3 rounded-xl bg-primary/5 border border-primary/20 space-y-1.5">
                           <p className="text-[11px] font-black uppercase tracking-wider text-primary">
-                            Sub-Filter Gender Anak (Otomatis Aktif di UI Beranda):
+                            Sub-Filter Kategori Anak (Otomatis Aktif di UI Beranda):
                           </p>
                           <div className="flex flex-wrap gap-2 text-xs font-bold text-foreground">
                             <span className="bg-white px-2.5 py-1 rounded-lg border border-border shadow-cartoon-sm">
-                              👦 Anak Pria (Laki-laki)
-                            </span>
-                            <span className="bg-white px-2.5 py-1 rounded-lg border border-border shadow-cartoon-sm">
-                              👧 Anak Wanita (Perempuan)
+                              👧 Anak Perempuan
                             </span>
                           </div>
                         </div>
@@ -427,7 +425,7 @@ export default function CategoryManager() {
         </div>
       )}
 
-      {/* TAB 2: KELOLA KATEGORI GAYA */}
+      {/* TAB 2: KELOLA KATEGORI PRODUK */}
       {activeTab === "category" && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-in fade-in duration-200">
           {/* Form Tambah Kategori Baru */}
@@ -435,10 +433,10 @@ export default function CategoryManager() {
             <div className="border-b border-border pb-3">
               <h3 className="font-black font-nunito text-base text-foreground flex items-center gap-2">
                 <Tag className="h-4 w-4 text-primary" />
-                Tambah Kategori Gaya
+                Tambah Kategori Produk
               </h3>
               <p className="text-xs font-bold text-foreground/70 mt-0.5">
-                Definisikan klasifikasi gaya busana
+                Definisikan klasifikasi produk hijab
               </p>
             </div>
 
@@ -452,20 +450,20 @@ export default function CategoryManager() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Contoh: Streetwear, Smart Casual, Old Money"
+                  placeholder="Contoh: Pashmina, Segi Empat, Kerudung Instan"
                   className="w-full rounded-2xl border border-border bg-primary/5 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-foreground placeholder:text-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary/30"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-black text-foreground mb-1.5">
-                  Deskripsi Gaya (Opsional)
+                  Deskripsi Kategori (Opsional)
                 </label>
                 <textarea
                   rows={3}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Penjelasan ringkas mengenai karakteristik potongan, bahan, atau estetika gaya..."
+                  placeholder="Penjelasan ringkas mengenai bahan, model, warna, atau keunggulan produk..."
                   className="w-full rounded-2xl border border-border bg-primary/5 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-foreground placeholder:text-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
                 />
               </div>
@@ -486,10 +484,10 @@ export default function CategoryManager() {
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div>
                 <h3 className="font-black font-nunito text-base text-foreground">
-                  Daftar Kategori Gaya Busana
+                  Daftar Kategori Produk Hijab
                 </h3>
                 <p className="text-xs font-bold text-foreground/70 mt-0.5">
-                  {fetching ? "Memuat..." : `Total ${categories.length} kategori gaya aktif`}
+                  {fetching ? "Memuat..." : `Total ${categories.length} kategori produk aktif`}
                 </p>
               </div>
             </div>

@@ -1,7 +1,7 @@
 /**
  * app/api/recommendation/route.ts
  * ─────────────────────────────────────────────────────────────
- * Endpoint "Tanya AI" Curated OOTD.
+ * Endpoint "Tanya AI" Nayla Hijab.
  *
  * Yang berubah dibanding versi lama:
  *  1. Tidak lagi menunggu Gemini dengan Promise.race 3,5 detik (jawabannya
@@ -28,23 +28,23 @@ import { DAILY_LIMIT, getTodayDateString, getNextResetTime } from "@/lib/aiQuota
 /** Netlify/Vercel boleh memangkas ini; batas internal rantai AI ada di AI_DEADLINE_MS */
 export const maxDuration = 60;
 
-const SYSTEM_PROMPT = `Kamu Fashion Consultant AI untuk Curated OOTD (Indonesia). Jawab HANYA JSON valid tanpa markdown, tanpa penjelasan tambahan:
+const SYSTEM_PROMPT = `Kamu Product & Style Consultant AI untuk Nayla Hijab, toko online hijab di Indonesia. Fokus jawaban hanya pada hijab, kerudung, pashmina, segi empat, hijab instan, warna, bahan, perawatan, dan paduan busana muslimah. Jawab HANYA JSON valid tanpa markdown, tanpa penjelasan tambahan:
 {
   "skinToneKey": "cokelat"|"kuning_langsat"|"gelap"|"terang"|"custom",
   "skinToneTitle": "judul spesifik jawaban",
   "summary": "2-3 kalimat jawaban langsung ke pertanyaan",
   "undertoneAnalysis": "analisis undertone singkat",
   "tips": {
-    "title": "Formula Gaya",
+    "title": "Formula Warna Hijab",
     "advice": "saran praktis",
     "colorPalette": [{"name":"Krem","hex":"#F5E6D3"}],
     "avoidColors": ["..."],
     "recommendedStyles": ["..."],
-    "examplePieces": [{"name":"Kemeja Linen","category":"Atasan","reason":"..."}]
+    "examplePieces": [{"name":"Hijab Pashmina Ceruty","category":"Hijab","reason":"..."}]
   },
   "quickPrompts": ["...","...","..."]
 }
-Aturan: colorPalette minimal 4 item dengan hex format #RRGGBB, examplePieces minimal 2 item, semua teks Bahasa Indonesia yang ramah dan singkat.`;
+Aturan: colorPalette minimal 4 item dengan hex format #RRGGBB, examplePieces minimal 2 produk hijab yang relevan, semua teks Bahasa Indonesia yang ramah dan singkat. Batasi rekomendasi hanya pada produk hijab dan paduan busana muslimah yang relevan.`;
 
 /** Label provider yang dibaca UI untuk menampilkan badge "Analisis … AI" */
 const PROVIDER_LABELS: Record<string, string> = {
@@ -220,10 +220,10 @@ export async function POST(req: NextRequest) {
       success: true,
       data: localFallback,
       source: "local_curator",
-      providerLabel: "Penasihat Gaya Lokal",
+      providerLabel: "Penasihat Produk Lokal",
       attempts: attemptLog,
       note: hasAnyKey
-        ? "Semua AI yang terhubung sedang sibuk/kuota habis. Ini rekomendasi dari basis data Curated OOTD — coba lagi sebentar ya."
+        ? "Semua AI yang terhubung sedang sibuk/kuota habis. Ini rekomendasi dari basis data Nayla Hijab — coba lagi sebentar ya."
         : "Belum ada API key AI yang terpasang. Tambahkan GEMINI_API_KEY dan/atau OPENROUTER_API_KEY agar jawaban datang dari AI.",
       quota: quotaInfo,
     });

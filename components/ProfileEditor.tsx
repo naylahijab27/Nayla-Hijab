@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
-import { Eye, EyeOff, Check, X, ShieldCheck, User, AlertTriangle, CheckCircle2, XCircle, MapPin, Phone } from "lucide-react";
+import { Camera, Trash2, Eye, EyeOff, Check, X, ShieldCheck, User, AlertTriangle, CheckCircle2, XCircle, MapPin, Phone } from "lucide-react";
 
 interface ProfileEditorProps {
   initialUsername: string;
@@ -25,7 +25,9 @@ export default function ProfileEditor({
   initialAddress = "",
   isAdmin = false,
 }: ProfileEditorProps) {
-  const uploadedAvatarUrl = initialAvatarUrl;
+  const [avatarUrl, setAvatarUrl] = useState(initialAvatarUrl);
+  const [uploadedAvatarUrl, setUploadedAvatarUrl] = useState(initialAvatarUrl);
+  const [isUploading, setIsUploading] = useState(false);
   const [displayName, setDisplayName] = useState(initialUsername);
   const [email, setEmail] = useState(initialEmail);
   const [fullName, setFullName] = useState(initialFullName);
@@ -52,6 +54,51 @@ export default function ProfileEditor({
   const isPasswordValid =
     newPassword.length === 0 ||
     (hasMinLength && hasUppercase && hasLowercase && hasNumber && hasSymbol);
+
+  const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      setMessage({ type: "error", text: "Ukuran foto maksimal 2MB. Silakan kompres gambar terlebih dahulu." });
+      e.target.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onloadend = () => setAvatarUrl(reader.result as string);
+    reader.readAsDataURL(file);
+
+    setIsUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const res = await fetch("/api/upload-avatar", { method: "POST", body: formData });
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        setMessage({ type: "error", text: "Gagal mengunggah foto. Coba lagi." });
+        setAvatarUrl(uploadedAvatarUrl);
+        return;
+      }
+      const json = await res.json();
+      if (json.success && json.url) {
+        setAvatarUrl(json.url);
+        setUploadedAvatarUrl(json.url);
+      } else {
+        setMessage({ type: "error", text: json.error || "Gagal mengunggah foto." });
+        setAvatarUrl(uploadedAvatarUrl);
+      }
+    } catch {
+      setMessage({ type: "error", text: "Gagal mengunggah foto. Periksa koneksi internet." });
+      setAvatarUrl(uploadedAvatarUrl);
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const handleRemoveAvatar = () => {
+    setAvatarUrl("");
+    setUploadedAvatarUrl("");
+  };
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -253,20 +300,54 @@ export default function ProfileEditor({
       </div>
 
       <form onSubmit={handleSaveProfile} className="space-y-6">
-        {/* ── Avatar Inisial (sama untuk semua akun / admin) ── */}
-        <div className="flex items-center gap-4 p-4 rounded-2xl bg-secondary/30 border border-border">
-          <div className="h-14 w-14 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center shrink-0 shadow-cartoon-sm">
-            <span className="text-xl font-black text-primary leading-none">
-              {(displayName || email || "A").charAt(0).toUpperCase()}
-            </span>
+        {/* ── Foto Profil (untuk Admin & User) ── */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-secondary/30 border border-border">
+          <div className="flex items-center gap-4">
+            <div className="relative h-16 w-16 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center shrink-0 shadow-cartoon-sm overflow-hidden">
+              {avatarUrl ? (
+                <img
+                  src={avatarUrl}
+                  alt={displayName || "Foto Profil"}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <span className="text-xl font-black text-primary leading-none">
+                  {(displayName || email || "A").charAt(0).toUpperCase()}
+                </span>
+              )}
+            </div>
+            <div>
+              <h3 className="font-black font-nunito text-sm sm:text-base text-foreground">
+                Foto Profil
+              </h3>
+              <p className="text-xs font-bold text-foreground/70">
+                Unggah foto profil (JPG, PNG, WebP, maks. 2MB).
+              </p>
+            </div>
           </div>
-          <div>
-            <h3 className="font-black font-nunito text-sm sm:text-base text-foreground">
-              Avatar Profil
-            </h3>
-            <p className="text-xs font-bold text-foreground/70">
-              Avatar dibuat otomatis menggunakan huruf awal dari username atau email Anda.
-            </p>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="cartoon-btn cursor-pointer inline-flex items-center gap-1.5 bg-white px-3.5 py-2 text-xs font-black text-foreground border border-border hover:bg-secondary">
+              <Camera className="h-3.5 w-3.5 text-primary" />
+              <span>{isUploading ? "Mengunggah..." : avatarUrl ? "Ganti Foto" : "Pilih Foto"}</span>
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                onChange={handleAvatarChange}
+                disabled={isUploading}
+                className="hidden"
+              />
+            </label>
+            {avatarUrl && (
+              <button
+                type="button"
+                onClick={handleRemoveAvatar}
+                disabled={isUploading}
+                className="cartoon-btn inline-flex items-center gap-1.5 bg-white px-3 py-2 text-xs font-black text-destructive border border-border hover:bg-destructive/10"
+              >
+                <Trash2 className="h-3.5 w-3.5" /> Hapus
+              </button>
+            )}
           </div>
         </div>
 

@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import {
   ADMIN_SESSION_COOKIE,
   ADMIN_SESSION_VALUE,
+  getAdminContext,
   getServiceClient,
 } from "@/lib/adminServer";
 import {
@@ -223,9 +224,8 @@ export async function POST(request: NextRequest) {
 
     // ── UPDATE PROFILE ───────────────────────────────────────
     if (action === "update_profile") {
-      const isAdminSession =
-        cookieStore.get(ADMIN_SESSION_COOKIE)?.value === ADMIN_SESSION_VALUE;
-      if (!isAdminSession) {
+      const { isAdmin } = await getAdminContext();
+      if (!isAdmin) {
         return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
       }
 

@@ -78,6 +78,7 @@ export default async function AdminLayout({
       <AdminSidebar
         adminDisplayName={adminDisplayName}
         adminEmail={adminEmail}
+        adminAvatarUrl={adminAvatar}
       >
         {children}
       </AdminSidebar>

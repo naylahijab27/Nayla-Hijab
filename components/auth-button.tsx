@@ -16,11 +16,13 @@ export async function AuthButton() {
 
   // ── Profil Admin ─────────────────────────────────────────────────────────
   let adminUsername = "Admin";
+  let adminAvatarUrl = "";
 
   if (hasAdminCookie) {
     try {
       const profile = await getAdminProfile();
       adminUsername = profile.username;
+      adminAvatarUrl = profile.avatar_url || "";
     } catch (err) {
       console.error("AuthButton: Gagal mengambil profil admin dari DB", err);
       try {
@@ -42,10 +44,14 @@ export async function AuthButton() {
           className="touch-target flex items-center gap-2 text-primary font-medium hover:opacity-80 transition-opacity"
           aria-label={`Profil ${adminUsername}`}
         >
-          <div className="h-8 w-8 sm:h-7 sm:w-7 rounded-full bg-primary/10 flex items-center justify-center border border-primary/30 shrink-0">
-            <span className="text-xs font-black text-primary leading-none">
-              {(adminUsername || "A").charAt(0).toUpperCase()}
-            </span>
+          <div className="h-8 w-8 sm:h-7 sm:w-7 rounded-full bg-primary/10 flex items-center justify-center border border-primary/30 shrink-0 overflow-hidden">
+            {adminAvatarUrl ? (
+              <img src={adminAvatarUrl} alt={adminUsername} className="h-full w-full object-cover" />
+            ) : (
+              <span className="text-xs font-black text-primary leading-none">
+                {(adminUsername || "A").charAt(0).toUpperCase()}
+              </span>
+            )}
           </div>
           <span className="hidden md:inline max-w-[88px] truncate">{adminUsername}</span>
         </Link>
@@ -54,13 +60,14 @@ export async function AuthButton() {
     );
   }
 
-  // ── Profil User Biasa — tanpa foto profil ────────────────────────────────
+  // ── Profil User Biasa ────────────────────────────────────────────────────
   if (user) {
     const profile = await getUserProfile();
     const displayName =
       profile?.username ||
       user?.email?.split("@")[0] ||
       "Pengguna";
+    const userAvatarUrl = profile?.avatar_url || "";
 
     const initial = displayName.charAt(0).toUpperCase();
 
@@ -71,8 +78,12 @@ export async function AuthButton() {
           className="touch-target flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
           aria-label={`Akun ${displayName}`}
         >
-          <div className="h-8 w-8 sm:h-7 sm:w-7 rounded-full bg-primary/10 flex items-center justify-center border border-primary/30 shrink-0">
-            <span className="text-xs font-black text-primary leading-none">{initial}</span>
+          <div className="h-8 w-8 sm:h-7 sm:w-7 rounded-full bg-primary/10 flex items-center justify-center border border-primary/30 shrink-0 overflow-hidden">
+            {userAvatarUrl ? (
+              <img src={userAvatarUrl} alt={displayName} className="h-full w-full object-cover" />
+            ) : (
+              <span className="text-xs font-black text-primary leading-none">{initial}</span>
+            )}
           </div>
           <span className="hidden md:inline font-medium text-foreground max-w-[88px] truncate">
             {displayName}

@@ -14,7 +14,8 @@ function getSupabaseAdmin() {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { email, username, password, captchaAnswer, captchaToken, full_name, phone, address } = body;
+    const { email, username, password, captchaAnswer, captchaToken, full_name, phone, address, avatar_url } = body;
+    const cleanAvatarUrl = typeof avatar_url === "string" && avatar_url.trim().startsWith("https://") ? avatar_url.trim() : "";
     const cleanEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
     const cleanUsername = typeof username === "string" ? username.trim() : "";
 
@@ -128,6 +129,7 @@ export async function POST(req: NextRequest) {
       user_metadata: {
         username: cleanUsername,
         display_name: cleanUsername,
+        avatar_url: cleanAvatarUrl,
         full_name: String(full_name || "").slice(0, 150),
         phone: String(phone || "").slice(0, 20),
         address: String(address || "").slice(0, 500),
@@ -167,7 +169,7 @@ export async function POST(req: NextRequest) {
         id: userId,
         username: cleanUsername,
         email: cleanEmail,
-        avatar_url: "",
+        avatar_url: cleanAvatarUrl,
         full_name: String(full_name || "").slice(0, 150),
         phone: String(phone || "").slice(0, 20),
         address: String(address || "").slice(0, 500),

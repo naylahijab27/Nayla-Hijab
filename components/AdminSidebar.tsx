@@ -25,12 +25,14 @@ import { LogoutButton } from "@/components/logout-button";
 interface AdminSidebarProps {
   adminDisplayName: string;
   adminEmail: string;
+  adminAvatarUrl?: string;
   children: React.ReactNode;
 }
 
 export default function AdminSidebar({
   adminDisplayName,
   adminEmail,
+  adminAvatarUrl = "",
   children,
 }: AdminSidebarProps) {
   const pathname = usePathname();
@@ -150,10 +152,14 @@ export default function AdminSidebar({
         className="flex items-center gap-2.5 p-2 rounded-xl bg-secondary/40 hover:bg-secondary/70 border border-border/60 transition-all group shadow-cartoon-sm"
         title="Pengaturan profil admin"
       >
-        <div className="h-8 w-8 shrink-0 rounded-full bg-primary/10 flex items-center justify-center border-2 border-primary/30 shadow-cartoon-sm group-hover:scale-105 transition-transform">
-          <span className="text-xs font-black text-primary leading-none">
-            {(adminDisplayName || adminEmail || "A").charAt(0).toUpperCase()}
-          </span>
+        <div className="h-8 w-8 shrink-0 rounded-full bg-primary/10 flex items-center justify-center border-2 border-primary/30 shadow-cartoon-sm group-hover:scale-105 transition-transform overflow-hidden">
+          {adminAvatarUrl ? (
+            <img src={adminAvatarUrl} alt={adminDisplayName || "Admin"} className="h-full w-full object-cover" />
+          ) : (
+            <span className="text-xs font-black text-primary leading-none">
+              {(adminDisplayName || adminEmail || "A").charAt(0).toUpperCase()}
+            </span>
+          )}
         </div>
         <div className="min-w-0 flex-1 leading-tight">
           <p className="text-xs font-black text-foreground truncate group-hover:text-primary transition-colors">

@@ -12,6 +12,7 @@ export interface ReceiptItem {
   brand?: string;
   price?: number;
   quantity?: number;
+  size?: string;
 }
 
 interface ReceiptModalProps {
@@ -217,8 +218,9 @@ export default function ReceiptModal({
         ctx.font = "10px monospace";
         ctx.fillStyle = "#94A3B8";
         const brandText = item.brand ? `${item.brand} • ` : "";
+        const sizeText = item.size ? `Ukuran: ${item.size} • ` : "";
         const qtyText = qty > 1 ? `${qty} x Rp ${price.toLocaleString("id-ID")}` : "Qty: 1";
-        ctx.fillText(`${brandText}${qtyText}`, 24, y);
+        ctx.fillText(`${brandText}${sizeText}${qtyText}`, 24, y);
       });
 
       // Garis Pemisah Subtotal & Ongkir
@@ -438,6 +440,7 @@ export default function ReceiptModal({
                     <div className="flex justify-between text-[9px] text-gray-500 font-sans">
                       <span>
                         {item.brand ? `${item.brand} • ` : ""}
+                        {item.size ? `Ukuran: ${item.size} • ` : ""}
                         {qty > 1 ? `${qty} x Rp ${price.toLocaleString("id-ID")}` : "Qty: 1"}
                       </span>
                     </div>

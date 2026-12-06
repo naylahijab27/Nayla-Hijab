@@ -56,6 +56,7 @@ export default function ShopTheLook({
   outfitId,
 }: ShopTheLookProps) {
   const [activeItemId, setActiveItemId] = useState<string | null>(null);
+  const [selectedSizes, setSelectedSizes] = useState<Record<string, string>>({});
   const { shippingFee } = useShippingFee();
   const discount = useActiveDiscount();
   const [isReceiptOpen, setIsReceiptOpen] = useState(false);
@@ -118,7 +119,9 @@ export default function ShopTheLook({
               <button
                 type="button"
                 onClick={() => {
-                  setSelectedReceiptItems(items);
+                  setSelectedReceiptItems(
+                    items.map((it) => ({ ...it, size: selectedSizes[it.id] || "M" }))
+                  );
                   setIsReceiptOpen(true);
                 }}
                 className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-gray-700 bg-white hover:bg-gray-50 border border-gray-300 rounded-full shadow-cartoon-sm transition-all active:scale-95"
@@ -222,6 +225,27 @@ export default function ShopTheLook({
                   {item.brand && (
                     <p className="text-xs font-medium text-foreground/60 mt-0.5">Brand: {item.brand}</p>
                   )}
+                  {/* Pilihan Ukuran S, M, L, XL */}
+                  <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                    <span className="text-[10px] font-black text-foreground/50 uppercase">Ukuran:</span>
+                    {["S", "M", "L", "XL"].map((sz) => {
+                      const chosen = (selectedSizes[item.id] || "M") === sz;
+                      return (
+                        <button
+                          key={sz}
+                          type="button"
+                          onClick={() => setSelectedSizes((prev) => ({ ...prev, [item.id]: sz }))}
+                          className={`px-2 py-0.5 rounded-lg text-[10px] font-black border transition-all ${
+                            chosen
+                              ? "bg-primary text-white border-primary shadow-xs"
+                              : "bg-white text-foreground/70 border-border hover:bg-secondary"
+                          }`}
+                        >
+                          {sz}
+                        </button>
+                      );
+                    })}
+                  </div>
                   {item.price && (
                     <div className="mt-1.5 flex flex-wrap items-center gap-2">
                       {isDiscountApplicable(discount, outfitId) ? (
@@ -249,7 +273,9 @@ export default function ShopTheLook({
                   <button
                     type="button"
                     onClick={() => {
-                      setSelectedReceiptItems([item]);
+                      setSelectedReceiptItems([
+                        { ...item, size: selectedSizes[item.id] || "M" },
+                      ]);
                       setIsReceiptOpen(true);
                     }}
                     className="inline-flex items-center justify-center p-2.5 rounded-full border border-border bg-white hover:bg-gray-50 text-gray-700 shadow-cartoon-sm transition-all active:scale-95"

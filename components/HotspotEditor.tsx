@@ -194,6 +194,40 @@ export default function HotspotEditor({
                     />
                   </div>
                 </div>
+
+                {/* Pilihan Ukuran S, M, L, XL */}
+                <div className="pt-1">
+                  <label className="text-[11px] text-muted-foreground block mb-1">
+                    Ukuran Tersedia
+                  </label>
+                  <div className="flex flex-wrap gap-1.5">
+                    {["S", "M", "L", "XL"].map((sz) => {
+                      const currentSizes: string[] = Array.isArray((item as any).sizes)
+                        ? (item as any).sizes
+                        : ["S", "M", "L", "XL"];
+                      const active = currentSizes.includes(sz);
+                      return (
+                        <button
+                          key={sz}
+                          type="button"
+                          onClick={() => {
+                            const next = active
+                              ? currentSizes.filter((s) => s !== sz)
+                              : [...currentSizes, sz];
+                            updateItem(idx, "sizes" as any, next as any);
+                          }}
+                          className={`px-2.5 py-0.5 rounded-lg text-[11px] font-black border transition-colors ${
+                            active
+                              ? "bg-primary text-white border-primary"
+                              : "bg-white text-foreground/60 border-border hover:bg-muted/40"
+                          }`}
+                        >
+                          {sz}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             ))}
           </div>

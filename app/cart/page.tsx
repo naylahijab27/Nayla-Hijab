@@ -67,6 +67,7 @@ export default function CartPage() {
   const [mounted, setMounted] = useState(false);
   const [isReceiptOpen, setIsReceiptOpen] = useState(false);
   const [selectedReceiptItems, setSelectedReceiptItems] = useState<ReceiptItem[]>([]);
+  const [selectedSizes, setSelectedSizes] = useState<Record<string, string>>({});
   const [userAddress, setUserAddress] = useState<UserAddress | null>(null);
   const { shippingFee } = useShippingFee();
 
@@ -253,6 +254,26 @@ export default function CartPage() {
                             Brand: {item.brand}
                           </p>
                         )}
+                        <div className="flex flex-wrap items-center gap-1 mt-1.5">
+                          <span className="text-[10px] font-black text-foreground/50 uppercase">Ukuran:</span>
+                          {["S", "M", "L", "XL"].map((sz) => {
+                            const chosen = (selectedSizes[item.id] || (item as any).size || "M") === sz;
+                            return (
+                              <button
+                                key={sz}
+                                type="button"
+                                onClick={() => setSelectedSizes((prev) => ({ ...prev, [item.id]: sz }))}
+                                className={`px-2 py-0.5 rounded-md text-[10px] font-black border transition-colors ${
+                                  chosen
+                                    ? "bg-primary text-white border-primary"
+                                    : "bg-white text-foreground/70 border-border hover:bg-secondary"
+                                }`}
+                              >
+                                {sz}
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
 
                       <button
@@ -446,7 +467,10 @@ export default function CartPage() {
       <ReceiptModal
         isOpen={isReceiptOpen}
         onClose={() => setIsReceiptOpen(false)}
-        items={selectedReceiptItems}
+        items={selectedReceiptItems.map((it) => ({
+          ...it,
+          size: selectedSizes[it.id] || it.size || "M",
+        }))}
         waNumber={WA_NUMBER}
       />
     </main>

@@ -13,6 +13,7 @@ import {
 } from "@/lib/wishlist";
 import { notifyWishlistToast } from "@/components/WishlistToast";
 import { notifyCartToast } from "@/components/CartToast";
+import { useActiveDiscount, applyDiscount, isDiscountApplicable } from "@/lib/discount";
 import {
   isInCart,
   addToCart,
@@ -51,6 +52,7 @@ export default function OutfitCard({ outfit, isLoggedIn: initialIsLoggedIn, onSe
   const router = useRouter();
   const [liked, setLiked] = useState(false);
   const [inCart, setInCart] = useState(false);
+  const discount = useActiveDiscount();
   const [isAuth, setIsAuth] = useState<boolean | null>(
     typeof initialIsLoggedIn === "boolean" ? initialIsLoggedIn : null
   );
@@ -178,9 +180,12 @@ export default function OutfitCard({ outfit, isLoggedIn: initialIsLoggedIn, onSe
     const maxPrice = Math.max(...validPrices);
 
     if (minPrice === maxPrice) {
-      return `Rp ${minPrice.toLocaleString("id-ID")}`;
+      const finalPrice = applyDiscount(minPrice, discount, outfit.id);
+      return `Rp ${finalPrice.toLocaleString("id-ID")}`;
     }
-    return `Rp ${minPrice.toLocaleString("id-ID")} - ${maxPrice.toLocaleString("id-ID")}`;
+    const finalMin = applyDiscount(minPrice, discount, outfit.id);
+    const finalMax = applyDiscount(maxPrice, discount, outfit.id);
+    return `Rp ${finalMin.toLocaleString("id-ID")} - ${finalMax.toLocaleString("id-ID")}`;
   })();
 
   return (
@@ -194,6 +199,12 @@ export default function OutfitCard({ outfit, isLoggedIn: initialIsLoggedIn, onSe
               className="outfit-card-img h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
               loading="lazy"
             />
+            {/* Banner Promo di pojok kiri atas gambar */}
+            {isDiscountApplicable(discount, outfit.id) && (
+              <div className="absolute top-3 left-3 z-10 rounded-xl bg-red-500 text-white px-2.5 py-1 text-[10px] sm:text-xs font-black uppercase tracking-wide shadow-md border border-white/40">
+                🏷️ {discount.name ? `${discount.name} ` : "PROMO "}-{discount.percent}%
+              </div>
+            )}
             {/* Elegant gradient overlay on hover */}
             <div className="outfit-card-overlay" />
           </div>
@@ -253,6 +264,11 @@ export default function OutfitCard({ outfit, isLoggedIn: initialIsLoggedIn, onSe
             {priceDisplay && (
               <span className="shrink-0 self-start xs:self-auto rounded-lg sm:rounded-xl bg-primary/10 border border-primary/20 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs font-black text-primary font-nunito shadow-xs">
                 {priceDisplay}
+              </span>
+            )}
+            {isDiscountApplicable(discount, outfit.id) && (
+              <span className="whitespace-nowrap shrink-0 rounded-lg sm:rounded-xl bg-red-500 text-white px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-black uppercase shadow-xs">
+                {discount.name ? `${discount.name} ` : ""}-{discount.percent}%
               </span>
             )}
             {(() => {

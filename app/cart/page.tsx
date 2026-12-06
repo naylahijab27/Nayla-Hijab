@@ -23,6 +23,7 @@ import {
 import { notifyCartToast } from "@/components/CartToast";
 import ReceiptModal, { ReceiptItem } from "@/components/ReceiptModal";
 import { useShippingFee } from "@/lib/shipping";
+import { useActiveDiscount, applyDiscount } from "@/lib/discount";
 import AddressInput from "@/components/AddressInput";
 import { UserAddress, formatAddressForWA } from "@/lib/userAddress";
 
@@ -121,6 +122,24 @@ export default function CartPage() {
     0
   );
 
+  const discount = useActiveDiscount();
+  const getItemDiscountedPrice = (item: CartItem) => {
+    const rawPrice = item.price || 0;
+    if (!discount.active || discount.percent <= 0) return rawPrice;
+    const outfitId = (item as any).outfitId || (item.id.startsWith("outfit_") ? item.id.replace("outfit_", "") : undefined);
+    const applies =
+      !discount.targetProductIds ||
+      discount.targetProductIds.length === 0 ||
+      (outfitId && discount.targetProductIds.includes(outfitId)) ||
+      discount.targetProductIds.includes(item.id);
+    return applies ? applyDiscount(rawPrice, { ...discount, targetProductIds: [] }) : rawPrice;
+  };
+  const finalTotalPrice = cartItems.reduce(
+    (sum, item) => sum + getItemDiscountedPrice(item) * (item.quantity || 1),
+    0
+  );
+  const discountAmount = Math.max(0, totalPrice - finalTotalPrice);
+
   const totalCount = cartItems.reduce(
     (sum, item) => sum + (item.quantity || 1),
     0
@@ -216,9 +235,16 @@ export default function CartPage() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-black border uppercase tracking-wider mb-1 bg-[#25D366]/10 text-[#1a9949] border-[#25D366]/30">
-                          WhatsApp
-                        </span>
+                        <div className="flex flex-wrap items-center gap-1.5 mb-1">
+                          <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-black border uppercase tracking-wider bg-[#25D366]/10 text-[#1a9949] border-[#25D366]/30">
+                            WhatsApp
+                          </span>
+                          {getItemDiscountedPrice(item) < (item.price || 0) && (
+                            <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-red-500 text-white">
+                              🏷️ {discount.name || "PROMO"} -{discount.percent}%
+                            </span>
+                          )}
+                        </div>
                         <h4 className="text-xs sm:text-sm font-bold text-foreground line-clamp-1">
                           {item.name}
                         </h4>
@@ -327,6 +353,16 @@ export default function CartPage() {
                     : "-"}
                 </span>
               </div>
+              {discount.active && discount.percent > 0 && discountAmount > 0 && (
+                <div className="flex justify-between text-red-600">
+                  <span className="font-bold">
+                    🏷️ {discount.name || "Promo"} (-{discount.percent}%)
+                  </span>
+                  <span className="font-black">
+                    - Rp {discountAmount.toLocaleString("id-ID")}
+                  </span>
+                </div>
+              )}
               <div className="flex justify-between text-foreground/70">
                 <span>Ongkir Kurir</span>
                 <span className="font-bold text-foreground">
@@ -340,7 +376,7 @@ export default function CartPage() {
                 <span className="text-sm font-black text-foreground">Total Pembayaran</span>
                 <span className="text-lg font-black text-primary">
                   {totalPrice > 0
-                    ? `Rp ${(totalPrice + shippingFee).toLocaleString("id-ID")}`
+                    ? `Rp ${(finalTotalPrice + shippingFee).toLocaleString("id-ID")}`
                     : "Sesuai Toko"}
                 </span>
               </div>

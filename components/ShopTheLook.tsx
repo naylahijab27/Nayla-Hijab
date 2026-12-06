@@ -8,6 +8,7 @@ import { notifyCartToast } from "./CartToast";
 import ReceiptModal, { ReceiptItem } from "./ReceiptModal";
 import AddressInput from "./AddressInput";
 import { useShippingFee } from "@/lib/shipping";
+import { useActiveDiscount, applyDiscount, isDiscountApplicable } from "@/lib/discount";
 import { UserAddress, getSavedAddress, formatAddressForWA } from "@/lib/userAddress";
 
 const WA_NUMBER = "6282321863369";
@@ -56,6 +57,7 @@ export default function ShopTheLook({
 }: ShopTheLookProps) {
   const [activeItemId, setActiveItemId] = useState<string | null>(null);
   const { shippingFee } = useShippingFee();
+  const discount = useActiveDiscount();
   const [isReceiptOpen, setIsReceiptOpen] = useState(false);
   const [selectedReceiptItems, setSelectedReceiptItems] = useState<ReceiptItem[]>([]);
   const [userAddress, setUserAddress] = useState<UserAddress | null>(() =>
@@ -221,9 +223,25 @@ export default function ShopTheLook({
                     <p className="text-xs font-medium text-foreground/60 mt-0.5">Brand: {item.brand}</p>
                   )}
                   {item.price && (
-                    <p className="mt-1.5 font-black text-sm text-primary">
-                      Rp {item.price.toLocaleString("id-ID")}
-                    </p>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                      {isDiscountApplicable(discount, outfitId) ? (
+                        <>
+                          <p className="text-xs font-bold text-foreground/40 line-through">
+                            Rp {item.price.toLocaleString("id-ID")}
+                          </p>
+                          <p className="font-black text-sm text-primary">
+                            Rp {applyDiscount(item.price, discount, outfitId).toLocaleString("id-ID")}
+                          </p>
+                          <span className="rounded-full bg-red-500 text-white px-2 py-0.5 text-[10px] font-black uppercase">
+                            🏷️ {discount.name ? `${discount.name} ` : "PROMO "}-{discount.percent}%
+                          </span>
+                        </>
+                      ) : (
+                        <p className="font-black text-sm text-primary">
+                          Rp {item.price.toLocaleString("id-ID")}
+                        </p>
+                      )}
+                    </div>
                   )}
                 </div>
 

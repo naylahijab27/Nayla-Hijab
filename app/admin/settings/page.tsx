@@ -1,5 +1,6 @@
 import ProfileEditor from "@/components/ProfileEditor";
 import AdminShippingEditor from "@/components/AdminShippingEditor";
+import AdminDiscountEditor from "@/components/AdminDiscountEditor";
 import AdminNotifyUser from "@/components/AdminNotifyUser";
 import { Settings, ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -40,6 +41,8 @@ export default async function AdminSettingsPage() {
       />
 
       <AdminShippingEditor />
+
+      <AdminDiscountEditor />
 
       <AdminNotifyUser />
     </main>

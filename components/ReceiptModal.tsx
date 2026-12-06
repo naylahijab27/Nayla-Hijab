@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from "react";
 import { Image as ImageIcon, MessageCircle, X, AlertTriangle, Check, Loader2 } from "lucide-react";
 import { useShippingFee } from "@/lib/shipping";
+import { useActiveDiscount, applyDiscount } from "@/lib/discount";
 import { getSavedAddress, type UserAddress as SavedAddress } from "@/lib/userAddress";
 
 export interface ReceiptItem {
@@ -35,6 +36,7 @@ export default function ReceiptModal({
   const [savedAddr, setSavedAddr] = useState<SavedAddress | null>(null);
   const orderSubmittedRef = useRef(false);
   const { shippingFee: defaultShippingFee } = useShippingFee();
+  const discount = useActiveDiscount();
 
   useEffect(() => {
     if (isOpen) {
@@ -52,7 +54,12 @@ export default function ReceiptModal({
     (sum, it) => sum + (it.price || 0) * (it.quantity || 1),
     0
   );
-  const grandTotal = subtotalPrice > 0 ? subtotalPrice + shippingFee : 0;
+  const discountAmount =
+    discount.active && discount.percent > 0 && subtotalPrice > 0
+      ? subtotalPrice - applyDiscount(subtotalPrice, { ...discount, targetProductIds: [] })
+      : 0;
+  const finalSubtotal = Math.max(0, subtotalPrice - discountAmount);
+  const grandTotal = subtotalPrice > 0 ? finalSubtotal + shippingFee : 0;
 
   const currentDate = new Date().toLocaleDateString("id-ID", {
     day: "numeric",
@@ -239,6 +246,18 @@ export default function ReceiptModal({
       );
 
       // Biaya Ongkir Kurir
+      if (discountAmount > 0) {
+        y += 18;
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#dc2626";
+        ctx.font = "bold 11px monospace";
+        ctx.fillText(`Promo ${discount.name || "Diskon"} (-${discount.percent}%)`, 24, y);
+        ctx.textAlign = "right";
+        ctx.fillText(`- Rp ${discountAmount.toLocaleString("id-ID")}`, width - 24, y);
+        ctx.fillStyle = "#4b5563";
+        ctx.font = "11px monospace";
+      }
+
       y += 18;
       ctx.textAlign = "left";
       ctx.fillText("Ongkos Kirim Kurir", 24, y);
@@ -435,6 +454,12 @@ export default function ReceiptModal({
                   {subtotalPrice > 0 ? `Rp ${subtotalPrice.toLocaleString("id-ID")}` : "Sesuai Toko"}
                 </span>
               </div>
+              {discountAmount > 0 && (
+                <div className="flex justify-between text-red-600 font-bold">
+                  <span>🏷️ {discount.name || "Promo"} (-{discount.percent}%)</span>
+                  <span>- Rp {discountAmount.toLocaleString("id-ID")}</span>
+                </div>
+              )}
               <div className="flex justify-between text-gray-600">
                 <span>Ongkos Kirim Kurir</span>
                 <span className="font-bold text-black">
